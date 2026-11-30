@@ -30,6 +30,7 @@ from pathlib import Path
 import anthropic
 from pydantic import BaseModel
 
+from eval.questions import load_questions
 from eval.batch import batch_answers
 from eval.rewrites import cached_rewrites
 from tenant_ai.answer import PRICES, SYSTEM_PROMPT, answer
@@ -245,7 +246,7 @@ def main() -> None:
                         help="only report how many answers and grades are missing from the cache, and the estimated cost")
     args = parser.parse_args()
 
-    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    questions = load_questions()
     with connect() as conn:  # retrieval once, shared by every model, so only the model differs
         if args.retrieval == "sections":  # production: query rewriting + whole sections
             rewrites = cached_rewrites(questions)

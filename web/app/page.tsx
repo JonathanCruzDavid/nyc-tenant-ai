@@ -8,11 +8,12 @@ export default function Home() {
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">NYC Tenant AI</h1>
         <p className="max-w-2xl text-base leading-relaxed text-muted">
           Ask about your rights as a New York City renter. Answers come only from the text of
-          New York State and New York City law, and every claim links to the section it came from.
+          New York State law, and every claim links to the section it came from.
         </p>
         <p className="text-xs text-muted">
-          Covers security deposits, Good Cause Eviction, lease renewals, heat and repairs, rent
-          stabilization, broker fees, lockouts and more.{" "}
+          Covers security deposits, Good Cause Eviction, lease renewal and non-renewal notices, roommates,
+          subletting, lockouts, retaliation, rent receipts and more. NYC local laws (heat, repairs, broker
+          fees, rent stabilization) aren&apos;t included yet.{" "}
           <Link href="/about" className="text-accent hover:underline">Sources & what&apos;s not covered</Link>
         </p>
       </header>
@@ -22,9 +23,8 @@ export default function Home() {
       <footer className="mt-auto flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted">
         <p>
           Legal information, not legal advice. Law text from the{" "}
-          <a href="https://legislation.nysenate.gov" className="underline hover:text-accent">NY State Senate</a> and the{" "}
-          <a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview" className="underline hover:text-accent">
-            NYC Administrative Code (American Legal Publishing)
+          <a href="https://legislation.nysenate.gov" className="underline hover:text-accent">
+            New York State Senate Open Legislation API
           </a>.
         </p>
         <p>

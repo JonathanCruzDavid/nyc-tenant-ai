@@ -11,6 +11,11 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CHUNKS_FILE = DATA_DIR / "chunks.jsonl"
 SECTIONS_FILE = DATA_DIR / "sections.jsonl"  # whole sections, sent to Claude after chunk search
+
+# NYC local law comes from American Legal Publishing, whose terms restrict republishing without
+# permission (see PLAN.md, 2026-11-30 sources review). Off until reuse is cleared; when off, the
+# city code isn't ingested or indexed at all.
+INCLUDE_CITY_LAW = os.getenv("INCLUDE_CITY_LAW", "false").strip().lower() in ("1", "true", "yes")
 MODELS_DIR = ROOT / ".models"  # local model cache (kept out of Temp so Windows cleanup doesn't wipe it)
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")

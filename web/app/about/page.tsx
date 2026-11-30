@@ -29,7 +29,7 @@ export default function About() {
           ))}
         </ul>
         <p className="text-sm text-muted">
-          Statutes are public law. The text shown here was copied from the publishers above and may differ in
+          Statutes are public law. The text shown here was copied from the source above and may differ in
           formatting from the official versions. Always confirm with the official text.
         </p>
       </section>
@@ -52,8 +52,8 @@ export default function About() {
           <li>Claude Opus writes an answer using only those sections, and the citations come from the sections themselves.</li>
         </ol>
         <p className="text-sm text-muted">
-          On a test set of 52 questions with known answers, 90% of answers contained every expected fact. That means
-          about 1 in 10 answers is incomplete. Treat every answer as a starting point.{" "}
+          In testing on 40 questions about these laws with known answers, about 9 in 10 answers contained every
+          expected fact. That means about 1 in 10 answers is incomplete. Treat every answer as a starting point.{" "}
           <a href="https://github.com/JonathanCruzDavid/nyc-tenant-ai" className="text-accent hover:underline">
             Full evaluation results
           </a>

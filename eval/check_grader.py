@@ -16,6 +16,7 @@ from pathlib import Path
 
 import anthropic
 
+from eval.questions import load_questions
 from eval.rewrites import cached_rewrites
 from eval.run_answers import GRADER_MODEL, QUESTIONS, evaluate_model
 from tenant_ai.db import connect
@@ -40,7 +41,7 @@ def main() -> None:
     parser.add_argument("--grader", default=GRADER_MODEL)
     args = parser.parse_args()
 
-    questions = [json.loads(l) for l in QUESTIONS.read_text(encoding="utf-8").splitlines() if l.strip()]
+    questions = load_questions()
     with connect() as conn:
         rewrites = cached_rewrites(questions)
         retrieved = {q["id"]: retrieve_sections(conn, q["question"], rewrites=rewrites[q["id"]])

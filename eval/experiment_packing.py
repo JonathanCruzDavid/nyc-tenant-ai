@@ -9,6 +9,7 @@ also names the governing law. Only uncached rewrites cost anything (Haiku, ~$0.0
 
 import json
 
+from eval.questions import load_questions
 from eval.rewrites import cached_rewrites
 from eval.run_retrieval import QUESTIONS, has_evidence
 from tenant_ai.db import connect
@@ -32,7 +33,7 @@ SETUPS = {  # name: (rewrite prompt, retrieve_sections kwargs)
 
 
 def main() -> None:
-    qs = [q for q in map(json.loads, QUESTIONS.read_text(encoding="utf-8").splitlines()) if q["answerable"]]
+    qs = [q for q in load_questions() if q["answerable"]]
     rewrites = {p: cached_rewrites(qs, p) for p in {p for p, _ in SETUPS.values()}}
     print(f"{'setup':<30}{'answer':>8}{'chars':>9}{'sections':>10}  misses")
     with connect() as conn:

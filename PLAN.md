@@ -375,3 +375,18 @@ Claude Opus 5.5 checked all 88 verdicts on the 10-item review sheet against the 
 | Claim supported or not (drives "no unsupported claims") | 66/69 |
 
 Errors: 2 too strict (a direct inference from § 235-b; a statement about passage scope) and 1 too lenient ("new owner responsible only if transferred", which § 7-108(2) contradicts). **Conclusion:** the "all facts" metric is reliable on this sample. "No unsupported claims" carries a few points of error in each direction.
+
+### 2026-11-30: sources review → public version uses state law only
+
+Checked the reuse terms of every source:
+
+| Source | Terms | Decision |
+|---|---|---|
+| NY Senate Open Legislation API / nysenate.gov | Site text is CC BY-NC-ND 3.0 plus a "CC+" waiver (derivatives and commercial use allowed except for political fundraising). The API docs state no restrictions. | **Use** |
+| American Legal Publishing (ICC Terms of Use) | Personal, internal or non-commercial use of the site only. No reproducing or displaying on third-party websites, no derivative use, no data-mining or extraction tools. | **Don't republish without permission** |
+| nyc.gov (DOB Housing Maintenance Code PDF, Apr 2026, current) | All content "the property of the City of New York. All rights are reserved"; permission requests go to the agency | Possible after permission |
+| nycadmincode.readthedocs.io | CC0, but **outdated**: it still has the pre-2017 heat rule (55°F at night when below 40°F outside) | **Reject**, as it would give wrong answers |
+
+Statute text itself isn't copyrightable (*Georgia v. Public.Resource.Org*, 2020), but the publishers' terms of use are contracts covering use of their sites. **Decision:** the public version indexes state law only (`INCLUDE_CITY_LAW=false`, default). City law isn't ingested or stored in the production database. Next step: ask the NYC Law Department or ICC for permission.
+
+**State-only retrieval** (40 questions; the 12 city-only questions are skipped by `eval/questions.py`): strict `complete` **90% (36/40)**, `answer` 92%. Misses: q28, q29, q33, q37 (known deep misses). No paid answer run: answers on these 40 questions were measured at 36/40 complete in the previous run, and the strict retrieval metric (which matched answers 52/52) predicts the same here.

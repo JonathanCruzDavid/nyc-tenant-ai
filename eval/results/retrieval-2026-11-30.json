@@ -1,70 +1,70 @@
 {
   "summary": {
     "vector": {
-      "answer": 0.5384615384615384,
-      "complete": 0.5384615384615384,
-      "section@1": 0.5384615384615384,
-      "chars": 5827.961538461538
+      "answer": 0.5,
+      "complete": 0.5,
+      "section@1": 0.525,
+      "chars": 5750.025
     },
     "keyword": {
-      "answer": 0.40384615384615385,
-      "complete": 0.40384615384615385,
-      "section@1": 0.25,
-      "chars": 7317.865384615385
+      "answer": 0.55,
+      "complete": 0.475,
+      "section@1": 0.4,
+      "chars": 7346.3
     },
     "hybrid": {
-      "answer": 0.5769230769230769,
-      "complete": 0.5769230769230769,
-      "section@1": 0.5384615384615384,
-      "chars": 6874.211538461538
+      "answer": 0.575,
+      "complete": 0.55,
+      "section@1": 0.5,
+      "chars": 6960.5
     },
     "hybrid+rerank": {
-      "answer": 0.6730769230769231,
-      "complete": 0.6153846153846154,
-      "section@1": 0.6153846153846154,
-      "chars": 6458.538461538462
+      "answer": 0.625,
+      "complete": 0.575,
+      "section@1": 0.625,
+      "chars": 6442.9
     },
     "sections k=1": {
-      "answer": 0.4807692307692308,
-      "complete": 0.4807692307692308,
-      "section@1": 0.5384615384615384,
-      "chars": 5696.442307692308
+      "answer": 0.475,
+      "complete": 0.475,
+      "section@1": 0.5,
+      "chars": 6065.8
     },
     "sections k=2": {
-      "answer": 0.5961538461538461,
-      "complete": 0.5961538461538461,
-      "section@1": 0.5384615384615384,
-      "chars": 12200.826923076924
+      "answer": 0.625,
+      "complete": 0.625,
+      "section@1": 0.5,
+      "chars": 12764.2
     },
     "sections k=3": {
-      "answer": 0.6730769230769231,
-      "complete": 0.6730769230769231,
-      "section@1": 0.5384615384615384,
-      "chars": 17879.653846153848
+      "answer": 0.7,
+      "complete": 0.7,
+      "section@1": 0.5,
+      "chars": 18368.425
     },
     "sections k=4": {
-      "answer": 0.7115384615384616,
-      "complete": 0.7115384615384616,
-      "section@1": 0.5384615384615384,
-      "chars": 23173.076923076922
+      "answer": 0.8,
+      "complete": 0.775,
+      "section@1": 0.5,
+      "chars": 23685.725
     },
     "hybrid +rewrite": {
-      "answer": 0.7884615384615384,
-      "complete": 0.7115384615384616,
-      "section@1": 0.5961538461538461,
-      "chars": 7045.538461538462
+      "answer": 0.825,
+      "complete": 0.725,
+      "section@1": 0.65,
+      "chars": 7069.55
     },
     "sections k=3 +rw": {
-      "answer": 0.8653846153846154,
-      "complete": 0.8076923076923077,
-      "section@1": 0.5961538461538461,
-      "chars": 18108.23076923077
+      "answer": 0.875,
+      "complete": 0.825,
+      "section@1": 0.65,
+      "chars": 19648.525
     },
     "production": {
-      "answer": 0.9230769230769231,
-      "complete": 0.9038461538461539,
-      "section@1": 0.5961538461538461,
-      "chars": 21801.19230769231
+      "answer": 0.925,
+      "complete": 0.9,
+      "section@1": 0.65,
+      "chars": 22925.1
     }
   },
   "questions": [
@@ -107,13 +107,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7498,
+          "chars": 7145,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-107:0",
             "GOB:7-107:2",
-            "GOB:7-108:1"
+            "GOB:7-107:0",
+            "GOB:7-108:2"
           ]
         },
         "hybrid+rerank": {
@@ -199,14 +199,14 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23248,
+          "chars": 23558,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105",
             "GOB:7-101",
             "RPP:235-I",
-            "RPP:232-A"
+            "GOB:7-106"
           ]
         }
       }
@@ -224,52 +224,52 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6197,
+          "chars": 6580,
           "sent": [
             "GOB:7-107:0",
-            "NYC:26-513:4",
             "GOB:7-107:2",
-            "NYC:26-513:1",
-            "NYC:26-513:2"
+            "GOB:7-107:1",
+            "GOB:7-108:2",
+            "GOB:7-107:3"
           ]
         },
         "keyword": {
           "answer": true,
           "complete": true,
-          "section@1": false,
-          "chars": 7072,
+          "section@1": true,
+          "chars": 7485,
           "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:35",
             "GOB:7-107:0",
             "GOB:7-103:1",
-            "GOB:7-108:0"
+            "GOB:7-108:0",
+            "GOB:7-101:0",
+            "GOB:7-107:3"
           ]
         },
         "hybrid": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7343,
+          "chars": 7665,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-107:3",
-            "NYC:26-516:1",
-            "NYC:26-511:37",
-            "NYC:26-513:4"
+            "GOB:7-108:0",
+            "GOB:7-108:3",
+            "GOB:7-108:1"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6744,
+          "chars": 6962,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-108:0",
-            "GOB:7-107:1",
-            "GOB:7-107:3",
-            "GOB:7-107:2"
+            "GOB:7-107:4",
+            "GOB:7-108:1",
+            "GOB:7-107:5"
           ]
         },
         "sections k=1": {
@@ -285,46 +285,46 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 18975,
+          "chars": 18645,
           "sent": [
             "GOB:7-107",
-            "NYC:26-516"
+            "GOB:7-108"
           ]
         },
         "sections k=3": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 25488,
+          "chars": 23882,
           "sent": [
             "GOB:7-107",
-            "NYC:26-516",
-            "NYC:26-511"
+            "GOB:7-108",
+            "GOB:7-101"
           ]
         },
         "sections k=4": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 30741,
+          "chars": 27177,
           "sent": [
             "GOB:7-107",
-            "NYC:26-516",
-            "NYC:26-511",
-            "NYC:26-513"
+            "GOB:7-108",
+            "GOB:7-101",
+            "GOB:7-103"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7498,
+          "chars": 7458,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-107:3",
             "GOB:7-108:3",
             "GOB:7-108:1",
-            "GOB:7-107:2"
+            "GOB:7-107:6"
           ]
         },
         "sections k=3 +rw": {
@@ -342,13 +342,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23611,
+          "chars": 23393,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-101",
-            "GOB:7-103",
-            "RPP:234"
+            "GOB:7-105",
+            "GOB:7-106"
           ]
         }
       }
@@ -379,39 +379,39 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7454,
+          "chars": 7422,
           "sent": [
-            "NYC:26-511:35",
-            "NYC:26-517:0",
             "RPP:214:3",
-            "NYC:26-512:1",
-            "NYC:27-2030:13"
+            "GOB:7-103:1",
+            "GOB:7-101:0",
+            "GOB:7-107:0",
+            "GOB:7-108:0"
           ]
         },
         "hybrid": {
           "answer": true,
-          "complete": true,
+          "complete": false,
           "section@1": false,
-          "chars": 6864,
+          "chars": 7449,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-108:6",
             "GOB:7-108:0",
-            "GOB:7-108:7",
-            "NYC:26-511:35"
+            "GOB:7-108:3",
+            "GOB:7-107:3"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "complete": false,
           "section@1": false,
-          "chars": 6862,
+          "chars": 6773,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-108:6",
             "GOB:7-107:6",
             "GOB:7-108:0",
-            "GOB:7-108:8"
+            "GOB:7-107:2"
           ]
         },
         "sections k=1": {
@@ -437,61 +437,60 @@
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 25533,
+          "chars": 24763,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "NYC:26-511"
+            "RPP:238-A"
           ]
         },
         "sections k=4": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 30725,
+          "chars": 28058,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "NYC:26-511",
-            "NYC:26-517"
+            "RPP:238-A",
+            "GOB:7-103"
           ]
         },
         "hybrid +rewrite": {
-          "answer": false,
+          "answer": true,
           "complete": false,
           "section@1": false,
-          "chars": 7665,
+          "chars": 7449,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-107:3",
-            "GOB:7-108:0",
             "GOB:7-108:3",
-            "GOB:7-108:1"
+            "GOB:7-108:0",
+            "GOB:7-108:6"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 21940,
+          "chars": 24763,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-103"
+            "RPP:238-A"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 23855,
+          "chars": 23635,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
+            "RPP:238-A",
             "GOB:7-103",
-            "GOB:7-101",
-            "RPP:235-I",
-            "NYC:20-699.21"
+            "GOB:7-101"
           ]
         }
       }
@@ -627,14 +626,14 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23789,
+          "chars": 23636,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
             "GOB:7-105",
             "GOB:7-101",
             "GOB:7-103",
-            "RPP:227"
+            "GOB:7-106"
           ]
         }
       }
@@ -665,13 +664,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7850,
+          "chars": 7498,
           "sent": [
             "GOB:7-108:1",
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "NYC:27-2013:3",
-            "GOB:7-107:0"
+            "GOB:7-107:0",
+            "GOB:7-107:2"
           ]
         },
         "hybrid": {
@@ -691,13 +690,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 6922,
           "sent": [
             "GOB:7-108:1",
             "GOB:7-108:2",
             "GOB:7-107:1",
-            "GOB:7-107:2",
-            "GOB:7-107:3"
+            "RPP:216:1",
+            "GOB:7-107:2"
           ]
         },
         "sections k=1": {
@@ -723,23 +722,23 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23371,
+          "chars": 20603,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "NYC:27-2013"
+            "RPP:234"
           ]
         },
         "sections k=4": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 25329,
+          "chars": 30469,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "NYC:27-2013",
-            "RPP:234"
+            "RPP:234",
+            "RPP:216"
           ]
         },
         "hybrid +rewrite": {
@@ -759,11 +758,11 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 20603,
+          "chars": 28511,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "RPP:234"
+            "RPP:216"
           ]
         },
         "production": {
@@ -774,8 +773,8 @@
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "RPP:234",
             "RPP:216",
+            "RPP:234",
             "GOB:7-103",
             "RPP:227-E"
           ]
@@ -1056,13 +1055,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23998,
+          "chars": 23312,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105",
             "GOB:7-103",
-            "RPP:227-C"
+            "GOB:7-101"
           ]
         }
       }
@@ -1366,39 +1365,39 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7669,
+          "chars": 6785,
           "sent": [
             "RPP:216:4",
             "RPP:216:7",
-            "NYC:27-2013:3",
             "RPP:216:1",
-            "RPP:216:2"
+            "RPP:216:2",
+            "RPA:768:2"
           ]
         },
         "keyword": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6191,
+          "chars": 6416,
           "sent": [
             "GOB:7-108:1",
             "RPP:227-E:0",
-            "NYC:26-515:1",
             "GOB:7-107:0",
-            "RPA:853:0"
+            "RPA:853:0",
+            "RPP:227-A:7"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6655,
+          "chars": 6721,
           "sent": [
-            "RPP:216:7",
-            "NYC:26-515:1",
-            "RPP:216:2",
             "RPP:227-E:0",
-            "NYC:26-511:16"
+            "RPP:216:7",
+            "RPP:216:2",
+            "RPP:227-A:8",
+            "RPP:227-A:4"
           ]
         },
         "hybrid+rerank": {
@@ -1418,55 +1417,55 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 9866,
+          "chars": 1230,
           "sent": [
-            "RPP:216"
+            "RPP:227-E"
           ]
         },
         "sections k=2": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 13464,
+          "chars": 11096,
           "sent": [
-            "RPP:216",
-            "NYC:26-515"
+            "RPP:227-E",
+            "RPP:216"
           ]
         },
         "sections k=3": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 14694,
+          "chars": 19478,
           "sent": [
+            "RPP:227-E",
             "RPP:216",
-            "NYC:26-515",
-            "RPP:227-E"
+            "RPP:227-A"
           ]
         },
         "sections k=4": {
-          "answer": false,
-          "complete": false,
+          "answer": true,
+          "complete": true,
           "section@1": false,
-          "chars": 17692,
+          "chars": 30501,
           "sent": [
-            "RPP:216",
-            "NYC:26-515",
             "RPP:227-E",
-            "NYC:26-511"
+            "RPP:216",
+            "RPP:227-A",
+            "GOB:7-108"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6625,
+          "chars": 6880,
           "sent": [
             "GOB:7-108:1",
             "GOB:7-107:2",
-            "GOB:7-108:2",
             "GOB:7-107:1",
-            "GOB:7-107:0"
+            "GOB:7-108:2",
+            "RPP:216:4"
           ]
         },
         "sections k=3 +rw": {
@@ -1490,8 +1489,8 @@
             "GOB:7-107",
             "RPP:216",
             "RPP:227-E",
-            "RPP:235-A",
-            "RPP:235-F"
+            "RPP:235-F",
+            "RPP:235-A"
           ]
         }
       }
@@ -1535,13 +1534,13 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6532,
+          "chars": 6285,
           "sent": [
             "RPP:238-A:5",
             "RPP:226-B:2",
             "RPP:234:0",
             "RPP:232-A:0",
-            "RPP:238-A:3"
+            "RPP:223-B:5"
           ]
         },
         "hybrid+rerank": {
@@ -1605,8 +1604,8 @@
           "section@1": true,
           "chars": 6985,
           "sent": [
-            "GOB:7-108:1",
             "GOB:7-107:2",
+            "GOB:7-108:1",
             "GOB:7-108:2",
             "GOB:7-107:1",
             "GOB:7-107:3"
@@ -1618,8 +1617,8 @@
           "section@1": true,
           "chars": 23225,
           "sent": [
-            "GOB:7-108",
             "GOB:7-107",
+            "GOB:7-108",
             "RPP:226-B"
           ]
         },
@@ -1627,14 +1626,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 21978,
+          "chars": 23765,
           "sent": [
-            "GOB:7-108",
             "GOB:7-107",
+            "GOB:7-108",
             "RPP:226-B",
-            "RPP:227-E",
-            "GOB:7-105",
-            "RPP:236"
+            "RPP:216",
+            "RPP:227-E"
           ]
         }
       }
@@ -1746,13 +1744,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7171,
+          "chars": 7370,
           "sent": [
             "GOB:7-107:2",
             "GOB:7-108:2",
             "GOB:7-108:1",
             "RPP:227-C:1",
-            "RPP:227-A:8"
+            "RPP:227-C:9"
           ]
         },
         "sections k=3 +rw": {
@@ -2078,39 +2076,39 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 5934,
+          "chars": 6055,
           "sent": [
-            "NYC:26-511:37",
             "GOB:7-107:0",
             "GOB:7-107:6",
             "GOB:7-107:1",
-            "GOB:7-108:9"
+            "GOB:7-108:9",
+            "GOB:7-108:6"
           ]
         },
         "keyword": {
-          "answer": false,
-          "complete": false,
+          "answer": true,
+          "complete": true,
           "section@1": false,
-          "chars": 7589,
+          "chars": 7550,
           "sent": [
             "GOB:7-101:1",
             "GOB:7-103:1",
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "NYC:26-511:37"
+            "GOB:7-103:2"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7326,
+          "chars": 7258,
           "sent": [
-            "NYC:26-511:37",
             "GOB:7-107:3",
             "GOB:7-108:3",
+            "GOB:7-107:1",
             "GOB:7-108:1",
-            "GOB:7-107:1"
+            "GOB:7-107:0"
           ]
         },
         "hybrid+rerank": {
@@ -2130,41 +2128,41 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6425,
+          "chars": 7622,
           "sent": [
-            "NYC:26-511"
+            "GOB:7-107"
           ]
         },
         "sections k=2": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 14047,
+          "chars": 18645,
           "sent": [
-            "NYC:26-511",
-            "GOB:7-107"
-          ]
-        },
-        "sections k=3": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 25070,
-          "sent": [
-            "NYC:26-511",
             "GOB:7-107",
             "GOB:7-108"
           ]
         },
-        "sections k=4": {
-          "answer": false,
-          "complete": false,
+        "sections k=3": {
+          "answer": true,
+          "complete": true,
           "section@1": false,
-          "chars": 30307,
+          "chars": 21940,
           "sent": [
-            "NYC:26-511",
             "GOB:7-107",
             "GOB:7-108",
+            "GOB:7-103"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "complete": true,
+          "section@1": false,
+          "chars": 27177,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103",
             "GOB:7-101"
           ]
         },
@@ -2320,8 +2318,8 @@
             "GOB:7-103:1",
             "GOB:7-107:3",
             "GOB:7-105:4",
-            "GOB:7-105:2",
-            "GOB:7-108:5"
+            "GOB:7-108:5",
+            "GOB:7-105:2"
           ]
         },
         "sections k=3 +rw": {
@@ -2377,26 +2375,26 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7764,
+          "chars": 7870,
           "sent": [
             "GOB:7-103:1",
-            "NYC:26-511:3",
-            "NYC:26-517:0",
             "GOB:7-101:0",
-            "NYC:26-511:31"
+            "GOB:7-101:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3"
           ]
         },
         "hybrid": {
           "answer": true,
           "complete": true,
-          "section@1": true,
-          "chars": 7708,
+          "section@1": false,
+          "chars": 8113,
           "sent": [
-            "GOB:7-108:3",
             "GOB:7-107:3",
+            "GOB:7-108:3",
             "GOB:7-105:4",
-            "GOB:7-105:2",
-            "GOB:7-107:0"
+            "GOB:7-108:1",
+            "GOB:7-105:2"
           ]
         },
         "hybrid+rerank": {
@@ -2415,41 +2413,41 @@
         "sections k=1": {
           "answer": false,
           "complete": false,
-          "section@1": true,
-          "chars": 11023,
+          "section@1": false,
+          "chars": 7622,
           "sent": [
-            "GOB:7-108"
+            "GOB:7-107"
           ]
         },
         "sections k=2": {
           "answer": false,
           "complete": false,
-          "section@1": true,
+          "section@1": false,
           "chars": 18645,
           "sent": [
-            "GOB:7-108",
-            "GOB:7-107"
+            "GOB:7-107",
+            "GOB:7-108"
           ]
         },
         "sections k=3": {
           "answer": true,
           "complete": true,
-          "section@1": true,
+          "section@1": false,
           "chars": 21708,
           "sent": [
-            "GOB:7-108",
             "GOB:7-107",
+            "GOB:7-108",
             "GOB:7-105"
           ]
         },
         "sections k=4": {
           "answer": true,
           "complete": true,
-          "section@1": true,
+          "section@1": false,
           "chars": 25003,
           "sent": [
-            "GOB:7-108",
             "GOB:7-107",
+            "GOB:7-108",
             "GOB:7-105",
             "GOB:7-103"
           ]
@@ -2462,9 +2460,9 @@
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
+            "GOB:7-108:1",
             "GOB:7-105:4",
-            "GOB:7-105:2",
-            "GOB:7-108:1"
+            "GOB:7-105:2"
           ]
         },
         "sections k=3 +rw": {
@@ -2519,13 +2517,13 @@
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 8011,
+          "chars": 8093,
           "sent": [
             "GOB:7-103:1",
             "GOB:7-101:1",
             "GOB:7-101:0",
-            "NYC:26-511:3",
-            "GOB:7-107:5"
+            "GOB:7-107:5",
+            "GOB:7-108:5"
           ]
         },
         "hybrid": {
@@ -2597,16 +2595,16 @@
           ]
         },
         "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
+          "answer": false,
+          "complete": false,
           "section@1": true,
-          "chars": 8038,
+          "chars": 7369,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-105:4",
             "GOB:7-108:1",
-            "GOB:7-108:5"
+            "GOB:7-105:4",
+            "GOB:7-107:1"
           ]
         },
         "sections k=3 +rw": {
@@ -2624,14 +2622,14 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23876,
+          "chars": 23676,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105",
             "GOB:7-103",
             "GOB:7-106",
-            "RPP:235-F"
+            "RPP:234"
           ]
         }
       }
@@ -2948,26 +2946,26 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7107,
+          "chars": 7178,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:6",
             "RPP:234:0",
             "RPP:238-A:5",
-            "NYC:26-511.1:1"
+            "RPP:223-B:2"
           ]
         },
         "hybrid": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6912,
+          "chars": 6752,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:5",
             "RPP:238-A:6",
             "RPP:238-A:1",
-            "NYC:20-699.21:0"
+            "RPP:234:0"
           ]
         },
         "hybrid+rerank": {
@@ -2996,71 +2994,71 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7729,
+          "chars": 8076,
           "sent": [
             "RPP:238-A",
-            "NYC:20-699.21"
+            "RPP:234"
           ]
         },
         "sections k=3": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 8929,
+          "chars": 14573,
           "sent": [
             "RPP:238-A",
-            "NYC:20-699.21",
-            "NYC:20-699.22"
+            "RPP:234",
+            "RPP:223-B"
           ]
         },
         "sections k=4": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 10887,
+          "chars": 19153,
           "sent": [
             "RPP:238-A",
-            "NYC:20-699.21",
-            "NYC:20-699.22",
-            "RPP:234"
+            "RPP:234",
+            "RPP:223-B",
+            "RPP:226-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6991,
+          "chars": 6439,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:6",
-            "NYC:20-699.21:0",
             "RPP:238-A:5",
-            "NYC:20-699.22:0"
+            "RPP:223-B:5",
+            "RPP:238-A:1"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 8929,
+          "chars": 14573,
           "sent": [
             "RPP:238-A",
-            "NYC:20-699.21",
-            "NYC:20-699.22"
+            "RPP:223-B",
+            "RPP:234"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 19883,
+          "chars": 23669,
           "sent": [
             "RPP:238-A",
-            "NYC:20-699.21",
-            "NYC:20-699.22",
+            "RPP:223-B",
             "RPP:234",
-            "NYC:26-513",
-            "RPP:223-B"
+            "GOB:7-108",
+            "RPP:235-I",
+            "RPP:226-C"
           ]
         }
       }
@@ -3078,52 +3076,52 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 4673,
+          "chars": 3676,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:0",
             "RPP:238-A:6",
             "RPP:238-A:7",
-            "NYC:26-516:1"
+            "RPP:235-I:0"
           ]
         },
         "keyword": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6753,
+          "chars": 7223,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:3",
             "RPP:238-A:6",
             "RPP:234:0",
-            "NYC:26-511:32"
+            "RPP:216:0"
           ]
         },
         "hybrid": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7287,
+          "chars": 6752,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:6",
             "RPP:238-A:3",
-            "NYC:26-516:1",
-            "NYC:20-699.21:0"
+            "RPP:234:0",
+            "RPP:238-A:1"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6203,
+          "chars": 6843,
           "sent": [
             "RPP:238-A:5",
-            "NYC:26-511:32",
-            "NYC:26-512:2",
             "RPP:223-B:5",
-            "RPP:238-A:6"
+            "RPP:238-A:6",
+            "RPA:711:4",
+            "RPP:238-A:3"
           ]
         },
         "sections k=1": {
@@ -3139,71 +3137,71 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 17471,
+          "chars": 8076,
           "sent": [
             "RPP:238-A",
-            "NYC:26-516"
+            "RPP:234"
           ]
         },
         "sections k=3": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 19082,
+          "chars": 14573,
           "sent": [
             "RPP:238-A",
-            "NYC:26-516",
-            "NYC:20-699.21"
+            "RPP:234",
+            "RPP:223-B"
           ]
         },
         "sections k=4": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 24274,
+          "chars": 18304,
           "sent": [
             "RPP:238-A",
-            "NYC:26-516",
-            "NYC:20-699.21",
-            "NYC:26-517"
+            "RPP:234",
+            "RPP:223-B",
+            "RPP:226-C"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7389,
+          "chars": 7210,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:6",
-            "NYC:26-517:2",
-            "NYC:26-516:1",
-            "NYC:20-699.21:0"
+            "RPP:226-C:1",
+            "RPP:238-A:3",
+            "RPP:216:0"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 22663,
+          "chars": 19715,
           "sent": [
             "RPP:238-A",
-            "NYC:26-517",
-            "NYC:26-516"
+            "RPP:226-C",
+            "RPP:216"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23473,
+          "chars": 23270,
           "sent": [
             "RPP:238-A",
-            "NYC:26-517",
-            "NYC:26-516",
-            "NYC:20-699.21",
-            "NYC:26-512",
-            "RPP:226-C"
+            "RPP:226-C",
+            "RPP:216",
+            "GOB:7-107",
+            "RPP:235-E",
+            "RPP:235-I"
           ]
         }
       }
@@ -3303,12 +3301,12 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 25926,
+          "chars": 25596,
           "sent": [
             "RPP:238-A",
             "RPP:234",
             "RPP:223-B",
-            "NYC:26-516"
+            "GOB:7-108"
           ]
         },
         "hybrid +rewrite": {
@@ -3319,8 +3317,8 @@
           "sent": [
             "RPP:238-A:6",
             "RPP:238-A:5",
-            "RPP:238-A:3",
             "RPP:234:0",
+            "RPP:238-A:3",
             "RPP:223-B:5"
           ]
         },
@@ -3339,14 +3337,14 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23711,
+          "chars": 22826,
           "sent": [
             "RPP:238-A",
             "RPP:234",
             "RPP:223-B",
-            "NYC:26-516",
-            "NYC:20-699.21",
-            "NYC:26-512"
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:235-I"
           ]
         }
       }
@@ -3364,132 +3362,132 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6710,
+          "chars": 6209,
           "sent": [
             "RPP:235-J:1",
             "RPP:235-J:0",
-            "NYC:27-2017.3:4",
-            "NYC:27-2017.2:0",
-            "NYC:27-2017.3:0"
+            "RPP:216:4",
+            "RPP:216:2",
+            "RPP:216:1"
           ]
         },
         "keyword": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7246,
+          "chars": 6953,
           "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:26",
             "RPP:216:6",
-            "NYC:26-511:25",
-            "RPP:227-E:0"
+            "RPP:227-E:0",
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
-          "section@1": true,
-          "chars": 5918,
+          "section@1": false,
+          "chars": 6838,
           "sent": [
-            "NYC:27-2017.3:0",
-            "RPP:235-J:0",
             "RPP:227-E:0",
-            "RPP:235-J:1",
-            "NYC:26-511:37"
+            "RPP:235-J:0",
+            "RPP:226-B:2",
+            "RPP:236:1",
+            "RPP:216:1"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6235,
+          "chars": 5640,
           "sent": [
             "RPP:235-J:1",
-            "NYC:27-2017.3:3",
+            "RPP:216:1",
+            "RPP:223-B:0",
             "RPP:227-E:0",
-            "RPP:235-J:0",
-            "NYC:27-2017.3:0"
+            "RPP:235-J:0"
           ]
         },
         "sections k=1": {
           "answer": false,
           "complete": false,
-          "section@1": true,
-          "chars": 6494,
+          "section@1": false,
+          "chars": 1230,
           "sent": [
-            "NYC:27-2017.3"
+            "RPP:227-E"
           ]
         },
         "sections k=2": {
           "answer": false,
           "complete": false,
-          "section@1": true,
-          "chars": 8164,
+          "section@1": false,
+          "chars": 2900,
           "sent": [
-            "NYC:27-2017.3",
+            "RPP:227-E",
             "RPP:235-J"
           ]
         },
         "sections k=3": {
           "answer": false,
           "complete": false,
-          "section@1": true,
-          "chars": 9394,
+          "section@1": false,
+          "chars": 7480,
           "sent": [
-            "NYC:27-2017.3",
+            "RPP:227-E",
             "RPP:235-J",
-            "RPP:227-E"
+            "RPP:226-B"
           ]
         },
         "sections k=4": {
           "answer": false,
           "complete": false,
-          "section@1": true,
-          "chars": 16727,
+          "section@1": false,
+          "chars": 10370,
           "sent": [
-            "NYC:27-2017.3",
-            "RPP:235-J",
             "RPP:227-E",
-            "NYC:26-511"
+            "RPP:235-J",
+            "RPP:226-B",
+            "RPP:236"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 6293,
+          "chars": 6509,
           "sent": [
-            "RPP:216:1",
             "RPP:227-E:0",
-            "RPP:223-B:0",
-            "RPP:235-J:0",
-            "RPP:235-B:0"
+            "RPP:216:1",
+            "RPP:216:4",
+            "RPP:235-B:0",
+            "RPP:223-B:0"
           ]
         },
         "sections k=3 +rw": {
-          "answer": false,
-          "complete": false,
+          "answer": true,
+          "complete": true,
           "section@1": false,
-          "chars": 17593,
+          "chars": 13397,
           "sent": [
-            "RPP:216",
             "RPP:227-E",
-            "RPP:223-B"
+            "RPP:216",
+            "RPP:235-B"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 20635,
+          "chars": 21588,
           "sent": [
-            "RPP:216",
             "RPP:227-E",
-            "RPP:223-B",
-            "RPP:235-J",
+            "RPP:216",
             "RPP:235-B",
-            "NYC:27-2017.3"
+            "RPP:223-B",
+            "RPP:226-B",
+            "RPP:226-C"
           ]
         }
       }
@@ -3546,13 +3544,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5607,
+          "chars": 5498,
           "sent": [
             "RPP:226-C:3",
             "RPP:226-C:0",
             "RPP:227-A:9",
             "RPP:226-C:1",
-            "NYC:26-515:0"
+            "RPP:227-A:8"
           ]
         },
         "sections k=1": {
@@ -3601,38 +3599,38 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5779,
+          "chars": 6110,
           "sent": [
             "RPP:226-C:1",
             "RPP:226-C:3",
             "RPP:226-C:0",
             "RPP:226-B:2",
-            "RPP:232-A:0"
+            "RPP:236-A:0"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 9416,
+          "chars": 10049,
           "sent": [
             "RPP:226-C",
             "RPP:226-B",
-            "RPP:232-A"
+            "RPP:236-A"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 17819,
+          "chars": 21753,
           "sent": [
             "RPP:226-C",
             "RPP:226-B",
+            "RPP:236-A",
             "RPP:232-A",
             "RPP:236",
-            "RPP:236-A",
-            "RPP:227-A"
+            "RPP:227-C"
           ]
         }
       }
@@ -3768,14 +3766,14 @@
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 20567,
+          "chars": 23540,
           "sent": [
             "RPP:226-B",
             "RPP:235-F",
             "RPP:236",
-            "RPP:230",
+            "RPP:216",
             "GOB:7-108",
-            "RPP:234"
+            "RPP:230"
           ]
         }
       }
@@ -3793,131 +3791,131 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 4629,
+          "chars": 5034,
           "sent": [
-            "NYC:27-2043:0",
             "RPP:226-C:3",
             "RPP:235-I:0",
             "GOB:7-107:2",
-            "GOB:7-107:0"
+            "GOB:7-107:0",
+            "GOB:7-107:1"
           ]
         },
         "keyword": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7338,
+          "chars": 7270,
           "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:26",
             "RPP:216:6",
-            "NYC:26-511:25",
-            "RPP:226-B:2"
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0",
+            "RPP:223-B:2"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6423,
+          "chars": 6865,
           "sent": [
-            "NYC:26-511:37",
             "RPP:226-C:1",
             "RPP:226-B:2",
             "GOB:7-108:1",
-            "NYC:27-2043:0"
+            "RPP:223-B:2",
+            "RPP:226-C:3"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6052,
+          "chars": 6813,
           "sent": [
+            "RPP:216:7",
             "RPP:223-B:2",
             "RPP:216:6",
-            "NYC:26-511:26",
-            "NYC:27-2043:0",
-            "NYC:27-2008:0"
+            "RPP:226-B:0",
+            "RPP:223-B:3"
           ]
         },
         "sections k=1": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6020,
+          "chars": 3731,
           "sent": [
-            "NYC:26-511"
+            "RPP:226-C"
           ]
         },
         "sections k=2": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 9751,
+          "chars": 8311,
           "sent": [
-            "NYC:26-511",
-            "RPP:226-C"
+            "RPP:226-C",
+            "RPP:226-B"
           ]
         },
         "sections k=3": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 14331,
+          "chars": 19334,
           "sent": [
-            "NYC:26-511",
             "RPP:226-C",
-            "RPP:226-B"
+            "RPP:226-B",
+            "GOB:7-108"
           ]
         },
         "sections k=4": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 25354,
+          "chars": 25831,
           "sent": [
-            "NYC:26-511",
             "RPP:226-C",
             "RPP:226-B",
-            "GOB:7-108"
+            "GOB:7-108",
+            "RPP:223-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": false,
           "section@1": false,
-          "chars": 7513,
+          "chars": 7432,
           "sent": [
             "GOB:7-108:1",
             "RPP:235-F:0",
-            "NYC:26-521:1",
+            "RPP:216:4",
             "RPA:768:0",
-            "RPP:216:4"
+            "RPP:226-B:2"
           ]
         },
         "sections k=3 +rw": {
-          "answer": true,
+          "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 16583,
+          "chars": 24064,
           "sent": [
             "GOB:7-108",
             "RPP:235-F",
-            "NYC:26-521"
+            "RPP:216"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 23622,
+          "chars": 22742,
           "sent": [
             "GOB:7-108",
             "RPP:235-F",
-            "NYC:26-521",
-            "RPA:768",
             "RPP:216",
+            "RPA:768",
+            "RPP:234",
             "RPP:230"
           ]
         }
@@ -3936,52 +3934,52 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 5728,
+          "chars": 5451,
           "sent": [
             "RPP:226-C:3",
             "RPP:226-C:0",
             "RPP:226-C:1",
-            "NYC:26-511:18",
-            "NYC:26-513:3"
+            "RPP:226-B:2",
+            "RPP:226-C:2"
           ]
         },
         "keyword": {
-          "answer": false,
+          "answer": true,
           "complete": false,
           "section@1": false,
-          "chars": 6964,
+          "chars": 7112,
           "sent": [
             "RPP:226-C:1",
             "RPP:226-C:0",
-            "NYC:26-516:8",
-            "NYC:26-511:10",
-            "NYC:26-511:26"
+            "RPP:216:0",
+            "RPP:216:6",
+            "RPP:223-B:2"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 5446,
+          "chars": 6735,
           "sent": [
             "RPP:226-C:1",
             "RPP:226-C:0",
-            "NYC:26-511:32",
-            "NYC:26-511:38",
-            "RPP:226-C:3"
+            "RPP:223-B:2",
+            "RPP:226-B:2",
+            "RPP:235-B:1"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 5370,
+          "chars": 6002,
           "sent": [
-            "NYC:26-511:21",
+            "RPA:711:3",
             "RPP:226-C:0",
             "RPP:226-C:1",
-            "NYC:26-511:18",
-            "NYC:26-511:38"
+            "GOB:7-108:1",
+            "RPP:223-B:2"
           ]
         },
         "sections k=1": {
@@ -3997,70 +3995,70 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 8764,
+          "chars": 10228,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511"
+            "RPP:223-B"
           ]
         },
         "sections k=3": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 20117,
+          "chars": 14808,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-516"
+            "RPP:223-B",
+            "RPP:226-B"
           ]
         },
         "sections k=4": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 25370,
+          "chars": 17109,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-516",
-            "NYC:26-513"
+            "RPP:223-B",
+            "RPP:226-B",
+            "RPP:235-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6117,
+          "chars": 6026,
           "sent": [
-            "RPP:226-C:1",
             "RPP:226-C:0",
+            "RPP:226-C:1",
             "RPP:232-A:0",
             "RPP:226-C:3",
-            "RPP:227-A:7"
+            "RPP:227-C:1"
           ]
         },
         "sections k=3 +rw": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 13218,
+          "chars": 11729,
           "sent": [
             "RPP:226-C",
             "RPP:232-A",
-            "RPP:227-A"
+            "RPP:227-C"
           ]
         },
         "production": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 21430,
+          "chars": 21584,
           "sent": [
             "RPP:226-C",
             "RPP:232-A",
+            "RPP:227-C",
             "RPP:227-A",
             "RPP:236-A",
-            "RPP:227-C",
             "RPP:236"
           ]
         }
@@ -4079,52 +4077,52 @@
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 5713,
+          "chars": 5688,
           "sent": [
             "RPP:226-C:0",
             "RPP:226-C:3",
             "RPP:226-C:1",
-            "NYC:26-511:6",
-            "NYC:26-510:7"
+            "RPP:226-C:2",
+            "RPP:216:1"
           ]
         },
         "keyword": {
-          "answer": false,
+          "answer": true,
           "complete": false,
-          "section@1": false,
-          "chars": 7185,
+          "section@1": true,
+          "chars": 7125,
           "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:35",
-            "NYC:26-511:26",
             "RPP:226-C:1",
-            "NYC:26-516:8"
+            "RPP:226-C:0",
+            "RPA:711:4",
+            "RPP:223-B:2",
+            "RPP:216:0"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 6835,
+          "chars": 7092,
           "sent": [
-            "RPP:226-C:1",
             "RPP:226-C:0",
-            "NYC:26-511:37",
-            "NYC:26-511:31",
-            "NYC:26-511.1:3"
+            "RPP:226-C:1",
+            "RPP:223-B:2",
+            "RPA:711:4",
+            "RPP:216:1"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 6920,
+          "chars": 5688,
           "sent": [
             "RPP:226-C:0",
-            "NYC:26-511:6",
             "RPP:226-C:1",
-            "NYC:26-511:29",
-            "NYC:26-511.1:3"
+            "RPP:216:1",
+            "RPP:226-C:3",
+            "RPP:226-C:2"
           ]
         },
         "sections k=1": {
@@ -4140,70 +4138,71 @@
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 10062,
+          "chars": 10228,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511"
+            "RPP:223-B"
           ]
         },
         "sections k=3": {
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 17631,
+          "chars": 17214,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-511.1"
+            "RPP:223-B",
+            "RPA:711"
           ]
         },
         "sections k=4": {
-          "answer": false,
+          "answer": true,
           "complete": false,
           "section@1": true,
-          "chars": 26516,
+          "chars": 27080,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-511.1",
-            "NYC:26-510"
+            "RPP:223-B",
+            "RPA:711",
+            "RPP:216"
           ]
         },
         "hybrid +rewrite": {
-          "answer": false,
+          "answer": true,
           "complete": false,
           "section@1": true,
-          "chars": 5654,
+          "chars": 6469,
           "sent": [
             "RPP:226-C:1",
             "RPP:226-C:0",
+            "RPP:216:0",
             "RPP:226-C:3",
-            "NYC:26-511.1:3",
-            "RPP:226-C:2"
+            "RPA:711:4"
           ]
         },
         "sections k=3 +rw": {
-          "answer": false,
+          "answer": true,
           "complete": false,
           "section@1": true,
-          "chars": 19309,
+          "chars": 20583,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511.1",
-            "NYC:26-511"
+            "RPP:216",
+            "RPA:711"
           ]
         },
         "production": {
-          "answer": false,
+          "answer": true,
           "complete": false,
           "section@1": true,
-          "chars": 23230,
+          "chars": 23530,
           "sent": [
             "RPP:226-C",
-            "NYC:26-511.1",
-            "NYC:26-511",
+            "RPP:216",
+            "RPA:711",
+            "RPP:223-B",
             "RPP:232-A",
-            "NYC:26-510"
+            "RPP:235-E"
           ]
         }
       }
@@ -4234,26 +4233,26 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6935,
+          "chars": 6728,
           "sent": [
             "RPP:214:2",
             "RPP:216:6",
             "RPP:215:0",
-            "NYC:27-2030:3",
-            "NYC:27-2013:3"
+            "RPP:214:1",
+            "RPP:216:0"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6720,
+          "chars": 5361,
           "sent": [
-            "RPP:215:0",
             "RPP:216:0",
-            "RPP:216:6",
-            "RPP:214:1",
-            "RPP:216:7"
+            "RPP:215:0",
+            "RPP:216:7",
+            "RPP:210:0",
+            "RPP:216:6"
           ]
         },
         "hybrid+rerank": {
@@ -4273,9 +4272,9 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 484,
+          "chars": 9866,
           "sent": [
-            "RPP:215"
+            "RPP:216"
           ]
         },
         "sections k=2": {
@@ -4284,19 +4283,19 @@
           "section@1": false,
           "chars": 10350,
           "sent": [
-            "RPP:215",
-            "RPP:216"
+            "RPP:216",
+            "RPP:215"
           ]
         },
         "sections k=3": {
-          "answer": true,
-          "complete": true,
+          "answer": false,
+          "complete": false,
           "section@1": false,
-          "chars": 16109,
+          "chars": 10548,
           "sent": [
-            "RPP:215",
             "RPP:216",
-            "RPP:214"
+            "RPP:215",
+            "RPP:210"
           ]
         },
         "sections k=4": {
@@ -4305,48 +4304,48 @@
           "section@1": false,
           "chars": 16307,
           "sent": [
-            "RPP:215",
             "RPP:216",
-            "RPP:214",
-            "RPP:210"
+            "RPP:215",
+            "RPP:210",
+            "RPP:214"
           ]
         },
         "hybrid +rewrite": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6720,
+          "answer": true,
+          "complete": true,
+          "section@1": true,
+          "chars": 6728,
           "sent": [
-            "RPP:215:0",
-            "RPP:216:6",
             "RPP:214:1",
             "RPP:216:0",
-            "RPP:216:7"
+            "RPP:216:6",
+            "RPP:215:0",
+            "RPP:214:2"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
-          "section@1": false,
+          "section@1": true,
           "chars": 16109,
           "sent": [
-            "RPP:215",
+            "RPP:214",
             "RPP:216",
-            "RPP:214"
+            "RPP:215"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
-          "section@1": false,
+          "section@1": true,
           "chars": 17668,
           "sent": [
-            "RPP:215",
-            "RPP:216",
             "RPP:214",
+            "RPP:216",
+            "RPP:215",
+            "RPP:210",
             "RPA:768",
-            "RPP:217",
-            "RPP:210"
+            "RPP:217"
           ]
         }
       }
@@ -4376,27 +4375,27 @@
         "keyword": {
           "answer": true,
           "complete": true,
-          "section@1": false,
-          "chars": 7338,
+          "section@1": true,
+          "chars": 7167,
           "sent": [
-            "NYC:26-511:37",
             "RPP:216:6",
-            "NYC:26-511:26",
-            "NYC:26-511:25",
-            "RPP:226-B:2"
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0",
+            "RPP:214:0"
           ]
         },
         "hybrid": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 6784,
+          "chars": 6971,
           "sent": [
             "RPP:223-B:2",
             "RPP:216:6",
             "RPP:226-B:2",
             "RPP:223-B:0",
-            "NYC:26-511:37"
+            "RPP:216:4"
           ]
         },
         "hybrid+rerank": {
@@ -4446,50 +4445,49 @@
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 27251,
+          "chars": 24126,
           "sent": [
             "RPP:223-B",
             "RPP:216",
             "RPP:226-B",
-            "NYC:26-511"
+            "RPA:768"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6366,
+          "chars": 7128,
           "sent": [
             "RPP:216:6",
-            "RPA:768:1",
-            "RPP:226-C:1",
             "RPP:216:7",
-            "RPP:216:8"
+            "RPA:711:1",
+            "RPA:768:1",
+            "RPP:226-C:1"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 16780,
+          "chars": 20035,
           "sent": [
             "RPP:216",
-            "RPA:768",
-            "RPP:226-C"
+            "RPA:711",
+            "RPA:768"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 22396,
+          "chars": 23610,
           "sent": [
             "RPP:216",
+            "RPA:711",
             "RPA:768",
             "RPP:226-C",
-            "RPA:711",
-            "RPP:232-A",
-            "RPP:235-F"
+            "GOB:7-108"
           ]
         }
       }
@@ -4507,52 +4505,52 @@
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 6276,
+          "chars": 6476,
           "sent": [
             "RPP:223-B:2",
             "RPP:235-D:0",
             "RPP:223-B:5",
             "RPP:223-B:0",
-            "NYC:26-516:9"
+            "RPP:216:7"
           ]
         },
         "keyword": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7029,
+          "chars": 6842,
           "sent": [
             "RPP:216:6",
             "RPP:226-C:1",
             "RPP:226-C:0",
-            "NYC:26-511.1:1",
-            "NYC:27-2017.3:0"
+            "RPP:223-B:2",
+            "RPP:226-B:2"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 7013,
+          "chars": 6524,
           "sent": [
             "RPP:223-B:2",
             "RPP:223-B:0",
             "RPP:226-B:2",
             "RPP:216:1",
-            "RPP:216:6"
+            "RPP:226-C:0"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 7262,
+          "chars": 6914,
           "sent": [
             "RPP:223-B:2",
             "RPP:216:1",
+            "RPP:236:1",
             "RPP:235-D:0",
-            "RPP:216:7",
-            "RPP:226-C:1"
+            "RPP:235-D:1"
           ]
         },
         "sections k=1": {
@@ -4589,12 +4587,12 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23840,
+          "chars": 24674,
           "sent": [
             "RPP:223-B",
             "RPP:226-B",
             "RPP:216",
-            "RPP:235-D"
+            "RPP:226-C"
           ]
         },
         "hybrid +rewrite": {
@@ -4606,31 +4604,32 @@
             "RPP:223-B:2",
             "RPP:223-B:5",
             "RPP:223-B:0",
-            "RPP:216:4",
-            "RPP:223-B:3"
+            "RPP:223-B:3",
+            "RPP:216:4"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 19260,
+          "chars": 17593,
           "sent": [
             "RPP:223-B",
             "RPP:216",
-            "RPP:235-D"
+            "RPP:227-E"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23279,
+          "chars": 23674,
           "sent": [
             "RPP:223-B",
             "RPP:216",
+            "RPP:227-E",
+            "GOB:7-108",
             "RPP:235-D",
-            "RPP:226-B",
             "RPP:234"
           ]
         }
@@ -4675,13 +4674,13 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6845,
+          "chars": 6850,
           "sent": [
+            "RPP:216:7",
             "RPP:223-B:2",
             "RPP:223-B:0",
-            "RPP:223-B:5",
-            "RPP:216:7",
-            "RPP:216:6"
+            "RPP:216:4",
+            "RPP:223-B:5"
           ]
         },
         "hybrid+rerank": {
@@ -4701,9 +4700,9 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6497,
+          "chars": 9866,
           "sent": [
-            "RPP:223-B"
+            "RPP:216"
           ]
         },
         "sections k=2": {
@@ -4712,8 +4711,8 @@
           "section@1": false,
           "chars": 16363,
           "sent": [
-            "RPP:223-B",
-            "RPP:216"
+            "RPP:216",
+            "RPP:223-B"
           ]
         },
         "sections k=3": {
@@ -4722,8 +4721,8 @@
           "section@1": false,
           "chars": 20943,
           "sent": [
-            "RPP:223-B",
             "RPP:216",
+            "RPP:223-B",
             "RPP:226-B"
           ]
         },
@@ -4733,8 +4732,8 @@
           "section@1": false,
           "chars": 24674,
           "sent": [
-            "RPP:223-B",
             "RPP:216",
+            "RPP:223-B",
             "RPP:226-B",
             "RPP:226-C"
           ]
@@ -4743,13 +4742,13 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7099,
+          "chars": 6505,
           "sent": [
-            "RPP:223-B:2",
             "RPP:216:4",
+            "RPP:223-B:2",
             "RPP:223-B:5",
             "RPP:227-E:0",
-            "GOB:7-108:1"
+            "RPP:223-B:0"
           ]
         },
         "sections k=3 +rw": {
@@ -4758,8 +4757,8 @@
           "section@1": false,
           "chars": 17593,
           "sent": [
-            "RPP:223-B",
             "RPP:216",
+            "RPP:223-B",
             "RPP:227-E"
           ]
         },
@@ -4769,11 +4768,11 @@
           "section@1": false,
           "chars": 22656,
           "sent": [
-            "RPP:223-B",
             "RPP:216",
+            "RPP:223-B",
             "RPP:227-E",
-            "GOB:7-108",
             "RPP:234",
+            "GOB:7-108",
             "RPP:235-F"
           ]
         }
@@ -4805,26 +4804,26 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7691,
+          "chars": 7613,
           "sent": [
             "RPP:235-E:0",
             "RPP:226-C:1",
             "RPP:216:0",
             "RPP:216:6",
-            "NYC:26-510:6"
+            "RPP:223-B:2"
           ]
         },
         "hybrid": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 6936,
+          "chars": 6740,
           "sent": [
             "RPP:235-E:0",
-            "GOB:7-107:1",
-            "RPP:226-C:1",
-            "GOB:7-107:2",
-            "RPP:216:0"
+            "RPP:235-E:1",
+            "GOB:7-108:1",
+            "GOB:7-107:0",
+            "GOB:7-107:1"
           ]
         },
         "hybrid+rerank": {
@@ -4853,49 +4852,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 10258,
+          "chars": 13659,
           "sent": [
             "RPP:235-E",
-            "GOB:7-107"
+            "GOB:7-108"
           ]
         },
         "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 13989,
-          "sent": [
-            "RPP:235-E",
-            "GOB:7-107",
-            "RPP:226-C"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 23855,
-          "sent": [
-            "RPP:235-E",
-            "GOB:7-107",
-            "RPP:226-C",
-            "RPP:216"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 7032,
-          "sent": [
-            "RPP:235-E:0",
-            "RPP:235-E:1",
-            "GOB:7-108:1",
-            "GOB:7-107:2",
-            "GOB:7-108:2"
-          ]
-        },
-        "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": true,
@@ -4906,18 +4869,54 @@
             "GOB:7-107"
           ]
         },
-        "production": {
+        "sections k=4": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 21945,
+          "chars": 25012,
           "sent": [
             "RPP:235-E",
             "GOB:7-108",
             "GOB:7-107",
+            "RPP:226-C"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "complete": true,
+          "section@1": true,
+          "chars": 6610,
+          "sent": [
+            "RPP:235-E:0",
+            "RPP:235-E:1",
+            "GOB:7-108:1",
+            "RPP:235-A:0",
+            "GOB:7-107:0"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "complete": true,
+          "section@1": true,
+          "chars": 15363,
+          "sent": [
+            "RPP:235-E",
+            "GOB:7-108",
+            "RPP:235-A"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "complete": true,
+          "section@1": true,
+          "chars": 23301,
+          "sent": [
+            "RPP:235-E",
+            "GOB:7-108",
+            "RPP:235-A",
+            "GOB:7-107",
             "RPP:238-A",
-            "RPP:236",
-            "RPP:234"
+            "RPA:711"
           ]
         }
       }
@@ -4935,52 +4934,52 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 5847,
+          "chars": 5798,
           "sent": [
             "RPP:226-B:2",
             "RPP:226-C:3",
             "RPP:227-A:9",
-            "NYC:26-517:2",
-            "GOB:7-107:2"
+            "GOB:7-107:2",
+            "RPP:226-C:1"
           ]
         },
         "keyword": {
-          "answer": false,
+          "answer": true,
           "complete": false,
           "section@1": false,
-          "chars": 7553,
+          "chars": 7591,
           "sent": [
             "RPP:216:0",
             "RPP:226-C:1",
             "RPP:216:6",
             "RPP:235-E:0",
-            "NYC:26-517:2"
+            "RPA:711:4"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6730,
+          "chars": 6512,
           "sent": [
             "RPP:226-C:1",
-            "NYC:26-517:2",
             "RPP:216:0",
             "RPP:226-B:2",
+            "RPP:238-A:5",
             "RPP:226-C:3"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "complete": false,
-          "section@1": true,
-          "chars": 6952,
+          "section@1": false,
+          "chars": 6422,
           "sent": [
+            "RPP:238-A:5",
             "RPP:235-E:1",
             "RPP:216:0",
-            "RPP:226-B:2",
-            "RPP:216:6",
-            "RPP:227-A:8"
+            "RPP:226-C:0",
+            "RPP:226-B:2"
           ]
         },
         "sections k=1": {
@@ -4996,71 +4995,71 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 8923,
+          "chars": 13597,
           "sent": [
             "RPP:226-C",
-            "NYC:26-517"
+            "RPP:216"
           ]
         },
         "sections k=3": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 18789,
+          "chars": 18177,
           "sent": [
             "RPP:226-C",
-            "NYC:26-517",
-            "RPP:216"
+            "RPP:216",
+            "RPP:226-B"
           ]
         },
         "sections k=4": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 23369,
+          "chars": 24295,
           "sent": [
             "RPP:226-C",
-            "NYC:26-517",
             "RPP:216",
-            "RPP:226-B"
+            "RPP:226-B",
+            "RPP:238-A"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
-          "complete": false,
+          "complete": true,
           "section@1": false,
-          "chars": 7041,
+          "chars": 6732,
           "sent": [
             "RPP:226-C:1",
             "RPP:216:0",
-            "RPP:226-C:0",
-            "RPA:711:4",
-            "RPA:711:1"
+            "RPP:235-E:1",
+            "RPA:711:1",
+            "RPP:226-C:0"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": false,
           "section@1": false,
-          "chars": 20583,
+          "chars": 16233,
           "sent": [
             "RPP:226-C",
             "RPP:216",
-            "RPA:711"
+            "RPP:235-E"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 23628,
+          "chars": 22216,
           "sent": [
             "RPP:226-C",
             "RPP:216",
+            "RPP:235-E",
             "RPA:711",
-            "RPP:227-A",
             "RPP:234",
-            "RPP:235-E"
+            "RPP:227-A"
           ]
         }
       }
@@ -5078,52 +5077,52 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5595,
+          "chars": 4972,
           "sent": [
             "RPP:226-B:2",
             "RPP:226-B:0",
-            "NYC:26-511:21",
             "RPP:226-B:1",
-            "RPP:226-B:3"
+            "RPP:226-B:3",
+            "RPP:226-B:4"
           ]
         },
         "keyword": {
           "answer": false,
           "complete": false,
-          "section@1": false,
-          "chars": 7213,
+          "section@1": true,
+          "chars": 7149,
           "sent": [
-            "NYC:26-511:37",
             "RPP:226-B:2",
-            "NYC:26-511:26",
             "RPP:216:6",
-            "RPP:236:1"
+            "RPP:236:1",
+            "RPP:226-C:1",
+            "RPP:234:0"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": true,
-          "chars": 7016,
+          "chars": 6824,
           "sent": [
             "RPP:226-B:2",
             "RPP:236:1",
             "RPP:223-B:2",
             "RPP:236:0",
-            "NYC:26-511:37"
+            "RPP:223-B:5"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5455,
+          "chars": 4832,
           "sent": [
             "RPP:226-B:2",
             "RPP:236:1",
-            "NYC:26-511:21",
             "RPP:226-B:0",
-            "RPP:226-B:1"
+            "RPP:226-B:1",
+            "RPP:226-B:4"
           ]
         },
         "sections k=1": {
@@ -5160,12 +5159,12 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 20283,
+          "chars": 23833,
           "sent": [
             "RPP:226-B",
             "RPP:236",
             "RPP:223-B",
-            "NYC:26-511"
+            "RPP:216"
           ]
         },
         "hybrid +rewrite": {
@@ -5196,14 +5195,14 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 21313,
+          "chars": 20932,
           "sent": [
             "RPP:226-B",
             "RPP:236",
             "RPP:223-B",
             "RPP:234",
             "GOB:7-108",
-            "NYC:20-699.21"
+            "RPP:227-E"
           ]
         }
       }
@@ -5234,25 +5233,25 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 7842,
+          "chars": 7305,
           "sent": [
             "RPP:216:0",
-            "NYC:26-511.1:3",
-            "NYC:26-511:10",
             "RPP:235-E:0",
-            "NYC:26-510:6"
+            "RPP:232-A:0",
+            "RPP:214:3",
+            "RPA:711:4"
           ]
         },
         "hybrid": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6663,
+          "chars": 6797,
           "sent": [
-            "RPP:216:0",
             "RPP:232-A:0",
-            "NYC:26-516:1",
-            "NYC:26-512:2",
+            "RPP:238-A:5",
+            "RPP:216:0",
+            "RPP:227-C:9",
             "RPP:226-B:2"
           ]
         },
@@ -5260,55 +5259,55 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 6029,
+          "chars": 6555,
           "sent": [
             "RPP:227-C:9",
+            "RPP:227-A:4",
             "RPP:238-A:5",
-            "RPP:227-A:8",
-            "RPP:227-A:9",
-            "RPP:232-A:0"
+            "RPP:235-E:1",
+            "RPP:227-A:8"
           ]
         },
         "sections k=1": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 9866,
+          "chars": 1105,
           "sent": [
-            "RPP:216"
+            "RPP:232-A"
           ]
         },
         "sections k=2": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 10971,
+          "chars": 7223,
           "sent": [
-            "RPP:216",
-            "RPP:232-A"
+            "RPP:232-A",
+            "RPP:238-A"
           ]
         },
         "sections k=3": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 22324,
+          "chars": 17089,
           "sent": [
-            "RPP:216",
             "RPP:232-A",
-            "NYC:26-516"
+            "RPP:238-A",
+            "RPP:216"
           ]
         },
         "sections k=4": {
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 28382,
+          "chars": 20101,
           "sent": [
-            "RPP:216",
             "RPP:232-A",
-            "NYC:26-516",
-            "NYC:26-512"
+            "RPP:238-A",
+            "RPP:216",
+            "RPP:227-C"
           ]
         },
         "hybrid +rewrite": {
@@ -5328,7 +5327,7 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 26033,
+          "chars": 24568,
           "sent": [
             "RPP:227-C",
             "RPP:216",
@@ -5339,13 +5338,14 @@
           "answer": false,
           "complete": false,
           "section@1": false,
-          "chars": 23241,
+          "chars": 23753,
           "sent": [
             "RPP:227-C",
             "RPP:216",
             "RPP:227-A",
             "RPP:236-A",
-            "RPP:235-F"
+            "RPP:223-B",
+            "RPP:227"
           ]
         }
       }
@@ -5363,52 +5363,52 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5879,
+          "chars": 5568,
           "sent": [
             "RPP:235-J:0",
             "RPP:235-J:1",
-            "NYC:27-2018.2:0",
-            "NYC:27-2018.1:0",
-            "NYC:27-2018.2:1"
+            "RPP:227-C:3",
+            "RPP:226-B:2",
+            "RPP:216:4"
           ]
         },
         "keyword": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7204,
+          "chars": 7224,
           "sent": [
             "RPP:235-J:0",
-            "NYC:26-511:37",
-            "NYC:26-511:26",
             "RPP:216:6",
-            "RPP:226-C:1"
+            "RPP:226-C:1",
+            "RPP:236:1",
+            "RPP:223-B:2"
           ]
         },
         "hybrid": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5947,
+          "chars": 6129,
           "sent": [
             "RPP:235-J:0",
             "RPP:226-B:2",
             "RPP:216:4",
             "RPP:235-J:1",
-            "NYC:26-511:37"
+            "RPP:216:6"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5170,
+          "chars": 5649,
           "sent": [
             "RPP:235-J:0",
             "RPP:235-J:1",
-            "NYC:27-2018.1:0",
-            "NYC:27-2018.2:1",
-            "RPP:227-C:3"
+            "RPP:227-C:4",
+            "RPP:227-C:3",
+            "RPP:226-B:2"
           ]
         },
         "sections k=1": {
@@ -5445,50 +5445,50 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 23181,
+          "chars": 20035,
           "sent": [
             "RPP:235-J",
             "RPP:226-B",
             "RPP:216",
-            "NYC:26-511"
+            "RPP:227-C"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 7090,
+          "chars": 6487,
           "sent": [
             "RPP:235-J:0",
-            "NYC:27-2018.2:0",
-            "NYC:27-2018.1:0",
-            "NYC:27-2017.2:0",
-            "NYC:27-2017.5:0"
+            "RPP:216:4",
+            "GOB:7-108:8",
+            "RPP:223-B:0",
+            "RPP:223-B:3"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5561,
+          "chars": 22559,
           "sent": [
             "RPP:235-J",
-            "NYC:27-2018.2",
-            "NYC:27-2018.1"
+            "RPP:216",
+            "GOB:7-108"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 11087,
+          "chars": 22165,
           "sent": [
             "RPP:235-J",
-            "NYC:27-2018.2",
-            "NYC:27-2018.1",
-            "NYC:27-2017.2",
-            "NYC:27-2017.5",
-            "NYC:27-2017"
+            "RPP:216",
+            "GOB:7-108",
+            "RPP:223-B",
+            "RPP:227-E",
+            "RPP:226-B"
           ]
         }
       }
@@ -5604,8 +5604,8 @@
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:6",
-            "RPP:223-B:5",
             "RPP:235-I:0",
+            "RPP:223-B:5",
             "RPP:238-A:5"
           ]
         },
@@ -5616,22 +5616,22 @@
           "chars": 13114,
           "sent": [
             "RPP:238-A",
-            "RPP:223-B",
-            "RPP:235-I"
+            "RPP:235-I",
+            "RPP:223-B"
           ]
         },
         "production": {
           "answer": true,
           "complete": true,
           "section@1": false,
-          "chars": 20818,
+          "chars": 23137,
           "sent": [
             "RPP:238-A",
-            "RPP:223-B",
             "RPP:235-I",
+            "RPP:223-B",
             "GOB:7-108",
             "RPP:234",
-            "NYC:26-512"
+            "RPP:226-B"
           ]
         }
       }
@@ -5649,13 +5649,13 @@
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 4075,
+          "chars": 4415,
           "sent": [
             "RPP:230:0",
             "RPP:238-A:2",
-            "NYC:27-2008:0",
             "RPP:216:5",
-            "NYC:26-511:19"
+            "RPP:235-F:2",
+            "RPP:235-F:1"
           ]
         },
         "keyword": {
@@ -5674,69 +5674,69 @@
         "hybrid": {
           "answer": true,
           "complete": true,
-          "section@1": true,
-          "chars": 6948,
+          "section@1": false,
+          "chars": 6419,
           "sent": [
-            "RPP:230:0",
             "RPP:235-F:0",
+            "RPP:230:0",
             "RPP:216:4",
             "RPP:235-F:1",
-            "GOB:7-108:1"
+            "RPP:223-B:5"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "complete": true,
           "section@1": true,
-          "chars": 5757,
+          "chars": 5580,
           "sent": [
             "RPP:230:0",
-            "NYC:26-511:19",
-            "NYC:26-511:18",
             "RPP:216:6",
-            "RPP:223-B:5"
+            "RPP:223-B:5",
+            "RPP:216:5",
+            "RPP:226-B:2"
           ]
         },
         "sections k=1": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 990,
+          "answer": false,
+          "complete": false,
+          "section@1": false,
+          "chars": 3175,
           "sent": [
-            "RPP:230"
+            "RPP:235-F"
           ]
         },
         "sections k=2": {
           "answer": true,
           "complete": true,
-          "section@1": true,
+          "section@1": false,
           "chars": 4165,
           "sent": [
-            "RPP:230",
-            "RPP:235-F"
+            "RPP:235-F",
+            "RPP:230"
           ]
         },
         "sections k=3": {
           "answer": true,
           "complete": true,
-          "section@1": true,
+          "section@1": false,
           "chars": 14031,
           "sent": [
-            "RPP:230",
             "RPP:235-F",
+            "RPP:230",
             "RPP:216"
           ]
         },
         "sections k=4": {
           "answer": true,
           "complete": true,
-          "section@1": true,
-          "chars": 25054,
+          "section@1": false,
+          "chars": 20528,
           "sent": [
-            "RPP:230",
             "RPP:235-F",
+            "RPP:230",
             "RPP:216",
-            "GOB:7-108"
+            "RPP:223-B"
           ]
         },
         "hybrid +rewrite": {
@@ -5746,8 +5746,8 @@
           "chars": 6419,
           "sent": [
             "RPP:230:0",
-            "RPP:216:4",
             "RPP:223-B:5",
+            "RPP:216:4",
             "RPP:235-F:1",
             "RPP:235-F:0"
           ]
@@ -5759,8 +5759,8 @@
           "chars": 17353,
           "sent": [
             "RPP:230",
-            "RPP:216",
-            "RPP:223-B"
+            "RPP:223-B",
+            "RPP:216"
           ]
         },
         "production": {
@@ -5770,1722 +5770,10 @@
           "chars": 23737,
           "sent": [
             "RPP:230",
-            "RPP:216",
             "RPP:223-B",
+            "RPP:216",
             "RPP:235-F",
             "RPP:227-C"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q41",
-      "question": "Do I have to pay the broker's fee if the landlord is the one who hired the broker?",
-      "rewrites": [
-        "broker fee landlord hired broker tenant prohibited from paying residential rental",
-        "real estate broker compensation paid by owner residential lease tenant fee prohibition",
-        "landlord tenant fees unlawful charge tenant brokerage commission residential premises"
-      ],
-      "setups": {
-        "vector": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 5357,
-          "sent": [
-            "RPP:235-I:0",
-            "RPP:238-A:3",
-            "RPP:238-A:5",
-            "RPP:238-A:2",
-            "RPP:238-A:6"
-          ]
-        },
-        "keyword": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 7520,
-          "sent": [
-            "RPP:238-A:3",
-            "RPP:234:0",
-            "NYC:20-699.21:0",
-            "RPP:223-B:2",
-            "RPP:238-A:6"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 7242,
-          "sent": [
-            "RPP:238-A:3",
-            "NYC:20-699.21:0",
-            "RPP:238-A:6",
-            "RPP:238-A:5",
-            "RPP:234:0"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 6991,
-          "sent": [
-            "RPP:238-A:6",
-            "RPP:238-A:5",
-            "NYC:20-699.22:0",
-            "RPP:238-A:3",
-            "NYC:20-699.21:0"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6118,
-          "sent": [
-            "RPP:238-A"
-          ]
-        },
-        "sections k=2": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 7729,
-          "sent": [
-            "RPP:238-A",
-            "NYC:20-699.21"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 9687,
-          "sent": [
-            "RPP:238-A",
-            "NYC:20-699.21",
-            "RPP:234"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 14267,
-          "sent": [
-            "RPP:238-A",
-            "NYC:20-699.21",
-            "RPP:234",
-            "RPP:226-B"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 7111,
-          "sent": [
-            "NYC:20-699.21:0",
-            "RPP:234:0",
-            "RPP:223-B:5",
-            "RPP:238-A:6",
-            "RPP:238-A:3"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 10066,
-          "sent": [
-            "NYC:20-699.21",
-            "RPP:234",
-            "RPP:223-B"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 17327,
-          "sent": [
-            "NYC:20-699.21",
-            "RPP:234",
-            "RPP:223-B",
-            "RPP:238-A",
-            "NYC:20-699.22",
-            "RPP:235-F"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q42",
-      "question": "What's the minimum temperature my landlord has to keep my apartment at during the winter?",
-      "rewrites": [
-        "landlord duty to provide heat multiple dwelling minimum temperature",
-        "heat and hot water requirements residential tenancy occupied dwelling",
-        "owner obligation supply heat between October and May degrees Fahrenheit"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6388,
-          "sent": [
-            "NYC:27-2029:0",
-            "NYC:27-2030:0",
-            "NYC:27-2030:7",
-            "NYC:27-2031:0",
-            "GOB:7-108:7"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7338,
-          "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:26",
-            "RPP:216:6",
-            "NYC:26-511:25",
-            "RPP:226-B:2"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6685,
-          "sent": [
-            "NYC:27-2029:0",
-            "NYC:26-511:37",
-            "NYC:27-2030:0",
-            "NYC:26-511:26",
-            "NYC:27-2030:7"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6765,
-          "sent": [
-            "NYC:27-2029:0",
-            "NYC:27-2031:0",
-            "NYC:27-2030:0",
-            "NYC:26-511:26",
-            "NYC:27-2030:5"
-          ]
-        },
-        "sections k=1": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 1365,
-          "sent": [
-            "NYC:27-2029"
-          ]
-        },
-        "sections k=2": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 7263,
-          "sent": [
-            "NYC:27-2029",
-            "NYC:26-511"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 12108,
-          "sent": [
-            "NYC:27-2029",
-            "NYC:26-511",
-            "NYC:27-2030"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 21974,
-          "sent": [
-            "NYC:27-2029",
-            "NYC:26-511",
-            "NYC:27-2030",
-            "RPP:216"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 7219,
-          "sent": [
-            "NYC:27-2029:0",
-            "NYC:27-2028:0",
-            "NYC:27-2031:0",
-            "NYC:27-2030:7",
-            "NYC:27-2005:1"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 3857,
-          "sent": [
-            "NYC:27-2029",
-            "NYC:27-2028",
-            "NYC:27-2031"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 20496,
-          "sent": [
-            "NYC:27-2029",
-            "NYC:27-2028",
-            "NYC:27-2031",
-            "NYC:27-2030",
-            "NYC:27-2005",
-            "GOB:7-108"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q43",
-      "question": "How much can my landlord raise the rent when I renew my rent-stabilized lease?",
-      "rewrites": [
-        "rent stabilized lease renewal rent increase maximum adjustment",
-        "rent guidelines board annual increase stabilized housing accommodations",
-        "landlord lease renewal notice proposed rent increase tenant rights"
-      ],
-      "setups": {
-        "vector": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6543,
-          "sent": [
-            "NYC:26-511:23",
-            "NYC:26-511:6",
-            "RPP:226-C:0",
-            "RPP:226-C:3",
-            "RPP:226-C:1"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6964,
-          "sent": [
-            "RPP:226-C:1",
-            "RPP:226-C:0",
-            "NYC:26-516:8",
-            "NYC:26-511:10",
-            "NYC:26-511:26"
-          ]
-        },
-        "hybrid": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6663,
-          "sent": [
-            "RPP:226-C:0",
-            "RPP:226-C:1",
-            "NYC:26-511:6",
-            "NYC:26-511:32",
-            "NYC:26-511.1:3"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6029,
-          "sent": [
-            "NYC:26-511:6",
-            "RPP:226-C:0",
-            "RPP:226-C:1",
-            "RPP:226-C:3",
-            "NYC:26-511:32"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 3731,
-          "sent": [
-            "RPP:226-C"
-          ]
-        },
-        "sections k=2": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 9112,
-          "sent": [
-            "RPP:226-C",
-            "NYC:26-511"
-          ]
-        },
-        "sections k=3": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 16681,
-          "sent": [
-            "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-511.1"
-          ]
-        },
-        "sections k=4": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 22739,
-          "sent": [
-            "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-511.1",
-            "NYC:26-512"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7142,
-          "sent": [
-            "RPP:226-C:0",
-            "RPP:226-C:1",
-            "NYC:26-511:23",
-            "NYC:26-511:6",
-            "NYC:26-511:35"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 19220,
-          "sent": [
-            "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-511.1"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 23942,
-          "sent": [
-            "RPP:226-C",
-            "NYC:26-511",
-            "NYC:26-511.1",
-            "NYC:26-510",
-            "RPP:235-E"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q44",
-      "question": "Does my landlord have to provide air conditioning in the summer?",
-      "rewrites": [
-        "landlord obligation to provide air conditioning in dwelling unit",
-        "habitability heating and hot water services landlord duty multiple dwelling",
-        "essential services landlord failure to furnish services tenant remedies"
-      ],
-      "setups": {
-        "vector": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7372,
-          "sent": [
-            "GOB:7-108:7",
-            "NYC:27-2030:7",
-            "NYC:27-2030:2",
-            "NYC:27-2030:6",
-            "GOB:7-108:8"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7512,
-          "sent": [
-            "RPP:216:6",
-            "RPP:226-C:1",
-            "RPP:234:0",
-            "GOB:7-108:1",
-            "RPP:214:0"
-          ]
-        },
-        "hybrid": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7277,
-          "sent": [
-            "RPP:226-C:1",
-            "GOB:7-108:7",
-            "RPP:216:6",
-            "NYC:27-2030:7",
-            "NYC:27-2030:2"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": false,
-          "section@1": false,
-          "chars": 7567,
-          "sent": [
-            "NYC:26-512:4",
-            "NYC:27-2030:5",
-            "NYC:27-2030:2",
-            "NYC:27-2030:7",
-            "NYC:27-2030:4"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 3731,
-          "sent": [
-            "RPP:226-C"
-          ]
-        },
-        "sections k=2": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 14754,
-          "sent": [
-            "RPP:226-C",
-            "GOB:7-108"
-          ]
-        },
-        "sections k=3": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 24620,
-          "sent": [
-            "RPP:226-C",
-            "GOB:7-108",
-            "RPP:216"
-          ]
-        },
-        "sections k=4": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 30249,
-          "sent": [
-            "RPP:226-C",
-            "GOB:7-108",
-            "RPP:216",
-            "NYC:27-2030"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": false,
-          "section@1": false,
-          "chars": 7553,
-          "sent": [
-            "GOB:7-108:7",
-            "NYC:27-2030:7",
-            "NYC:27-2030:3",
-            "GOB:7-108:8",
-            "NYC:27-2030:4"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": false,
-          "section@1": false,
-          "chars": 20532,
-          "sent": [
-            "GOB:7-108",
-            "NYC:27-2030",
-            "NYC:27-2028"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": false,
-          "section@1": false,
-          "chars": 23833,
-          "sent": [
-            "GOB:7-108",
-            "NYC:27-2030",
-            "NYC:27-2028",
-            "NYC:27-2045",
-            "RPP:235"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q45",
-      "question": "How hot does the water in my apartment have to be, and when?",
-      "rewrites": [
-        "landlord obligation hot water supply multiple dwelling tenant temperature",
-        "multiple dwelling hot water heat supply requirements landlord duty to furnish",
-        "housing maintenance code hot water minimum temperature 120 degrees tenant"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 5197,
-          "sent": [
-            "NYC:27-2031:0",
-            "NYC:27-2029:0",
-            "NYC:27-2030:0",
-            "NYC:27-2028:0",
-            "NYC:27-2024:0"
-          ]
-        },
-        "keyword": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 7227,
-          "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:35",
-            "NYC:27-2027:0",
-            "NYC:27-2031:0",
-            "NYC:26-511:25"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6503,
-          "sent": [
-            "NYC:27-2031:0",
-            "NYC:27-2024:0",
-            "NYC:27-2005:1",
-            "NYC:26-511:37",
-            "NYC:27-2029:0"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6196,
-          "sent": [
-            "NYC:27-2031:0",
-            "NYC:27-2029:0",
-            "NYC:27-2005:1",
-            "NYC:27-2030:0",
-            "NYC:27-2028:0"
-          ]
-        },
-        "sections k=1": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 1473,
-          "sent": [
-            "NYC:27-2031"
-          ]
-        },
-        "sections k=2": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 2141,
-          "sent": [
-            "NYC:27-2031",
-            "NYC:27-2024"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6053,
-          "sent": [
-            "NYC:27-2031",
-            "NYC:27-2024",
-            "NYC:27-2005"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 14062,
-          "sent": [
-            "NYC:27-2031",
-            "NYC:27-2024",
-            "NYC:27-2005",
-            "NYC:26-511"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6868,
-          "sent": [
-            "NYC:27-2031:0",
-            "NYC:27-2024:0",
-            "NYC:27-2005:1",
-            "NYC:27-2029:0",
-            "NYC:27-2030:7"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6053,
-          "sent": [
-            "NYC:27-2031",
-            "NYC:27-2024",
-            "NYC:27-2005"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 14994,
-          "sent": [
-            "NYC:27-2031",
-            "NYC:27-2024",
-            "NYC:27-2005",
-            "NYC:27-2029",
-            "NYC:27-2030",
-            "RPP:235"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q46",
-      "question": "How often does my landlord have to repaint my apartment?",
-      "rewrites": [
-        "landlord obligation to repaint dwelling unit interior",
-        "landlord duty to maintain premises in good and safe condition multiple dwelling",
-        "repainting interior walls multiple dwelling landlord requirement frequency"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6023,
-          "sent": [
-            "NYC:27-2013:1",
-            "NYC:27-2013:2",
-            "NYC:27-2013:0",
-            "NYC:27-2013:3",
-            "RPP:226-C:3"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7338,
-          "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:26",
-            "RPP:216:6",
-            "NYC:26-511:25",
-            "RPP:226-B:2"
-          ]
-        },
-        "hybrid": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6724,
-          "sent": [
-            "NYC:26-511:37",
-            "RPP:226-B:2",
-            "NYC:26-511:26",
-            "NYC:26-511:28",
-            "RPP:226-C:1"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6755,
-          "sent": [
-            "NYC:27-2013:1",
-            "NYC:27-2013:2",
-            "NYC:27-2013:0",
-            "NYC:26-511:26",
-            "NYC:27-2013:3"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6308,
-          "sent": [
-            "NYC:26-511"
-          ]
-        },
-        "sections k=2": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 10888,
-          "sent": [
-            "NYC:26-511",
-            "RPP:226-B"
-          ]
-        },
-        "sections k=3": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 14619,
-          "sent": [
-            "NYC:26-511",
-            "RPP:226-B",
-            "RPP:226-C"
-          ]
-        },
-        "sections k=4": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 21116,
-          "sent": [
-            "NYC:26-511",
-            "RPP:226-B",
-            "RPP:226-C",
-            "RPP:223-B"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6660,
-          "sent": [
-            "NYC:27-2013:2",
-            "NYC:27-2013:1",
-            "NYC:27-2013:0",
-            "NYC:27-2045:0",
-            "NYC:27-2013:3"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 24081,
-          "sent": [
-            "NYC:27-2013",
-            "NYC:27-2045",
-            "RPP:216"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 23288,
-          "sent": [
-            "NYC:27-2013",
-            "NYC:27-2045",
-            "RPP:216",
-            "NYC:27-2005",
-            "RPP:227-E",
-            "NYC:27-2043.1"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q47",
-      "question": "My lease says no pets, but I've openly had my dog for six months and the landlord has known the whole time. Can they evict me over it?",
-      "rewrites": [
-        "landlord waiver of lease provision prohibiting pets by acceptance of rent with knowledge",
-        "tenant eviction summary proceeding for breach of lease covenant objectionable animal",
-        "landlord knowledge and acquiescence estoppel nonpayment or holdover residential tenancy"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6389,
-          "sent": [
-            "NYC:27-2009.1:0",
-            "RPP:226-C:3",
-            "RPA:749:1",
-            "NYC:27-2009.1:1",
-            "RPP:226-B:2"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6547,
-          "sent": [
-            "RPP:232-A:0",
-            "RPP:216:6",
-            "RPP:226-C:1",
-            "NYC:27-2009.1:0",
-            "RPP:211:0"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6418,
-          "sent": [
-            "NYC:27-2009.1:0",
-            "RPP:226-C:1",
-            "RPP:226-B:2",
-            "NYC:27-2009.1:1",
-            "RPP:226-C:0"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6472,
-          "sent": [
-            "NYC:27-2009.1:1",
-            "NYC:27-2009.1:0",
-            "RPP:236:1",
-            "RPP:216:7",
-            "RPP:227-A:9"
-          ]
-        },
-        "sections k=1": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 2385,
-          "sent": [
-            "NYC:27-2009.1"
-          ]
-        },
-        "sections k=2": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6116,
-          "sent": [
-            "NYC:27-2009.1",
-            "RPP:226-C"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 10696,
-          "sent": [
-            "NYC:27-2009.1",
-            "RPP:226-C",
-            "RPP:226-B"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 11801,
-          "sent": [
-            "NYC:27-2009.1",
-            "RPP:226-C",
-            "RPP:226-B",
-            "RPP:232-A"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 7065,
-          "sent": [
-            "RPP:226-C:1",
-            "NYC:27-2009.1:0",
-            "RPA:749:1",
-            "RPP:234:0",
-            "NYC:27-2009.1:1"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 9463,
-          "sent": [
-            "RPP:226-C",
-            "NYC:27-2009.1",
-            "RPA:749"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 19556,
-          "sent": [
-            "RPP:226-C",
-            "NYC:27-2009.1",
-            "RPA:749",
-            "RPP:234",
-            "RPP:216",
-            "RPP:232-A"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q48",
-      "question": "I have a 4-year-old. Does my landlord have to put guards on our windows?",
-      "rewrites": [
-        "landlord duty window guards children under ten multiple dwelling",
-        "window guard requirement lead-based paint hazard child under age of ten apartment",
-        "landlord obligation install window stops tenant household child habitability"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 5617,
-          "sent": [
-            "NYC:27-2043.1:0",
-            "NYC:27-2043.1:1",
-            "NYC:27-2043.1:2",
-            "RPP:235-F:1",
-            "NYC:27-2009.1:0"
-          ]
-        },
-        "keyword": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6305,
-          "sent": [
-            "NYC:27-2043.1:0",
-            "RPP:216:6",
-            "RPP:226-C:3",
-            "NYC:27-2043.1:1",
-            "RPP:223-B:2"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 5485,
-          "sent": [
-            "NYC:27-2043.1:0",
-            "NYC:27-2043.1:1",
-            "NYC:27-2043.1:2",
-            "RPP:216:6",
-            "RPP:226-C:3"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 5998,
-          "sent": [
-            "NYC:27-2043.1:0",
-            "NYC:27-2043.1:1",
-            "NYC:27-2043.1:2",
-            "RPP:216:6",
-            "RPP:235-F:1"
-          ]
-        },
-        "sections k=1": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 2694,
-          "sent": [
-            "NYC:27-2043.1"
-          ]
-        },
-        "sections k=2": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 12560,
-          "sent": [
-            "NYC:27-2043.1",
-            "RPP:216"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 16291,
-          "sent": [
-            "NYC:27-2043.1",
-            "RPP:216",
-            "RPP:226-C"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 19466,
-          "sent": [
-            "NYC:27-2043.1",
-            "RPP:216",
-            "RPP:226-C",
-            "RPP:235-F"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 5856,
-          "sent": [
-            "NYC:27-2043.1:0",
-            "NYC:27-2043.1:1",
-            "NYC:27-2043.1:2",
-            "RPP:235-F:1",
-            "RPP:235-F:0"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 15735,
-          "sent": [
-            "NYC:27-2043.1",
-            "RPP:235-F",
-            "RPP:216"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 19681,
-          "sent": [
-            "NYC:27-2043.1",
-            "RPP:235-F",
-            "RPP:216",
-            "RPP:226-B",
-            "NYC:27-2043",
-            "NYC:26-521"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q49",
-      "question": "Who is responsible for repairs in my apartment building, me or my landlord?",
-      "rewrites": [
-        "landlord obligation to make repairs and maintain premises in habitable condition",
-        "lessor duty to keep dwelling in repair multiple dwelling tenant",
-        "tenant right to repair and deduct or withhold rent for landlord failure to repair"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 4744,
-          "sent": [
-            "NYC:27-2005:2",
-            "NYC:27-2008:0",
-            "NYC:26-511:28",
-            "NYC:27-2005:0",
-            "RPP:226-B:4"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7500,
-          "sent": [
-            "NYC:26-511:37",
-            "RPP:216:1",
-            "NYC:26-511.1:1",
-            "NYC:26-511:26",
-            "RPP:216:6"
-          ]
-        },
-        "hybrid": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6902,
-          "sent": [
-            "NYC:26-511:28",
-            "NYC:26-511:37",
-            "NYC:26-511:26",
-            "RPP:216:1",
-            "NYC:26-511:29"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 6021,
-          "sent": [
-            "NYC:27-2008:0",
-            "NYC:26-511:28",
-            "NYC:27-2005:0",
-            "RPP:216:1",
-            "NYC:27-2005:2"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 4915,
-          "sent": [
-            "NYC:26-511"
-          ]
-        },
-        "sections k=2": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 14781,
-          "sent": [
-            "NYC:26-511",
-            "RPP:216"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 18693,
-          "sent": [
-            "NYC:26-511",
-            "RPP:216",
-            "NYC:27-2005"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 19397,
-          "sent": [
-            "NYC:26-511",
-            "RPP:216",
-            "NYC:27-2005",
-            "NYC:27-2008"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 6832,
-          "sent": [
-            "RPP:216:1",
-            "GOB:7-108:1",
-            "NYC:27-2005:0",
-            "NYC:27-2005:2",
-            "RPP:223-B:1"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 24801,
-          "sent": [
-            "RPP:216",
-            "GOB:7-108",
-            "NYC:27-2005"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 22272,
-          "sent": [
-            "RPP:216",
-            "GOB:7-108",
-            "NYC:27-2005",
-            "RPP:223-B",
-            "RPP:234",
-            "NYC:27-2008"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q50",
-      "question": "I'm rent-stabilized and my building stopped providing services it used to. Can I get my rent lowered?",
-      "rewrites": [
-        "rent stabilized tenant reduction of services rent overcharge",
-        "landlord decrease in essential services rent reduction rent stabilization",
-        "Division of Housing and Community Renewal rent adjustment for diminished services"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6305,
-          "sent": [
-            "NYC:26-514:1",
-            "NYC:26-514:0",
-            "NYC:26-512:2",
-            "NYC:26-512:4",
-            "NYC:26-513:3"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7762,
-          "sent": [
-            "NYC:26-511:3",
-            "NYC:26-517:0",
-            "RPP:235-E:0",
-            "NYC:26-511:10",
-            "NYC:26-511:14"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6878,
-          "sent": [
-            "NYC:26-514:0",
-            "NYC:26-512:2",
-            "NYC:26-511:23",
-            "NYC:26-511:35",
-            "NYC:26-514:1"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6256,
-          "sent": [
-            "NYC:26-514:0",
-            "NYC:26-514:1",
-            "NYC:26-512:2",
-            "NYC:26-512:4",
-            "NYC:26-512:0"
-          ]
-        },
-        "sections k=1": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 2345,
-          "sent": [
-            "NYC:26-514"
-          ]
-        },
-        "sections k=2": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 8403,
-          "sent": [
-            "NYC:26-514",
-            "NYC:26-512"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 15465,
-          "sent": [
-            "NYC:26-514",
-            "NYC:26-512",
-            "NYC:26-511"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 20657,
-          "sent": [
-            "NYC:26-514",
-            "NYC:26-512",
-            "NYC:26-511",
-            "NYC:26-517"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 6769,
-          "sent": [
-            "NYC:26-514:0",
-            "NYC:26-512:2",
-            "NYC:26-512:0",
-            "NYC:26-511:35",
-            "NYC:26-516:8"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 14871,
-          "sent": [
-            "NYC:26-514",
-            "NYC:26-512",
-            "NYC:26-511"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": true,
-          "chars": 23974,
-          "sent": [
-            "NYC:26-514",
-            "NYC:26-512",
-            "NYC:26-511",
-            "NYC:26-516",
-            "NYC:26-510"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q51",
-      "question": "Before I sign a lease, does my landlord have to tell me if the building has had bed bugs?",
-      "rewrites": [
-        "landlord disclosure of bed bug infestation to prospective tenant",
-        "landlord duty to disclose infestation of vermin or insects in dwelling unit",
-        "residential lease disclosure obligations pest infestation history"
-      ],
-      "setups": {
-        "vector": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 5879,
-          "sent": [
-            "RPP:235-J:0",
-            "RPP:235-J:1",
-            "NYC:27-2018.1:0",
-            "NYC:27-2018.2:0",
-            "NYC:27-2018.2:1"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6953,
-          "sent": [
-            "RPP:235-J:0",
-            "RPP:216:6",
-            "NYC:26-511.1:1",
-            "NYC:20-699.22:0",
-            "NYC:26-517:0"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 6106,
-          "sent": [
-            "RPP:235-J:0",
-            "RPP:226-B:2",
-            "RPP:235-J:1",
-            "RPP:216:6",
-            "NYC:27-2018.1:0"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 6020,
-          "sent": [
-            "RPP:235-J:0",
-            "RPP:235-J:1",
-            "NYC:27-2018.1:0",
-            "RPP:236:1",
-            "RPP:226-B:2"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 1670,
-          "sent": [
-            "RPP:235-J"
-          ]
-        },
-        "sections k=2": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6250,
-          "sent": [
-            "RPP:235-J",
-            "RPP:226-B"
-          ]
-        },
-        "sections k=3": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 16116,
-          "sent": [
-            "RPP:235-J",
-            "RPP:226-B",
-            "RPP:216"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 17610,
-          "sent": [
-            "RPP:235-J",
-            "RPP:226-B",
-            "RPP:216",
-            "NYC:27-2018.1"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 6602,
-          "sent": [
-            "RPP:235-J:0",
-            "NYC:27-2018.2:0",
-            "NYC:27-2018.1:0",
-            "NYC:27-2018.2:1",
-            "NYC:20-699.22:0"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 5561,
-          "sent": [
-            "RPP:235-J",
-            "NYC:27-2018.2",
-            "NYC:27-2018.1"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 9529,
-          "sent": [
-            "RPP:235-J",
-            "NYC:27-2018.2",
-            "NYC:27-2018.1",
-            "NYC:20-699.22",
-            "NYC:27-2017.5",
-            "NYC:27-2017.2"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q52",
-      "question": "Can I find out what the rent for my apartment was in past years?",
-      "rewrites": [
-        "rent registration history disclosure to tenant",
-        "landlord obligation to provide rent history of dwelling unit",
-        "division of housing and community renewal registered rent history"
-      ],
-      "setups": {
-        "vector": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 5021,
-          "sent": [
-            "RPP:226-C:3",
-            "NYC:26-517:4",
-            "NYC:26-516:1",
-            "NYC:26-510:3",
-            "NYC:26-511:37"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 7196,
-          "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:35",
-            "NYC:26-516:1",
-            "NYC:26-511:10",
-            "NYC:26-516:8"
-          ]
-        },
-        "hybrid": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6604,
-          "sent": [
-            "NYC:26-511:37",
-            "NYC:26-516:1",
-            "NYC:26-510:2",
-            "NYC:26-511:25",
-            "NYC:26-511:8"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6548,
-          "sent": [
-            "NYC:26-511:37",
-            "NYC:26-511:8",
-            "NYC:26-511:35",
-            "NYC:26-516:1",
-            "NYC:26-511:25"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 4630,
-          "sent": [
-            "NYC:26-511"
-          ]
-        },
-        "sections k=2": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 15983,
-          "sent": [
-            "NYC:26-511",
-            "NYC:26-516"
-          ]
-        },
-        "sections k=3": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 24868,
-          "sent": [
-            "NYC:26-511",
-            "NYC:26-516",
-            "NYC:26-510"
-          ]
-        },
-        "sections k=4": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 28599,
-          "sent": [
-            "NYC:26-511",
-            "NYC:26-516",
-            "NYC:26-510",
-            "RPP:226-C"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": false,
-          "complete": false,
-          "section@1": false,
-          "chars": 6739,
-          "sent": [
-            "NYC:26-516:1",
-            "NYC:26-516:7",
-            "NYC:26-517:2",
-            "NYC:26-517:4",
-            "NYC:26-517:0"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 25430,
-          "sent": [
-            "NYC:26-516",
-            "NYC:26-517",
-            "NYC:26-510"
-          ]
-        },
-        "production": {
-          "answer": true,
-          "complete": true,
-          "section@1": false,
-          "chars": 23599,
-          "sent": [
-            "NYC:26-516",
-            "NYC:26-517",
-            "NYC:26-510",
-            "GOB:7-107",
-            "RPP:235-E"
           ]
         }
       }

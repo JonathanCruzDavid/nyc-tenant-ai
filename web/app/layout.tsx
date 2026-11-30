@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "NYC Tenant AI: answers from NY law, with citations",
   description:
-    "Ask about your rights as a New York City renter. Answers come only from New York State and NYC law, with a citation for every claim.",
+    "Ask about your rights as a New York City renter. Answers come only from New York State law, with a citation for every claim.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

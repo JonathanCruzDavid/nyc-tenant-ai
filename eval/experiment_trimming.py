@@ -8,6 +8,7 @@ which matched the Opus answer eval question-for-question on the previous run.
 
 import json
 
+from eval.questions import load_questions
 from eval.rewrites import cached_rewrites
 from eval.run_retrieval import QUESTIONS, has_all_evidence
 from tenant_ai.db import connect
@@ -26,7 +27,7 @@ SETUPS = {  # name: retrieve_sections kwargs (all use rewriting and packing)
 
 
 def main() -> None:
-    qs = [q for q in map(json.loads, QUESTIONS.read_text(encoding="utf-8").splitlines()) if q["answerable"]]
+    qs = [q for q in load_questions() if q["answerable"]]
     rewrites = cached_rewrites(qs)
     print(f"{'setup':<36}{'complete':>9}{'chars':>9}  misses")
     with connect() as conn:

@@ -9,7 +9,7 @@ import argparse
 import json
 
 from .chunking import chunk_section, full_section
-from .config import CHUNKS_FILE, RAW_DIR, SECTIONS_FILE, get_settings, require
+from .config import CHUNKS_FILE, INCLUDE_CITY_LAW, RAW_DIR, SECTIONS_FILE, get_settings, require
 from .nysenate import OpenLegClient, iter_sections
 from .nyc_code import TEXT_FILE as CITY_TEXT_FILE, clean_city_text, iter_city_sections
 from .sources import NYC_LAW_ID, NYC_LAW_NAME, NYC_SECTIONS, SOURCES
@@ -30,6 +30,9 @@ def load_tree(client: OpenLegClient | None, law_id: str, refresh: bool) -> dict:
 
 def ingest_city() -> tuple[list, list]:
     """NYC Administrative Code sections listed in sources.NYC_SECTIONS (from the PDF text)."""
+    if not INCLUDE_CITY_LAW:
+        print("NYC code: skipped (INCLUDE_CITY_LAW is off; state law only)")
+        return [], []
     if not CITY_TEXT_FILE.exists():
         print("NYC code: skipped (no extracted text; see tenant_ai/nyc_code.py)")
         return [], []

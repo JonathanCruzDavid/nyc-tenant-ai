@@ -22,6 +22,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+from eval.questions import load_questions
 from eval.rewrites import cached_rewrites
 from tenant_ai.db import connect
 from tenant_ai.retrieve import (
@@ -58,7 +59,7 @@ def has_all_evidence(passages: list[tuple[str, str]], q: dict) -> bool:
 
 
 def main() -> None:
-    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    questions = load_questions()
     answerable = [q for q in questions if q["answerable"]]
 
     rewrites = cached_rewrites(answerable)  # LLM calls only for uncached questions

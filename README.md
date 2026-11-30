@@ -1,12 +1,12 @@
 # NYC Tenant AI
 
-Ask questions about your rights as a New York City renter and get answers from the actual text of New York State and New York City law, with a citation for every claim.
+Ask questions about your rights as a New York City renter and get answers from the actual text of New York State law, with a citation for every claim.
 
 > Legal information, not legal advice.
 
 ## Results
 
-Measured on 56 test questions (52 answerable, 4 out of scope). Each question's expected facts and evidence phrases were checked against the statute text. Answers are graded by an LLM grader (Claude Haiku 5.5). On fact checks it agrees with itself 99% of the time across repeated runs. In an audit of 88 of its verdicts, each checked against the statute text, it got all 16 fact verdicts right and 85/88 overall ([review](eval/review/grader-check.md)). That audit was model-assisted (Claude Opus 5.5); a human review is pending.
+Measured on 56 test questions (52 answerable, 4 out of scope) with state and city law indexed. The public version uses **state law only** (see Coverage). On the 40 state-law questions, the retrieval check, which matched answer completeness on 52/52 questions, scores 90% (36/40). Each question's expected facts and evidence phrases were checked against the statute text. Answers are graded by an LLM grader (Claude Haiku 5.5). On fact checks it agrees with itself 99% of the time across repeated runs. In an audit of 88 of its verdicts, each checked against the statute text, it got all 16 fact verdicts right and 85/88 overall ([review](eval/review/grader-check.md)). That audit was model-assisted (Claude Opus 5.5); a human review is pending.
 
 | | |
 |---|---|
@@ -26,14 +26,15 @@ Every experiment, including the ones that didn't work, is logged with numbers in
 
 ## Coverage
 
-88 sections of law:
+**Live: 42 sections of New York State law**, from the NY Senate Open Legislation API:
 - **NY General Obligations Law:** security deposits
 - **NY Real Property Law:** Good Cause Eviction, renewal and non-renewal notices, roommates, subletting, retaliation, receipts, bed bugs, fees, habitability, and more
 - **NY Real Property Actions and Proceedings Law:** eviction notices, lockouts
-- **NYC Administrative Code:** Housing Maintenance Code (heat, hot water, repairs, mold, pests, painting, pets, window guards, the 2030 cooling rule), Rent Stabilization Law, unlawful eviction, and the FARE Act (broker fees)
+
+**Built but off: NYC Administrative Code** (Housing Maintenance Code, Rent Stabilization Law, unlawful eviction, FARE Act; 45 more sections). The only current copies are published under terms that restrict republishing without permission, and the openly licensed copy found is years out of date. It stays off (`INCLUDE_CITY_LAW=false`) until reuse is cleared. The parser and evaluation support it, and turning it on is one re-index.
 
 ## How it works
-1. **Ingest:** pulls state statutes from the NY Senate Open Legislation API. City law comes from a PDF export of the NYC Administrative Code (`tenant_ai/nyc_code.py`). Text is split into chunks that each carry their own citation breadcrumb.
+1. **Ingest:** pulls state statutes from the NY Senate Open Legislation API. Optional city law comes from a PDF export of the NYC Administrative Code (`tenant_ai/nyc_code.py`, off by default). Text is split into chunks that each carry their own citation breadcrumb.
 2. **Index:** embeds chunks with a local model (`bge-small-en-v1.5`) into Postgres with pgvector, plus a full-text index.
 3. **Rewrite:** Claude Haiku turns the renter's question into up to 3 searches phrased the way a statute would put it.
 4. **Retrieve:** runs keyword and vector search for the question and each rewrite, merged with Reciprocal Rank Fusion. Matching chunks are expanded to their statute sections and packed into a ~24K-character budget; long sections are trimmed to their most relevant parts.
