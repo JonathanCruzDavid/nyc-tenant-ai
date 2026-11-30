@@ -16,6 +16,7 @@ from pathlib import Path
 
 import anthropic
 
+from eval.rewrites import cached_rewrites
 from eval.run_answers import GRADER_MODEL, QUESTIONS, evaluate_model
 from tenant_ai.db import connect
 from tenant_ai.retrieve import retrieve_sections
@@ -41,7 +42,9 @@ def main() -> None:
 
     questions = [json.loads(l) for l in QUESTIONS.read_text(encoding="utf-8").splitlines() if l.strip()]
     with connect() as conn:
-        retrieved = {q["id"]: retrieve_sections(conn, q["question"]) for q in questions}
+        rewrites = cached_rewrites(questions)
+        retrieved = {q["id"]: retrieve_sections(conn, q["question"], rewrites=rewrites[q["id"]])
+                     for q in questions}
     client = anthropic.Anthropic()
 
     runs = [[evaluate_model(m, questions, retrieved, client, True, args.grader) for m in ANSWER_MODELS]

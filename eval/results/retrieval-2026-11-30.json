@@ -39,12 +39,27 @@
       "answer": 0.9583333333333334,
       "section@1": 0.6666666666666666,
       "chars": 26025.0
+    },
+    "hybrid +rewrite": {
+      "answer": 0.875,
+      "section@1": 0.75,
+      "chars": 7364.833333333333
+    },
+    "sections k=3 +rw": {
+      "answer": 0.9583333333333334,
+      "section@1": 0.75,
+      "chars": 21951.25
     }
   },
   "questions": [
     {
       "id": "q01",
       "question": "My landlord wants two months' rent as a security deposit. Is that allowed?",
+      "rewrites": [
+        "security deposit limit landlord residential dwelling unit one month rent",
+        "landlord collection of security deposit in excess of rent amount prohibited",
+        "security deposit tenant rental agreement statutory maximum general obligations law"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -131,12 +146,39 @@
             "GOB:7-105",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7458,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-107:0",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-107:6"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q02",
       "question": "I'm moving into a rent-stabilized apartment in Brooklyn. What's the most they can ask me for as a deposit?",
+      "rewrites": [
+        "security deposit limit rent stabilized dwelling unit one month rent",
+        "landlord security deposit maximum amount tenant residential premises New York",
+        "security deposit interest escrow account landlord tenant obligations"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -223,12 +265,39 @@
             "GOB:7-101",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7458,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-107:3",
+            "GOB:7-108:1",
+            "GOB:7-108:3",
+            "GOB:7-107:6"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 23882,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-101"
+          ]
         }
       }
     },
     {
       "id": "q03",
       "question": "I'm renting a beach house for the summer, about 3 months. Can the deposit be bigger than one month's rent?",
+      "rewrites": [
+        "security deposit limit amount not exceed one month rent residential tenancy",
+        "security deposit maximum amount landlord tenant seasonal or short-term occupancy",
+        "rental agreement deposit exceeding monthly rent prohibited penalty landlord"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -315,12 +384,39 @@
             "RPP:238-A",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7638,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:6",
+            "GOB:7-108:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": false,
+          "chars": 24763,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "RPP:238-A"
+          ]
         }
       }
     },
     {
       "id": "q04",
       "question": "Can my landlord keep part of my deposit for normal wear and tear?",
+      "rewrites": [
+        "security deposit deduction normal wear and tear landlord retention",
+        "landlord withholding portion of security deposit itemized statement dwelling unit",
+        "rent security deposit prohibited deductions ordinary deterioration tenant surrender premises"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -407,12 +503,39 @@
             "GOB:7-105",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7498,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:0",
+            "GOB:7-107:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q05",
       "question": "The tenant before me left holes in the walls. Now my landlord wants to take the repair cost out of my deposit. Can they?",
+      "rewrites": [
+        "security deposit deductions for damage beyond normal wear and tear",
+        "landlord itemized statement of deductions from tenant security deposit",
+        "tenant liability for damage caused by prior occupant and landlord repair costs"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -499,12 +622,39 @@
             "GOB:7-105",
             "RPP:238-A"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7498,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:0",
+            "GOB:7-107:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q06",
       "question": "What is my landlord actually allowed to take out of my security deposit?",
+      "rewrites": [
+        "security deposit deductions landlord tenant New York",
+        "lawful deductions from security deposit unpaid rent damages beyond normal wear and tear",
+        "landlord return of security deposit itemized statement penalty"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -591,12 +741,39 @@
             "GOB:7-105",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7560,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:1",
+            "GOB:7-108:3",
+            "GOB:7-107:0",
+            "GOB:7-105:4"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q07",
       "question": "I moved out three weeks ago and haven't gotten my deposit back or any letter. What are my rights?",
+      "rewrites": [
+        "landlord return security deposit within fourteen days after tenant vacates dwelling unit",
+        "landlord failure to return security deposit itemized statement penalty tenant",
+        "security deposit forfeiture withholding deductions notice requirement residential tenancy"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -683,12 +860,39 @@
             "GOB:7-105",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7550,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-107:2",
+            "GOB:7-108:3",
+            "GOB:7-108:2",
+            "GOB:7-108:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q08",
       "question": "If I take my landlord to small claims court over my deposit, who has to prove the deductions were fair?",
+      "rewrites": [
+        "landlord burden of proof security deposit deductions small claims",
+        "landlord obligation to return security deposit itemized statement of deductions",
+        "tenant action to recover security deposit penalty for bad faith retention"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -775,12 +979,39 @@
             "GOB:7-105",
             "GOB:7-101"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7612,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-105:4",
+            "GOB:7-108:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q09",
       "question": "What happens to a landlord who deliberately refuses to return a security deposit?",
+      "rewrites": [
+        "landlord willful failure to return security deposit penalty damages",
+        "security deposit wrongful retention bad faith landlord liability twice the amount",
+        "landlord obligation return security deposit within fourteen days tenant vacates"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -867,12 +1098,39 @@
             "GOB:7-108",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7369,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-105:4",
+            "GOB:7-107:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q10",
       "question": "Can I do a walkthrough before moving in so I don't get blamed later for damage that was already there?",
+      "rewrites": [
+        "landlord tenant inspection of premises prior to occupancy condition report",
+        "security deposit itemized statement deductions for damage existing at commencement of tenancy",
+        "tenant right to inspect dwelling unit and document preexisting conditions move-in"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -959,12 +1217,39 @@
             "RPP:235-B",
             "GOB:7-109"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:2",
+            "GOB:7-107:1",
+            "GOB:7-108:2",
+            "GOB:7-107:3"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20946,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:235-B"
+          ]
         }
       }
     },
     {
       "id": "q11",
       "question": "I'm moving out next month. Is there a way to find out what the landlord plans to charge me for before I leave, so I can fix it myself?",
+      "rewrites": [
+        "landlord pre-termination inspection tenant opportunity to cure damages security deposit",
+        "tenant request for pre-move-out inspection itemized statement of damages deductions",
+        "landlord obligation to notify tenant of intended deductions from security deposit prior to surrender of premises"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -1051,12 +1336,39 @@
             "GOB:7-107",
             "RPP:235-B"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:1",
+            "GOB:7-108:2",
+            "GOB:7-107:3",
+            "GOB:7-107:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q12",
       "question": "If I only give my landlord one week's notice that I'm leaving, do they still have to tell me about a move-out inspection?",
+      "rewrites": [
+        "landlord tenant notice of termination tenancy one month written notice",
+        "landlord duty to inspect premises before tenant vacates and notify tenant of right to attend inspection",
+        "security deposit itemized statement deductions after tenant surrenders possession"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -1143,12 +1455,39 @@
             "GOB:7-105",
             "RPP:235-B"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-108:1",
+            "GOB:7-107:3",
+            "GOB:7-107:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q13",
       "question": "Is my landlord allowed to just put my deposit in their personal bank account and spend it?",
+      "rewrites": [
+        "landlord security deposit commingling personal account prohibited",
+        "security deposit held in trust for tenant landlord use of deposit penalty",
+        "landlord failure to deposit security money in banking organization trust fund"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -1235,12 +1574,39 @@
             "GOB:7-108",
             "GOB:7-107"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7258,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-107:1",
+            "GOB:7-107:0"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": false,
+          "chars": 21940,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103"
+          ]
         }
       }
     },
     {
       "id": "q14",
       "question": "Do I earn interest on my security deposit?",
+      "rewrites": [
+        "security deposit interest rate payable to tenant",
+        "landlord obligation to pay interest on security deposit money held in banking organization",
+        "general obligations law deposit of money as security for rental agreement interest accrual"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -1327,12 +1693,39 @@
             "GOB:7-103",
             "GOB:7-101"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7287,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-103:2",
+            "GOB:7-107:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": false,
+          "chars": 21940,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103"
+          ]
         }
       }
     },
     {
       "id": "q15",
       "question": "My building only has 4 apartments. Does my landlord have to put my deposit in an interest-bearing account?",
+      "rewrites": [
+        "security deposit interest-bearing account landlord buildings with six or fewer residential units",
+        "security deposit held in trust escrow account interest payable to tenant",
+        "landlord obligations deposit banking organization interest rate calculation residential dwelling"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -1419,12 +1812,39 @@
             "GOB:7-103",
             "GOB:7-105"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7638,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-108:6",
+            "GOB:7-107:0"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": false,
+          "chars": 21940,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103"
+          ]
         }
       }
     },
     {
       "id": "q16",
       "question": "Is my landlord supposed to tell me which bank my security deposit is in?",
+      "rewrites": [
+        "landlord security deposit banking institution notice to tenant name and address",
+        "security deposit placed in banking organization interest-bearing account disclosure",
+        "general obligations law security deposit trust funds deposited in banking organization notice"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -1511,12 +1931,39 @@
             "GOB:7-105",
             "GOB:7-108"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7414,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-105:4",
+            "GOB:7-108:3",
+            "GOB:7-107:6"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 13980,
+          "sent": [
+            "GOB:7-103",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q17",
       "question": "My building just got sold to a new owner. Who is responsible for giving back my deposit now?",
+      "rewrites": [
+        "transfer of landlord interest security deposit successor liability",
+        "sale of rental premises tenant security deposit obligations new owner",
+        "grantee of premises liable for return of security deposit to tenant"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -1603,12 +2050,39 @@
             "GOB:7-105",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": false,
+          "chars": 8113,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-105:4",
+            "GOB:7-105:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": false,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q18",
       "question": "The new owner of my building sent me a letter saying they have no record of my security deposit. What should I do?",
+      "rewrites": [
+        "landlord transfer of building security deposit successor owner liability",
+        "tenant security deposit receipt return obligation new owner records",
+        "landlord failure to account for security deposit penalty tenant remedies"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -1695,12 +2169,39 @@
             "GOB:7-105",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 8038,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-105:4",
+            "GOB:7-108:5"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q19",
       "question": "My lease says I give up my right to get my deposit back within 14 days. Is that enforceable?",
+      "rewrites": [
+        "security deposit waiver of tenant rights void unenforceable lease provision",
+        "landlord return of security deposit within fourteen days after tenant vacates",
+        "lease agreement provision waiving tenant rights to security deposit prohibited"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -1787,12 +2288,39 @@
             "GOB:7-105",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7569,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-107:6",
+            "GOB:7-105:4"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q20",
       "question": "Can the state go after a landlord who keeps breaking the security deposit rules?",
+      "rewrites": [
+        "landlord security deposit violations penalties New York General Obligations Law 7-108",
+        "attorney general enforcement against landlord unlawful retention of security deposit",
+        "civil penalty liability of landlord for failure to deposit security money in trust account"
+      ],
       "setups": {
         "vector": {
           "answer": false,
@@ -1879,12 +2407,39 @@
             "GOB:7-108",
             "GOB:7-103"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": false,
+          "chars": 8113,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-105:4",
+            "GOB:7-108:1",
+            "GOB:7-105:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": false,
+          "section@1": false,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
         }
       }
     },
     {
       "id": "q21",
       "question": "How much can a landlord charge me for an application fee in New York?",
+      "rewrites": [
+        "landlord application fee limit residential tenant New York",
+        "rental application fee prospective tenant credit check verification cost",
+        "income eligibility screening fee residential premises landlord reimbursement"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -1971,12 +2526,39 @@
             "GOB:7-108",
             "GOB:7-101"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "RPP:238-A:1",
+            "GOB:7-108:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 24763,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
         }
       }
     },
     {
       "id": "q22",
       "question": "My rent was due on the 1st, I paid on the 4th, and my landlord charged me a $75 late fee. Is that legal?",
+      "rewrites": [
+        "late fee residential rent payment grace period landlord tenant",
+        "limitation on late charges for rent paid after due date dwelling unit",
+        "rent late payment penalty amount cap New York residential lease"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -2063,12 +2645,39 @@
             "GOB:7-108",
             "RPP:235-B"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6563,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:6",
+            "GOB:7-107:0",
+            "RPP:238-A:1",
+            "RPP:238-A:3"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 24763,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
         }
       }
     },
     {
       "id": "q23",
       "question": "My rent check bounced. Can my landlord charge me a fee for that?",
+      "rewrites": [
+        "landlord charge tenant fee dishonored check rent",
+        "returned payment late charge residential tenant New York",
+        "dishonored instrument fee lessee residential premises"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -2155,12 +2764,39 @@
             "GOB:7-107",
             "GOB:7-105"
           ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6615,
+          "sent": [
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "RPP:238-A:3",
+            "RPP:238-A:1",
+            "GOB:7-108:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 24763,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
         }
       }
     },
     {
       "id": "q24",
       "question": "There's a serious mold problem in my apartment and it's making me sick. Does my landlord have a legal duty to fix it?",
+      "rewrites": [
+        "landlord duty to repair conditions dangerous to life health or safety multiple dwelling",
+        "warranty of habitability residential premises mold infestation landlord obligation",
+        "tenant remedies landlord failure to make repairs rent abatement hazardous condition"
+      ],
       "setups": {
         "vector": {
           "answer": true,
@@ -2244,6 +2880,28 @@
           "sent": [
             "RPP:235-B",
             "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6584,
+          "sent": [
+            "RPP:235-B:0",
+            "RPP:235-B:1",
+            "GOB:7-108:1",
+            "GOB:7-107:1",
+            "GOB:7-107:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20946,
+          "sent": [
+            "RPP:235-B",
             "GOB:7-108",
             "GOB:7-107"
           ]

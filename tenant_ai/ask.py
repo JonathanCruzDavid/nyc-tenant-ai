@@ -11,6 +11,7 @@ import time
 
 from .db import connect
 from .retrieve import retrieve, retrieve_sections
+from .rewrite import rewrite_query
 
 
 def main() -> None:
@@ -23,10 +24,16 @@ def main() -> None:
 
     t0 = time.perf_counter()
     with connect() as conn:
-        passages = retrieve(conn, args.question) if args.chunks else retrieve_sections(conn, args.question)
+        rewrites = [] if args.chunks else rewrite_query(args.question)
+        passages = (retrieve(conn, args.question) if args.chunks
+                    else retrieve_sections(conn, args.question, rewrites=rewrites))
     t_retrieve = time.perf_counter() - t0
 
     if args.show_passages or args.retrieve_only:
+        if rewrites:
+            print("\n── Searched for ──")
+            for text in [args.question, *rewrites]:
+                print(f"- {text}")
         print("\n── Retrieved passages ──")
         for i, p in enumerate(passages, 1):
             snippet = textwrap.shorten(p.text.split("\n\n", 1)[-1], 160)

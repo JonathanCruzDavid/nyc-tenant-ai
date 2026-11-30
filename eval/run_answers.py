@@ -30,6 +30,7 @@ from pathlib import Path
 import anthropic
 from pydantic import BaseModel
 
+from eval.rewrites import cached_rewrites
 from tenant_ai.answer import PRICES, SYSTEM_PROMPT, answer
 from tenant_ai.config import get_settings
 from tenant_ai.db import connect
@@ -191,8 +192,12 @@ def main() -> None:
 
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     with connect() as conn:  # retrieval once, shared by every model, so only the model differs
-        search = retrieve_sections if args.retrieval == "sections" else retrieve
-        retrieved = {q["id"]: search(conn, q["question"]) for q in questions}
+        if args.retrieval == "sections":  # production: query rewriting + whole sections
+            rewrites = cached_rewrites(questions)
+            retrieved = {q["id"]: retrieve_sections(conn, q["question"], rewrites=rewrites[q["id"]])
+                         for q in questions}
+        else:
+            retrieved = {q["id"]: retrieve(conn, q["question"]) for q in questions}
 
     client = anthropic.Anthropic()
     results = [evaluate_model(m, questions, retrieved, client, args.regrade, args.grader) for m in args.models]

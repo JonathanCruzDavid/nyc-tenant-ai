@@ -22,6 +22,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+from eval.rewrites import cached_rewrites
 from tenant_ai.db import connect
 from tenant_ai.retrieve import (
     CANDIDATES_PER_SEARCH,
@@ -52,6 +53,8 @@ def main() -> None:
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     answerable = [q for q in questions if q["answerable"]]
 
+    rewrites = cached_rewrites(answerable)  # LLM calls only for uncached questions
+
     per_question = []
     with connect() as conn:
         chunk_text = dict(conn.execute("SELECT id, text FROM chunks").fetchall())
@@ -67,8 +70,12 @@ def main() -> None:
             sent = {name: [(i, chunk_text[i]) for i in ids] for name, ids in runs.items()}
             for k in (1, 2, 3, 4):
                 sent[f"sections k={k}"] = [(p.id, p.text) for p in retrieve_sections(conn, q["question"], k)]
+            sent["hybrid +rewrite"] = [(i, chunk_text[i]) for i in
+                                       hybrid_ranking(conn, q["question"], rewrites[q["id"]])[:TOP_CHUNKS]]
+            sent["sections k=3 +rw"] = [(p.id, p.text) for p in
+                                        retrieve_sections(conn, q["question"], 3, rewrites[q["id"]])]
 
-            row = {"id": q["id"], "question": q["question"], "setups": {}}
+            row = {"id": q["id"], "question": q["question"], "rewrites": rewrites[q["id"]], "setups": {}}
             for name, passages in sent.items():
                 row["setups"][name] = {
                     "answer": has_evidence(passages, q["evidence"]),
@@ -94,7 +101,7 @@ def main() -> None:
     for name, m in summary.items():
         print(f"{name:<17}{m['answer']:>8.0%}{m['section@1']:>11.0%}{m['chars']:>8,.0f}")
 
-    production = f"sections k={__import__('tenant_ai.retrieve', fromlist=['MAX_SECTIONS']).MAX_SECTIONS}"
+    production = "sections k=3 +rw"
     misses = [row for row in per_question if not row["setups"][production]["answer"]]
     if misses:
         print(f"\nAnswer text not sent to Claude with {production} (production):")

@@ -182,3 +182,25 @@ So "no unsupported claims" is understated, and differences of one or two questio
 - **The fixed grader exposed a real gap between the models.** Haiku's *answers* misread the same § 7-108(1-a) exception list that Haiku-as-grader used to misread. For example, on q19 it says the 14-day rule may not cover ordinary apartments. Grader v1 couldn't catch that. Opus is ahead by about 15 points on "all facts", so **Opus stays the answer model**.
 - **Most remaining "unsupported" flags are real but mild.** The answers add true general knowledge that isn't in the statute: "withholding rent risks eviction", "you can sue in small claims", "your lease controls roommates". The system prompt says not to fill gaps from general knowledge, so this is a **prompt issue to fix and measure next**. A few flags are still over-strict ("mold that's making you sick is a dangerous condition").
 - **Caveat:** the grader prompt was tuned on these same 30 questions, so it may be fit to them. Its real error rate comes from the human review in `eval/review/grader-check.md` (10 items).
+
+### 2026-11-30: query rewriting + "no outside knowledge" prompt
+
+**Query rewriting** (`tenant_ai/rewrite.py`): Haiku 5.5 rewrites the question into up to 3 statute-style searches. All of them, plus the original question, go through hybrid search and are merged with RRF. The prompt is generic and contains no mappings taken from the eval set. Rewrites are cached for repeatable evals. It costs about $0.0003 and 2 seconds per question.
+
+| Retrieval | Answer text reached Claude | Top passage from right section |
+|---|---|---|
+| Top 5 chunks | 79% | 67% |
+| Top 5 chunks + rewriting | **88%** | **75%** |
+| Top 3 sections | 96% | 67% |
+| **Top 3 sections + rewriting (production)** | **96%** | **75%** |
+
+There were no regressions. **q20 still misses, but now for a different reason.** The rewrites do say "attorney general enforcement", and keyword search ranks § 7-109 #6–7 for them. But the small embedding model puts it 21st of 42, matching on "landlord/security deposit" over "attorney general". The many-chunk deposit sections also fill all 3 section slots. Next experiment: a larger embedding model (`bge-base-en-v1.5`, free and local).
+
+**Prompt:** extended "don't use general knowledge" to everything said about the law: where to sue, what courts do, eviction risk, how leases or other laws apply. Practical non-legal steps are still allowed.
+
+| Opus 5.5 (grader v2) | All facts | No unsupported claims | $/q |
+|---|---|---|---|
+| Before | 96% | 63–70% (two grading runs) | $0.059 |
+| **After** | **96%** | **77%** | $0.060 |
+
+The outside-knowledge additions ("withholding rent risks eviction", "sue in small claims") are gone. The +7 to 14 point gain is 2–4 questions, against 1–2 questions of grader noise, so it's likely real but small. Most remaining flags turn on whether *rent-controlled* units fall under § 7-108(1-a). The grader errs both ways on that: on q09 it calls Opus's correct reading wrong, and on u05 it misses the § 235-b(2) waiver rule. The human review will show how often.

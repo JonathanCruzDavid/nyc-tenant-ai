@@ -70,16 +70,20 @@ def fetch_passages(conn: psycopg.Connection, ids: list[str]) -> list[Passage]:
     return [by_id[i] for i in ids if i in by_id]
 
 
-def hybrid_ranking(conn: psycopg.Connection, query: str) -> list[str]:
-    """Chunk IDs, best first: vector + keyword search merged with RRF."""
-    fused = reciprocal_rank_fusion([vector_search(conn, query), keyword_search(conn, query)])
-    return [doc_id for doc_id, _ in fused]
+def hybrid_ranking(conn: psycopg.Connection, query: str, rewrites: list[str] = ()) -> list[str]:
+    """Chunk IDs, best first: vector + keyword search for the question and for each
+    rewrite (see rewrite.py), all merged with RRF."""
+    lists = []
+    for q in [query, *rewrites]:
+        lists += [vector_search(conn, q), keyword_search(conn, q)]
+    return [doc_id for doc_id, _ in reciprocal_rank_fusion(lists)]
 
 
 MAX_SECTIONS = 3  # chosen with eval/run_retrieval.py: see PLAN.md > Results log
 
 
-def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = MAX_SECTIONS) -> list[Passage]:
+def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = MAX_SECTIONS,
+                      rewrites: list[str] = ()) -> list[Passage]:
     """Parent-document retrieval: rank chunks, then return the whole sections the top
     chunks belong to (best section first, no duplicates).
 
@@ -88,7 +92,7 @@ def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = 
     so Claude gets the whole section.
     """
     section_ids: list[str] = []
-    for chunk_id in hybrid_ranking(conn, query):
+    for chunk_id in hybrid_ranking(conn, query, rewrites):
         section_id = chunk_id.rsplit(":", 1)[0]
         if section_id not in section_ids:
             section_ids.append(section_id)
