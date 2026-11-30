@@ -45,15 +45,15 @@ def main() -> None:
     for source in V1_SOURCES:
         tree = load_tree(client, source.law_id, args.refresh)
         law_name = tree["info"]["name"]
-        kept = [s for s in iter_sections(tree) if source.sections.match(s["locationId"])]
+        kept = [(s, anc) for s, anc in iter_sections(tree) if source.sections.match(s["locationId"])]
         if not kept:
             raise SystemExit(f"{source.law_id}: no sections matched {source.sections.pattern}")
-        for section in kept:
+        for section, ancestors in kept:
             if section.get("repealed"):
                 continue
-            chunks.extend(chunk_section(source.law_id, law_name, section))
+            chunks.extend(chunk_section(source.law_id, law_name, section, ancestors))
         print(f"{source.law_id} ({law_name}): {len(kept)} sections -> "
-              f"{', '.join(s['locationId'] for s in kept)}")
+              f"{', '.join(s['locationId'] for s, _ in kept)}")
 
     CHUNKS_FILE.parent.mkdir(parents=True, exist_ok=True)
     with CHUNKS_FILE.open("w", encoding="utf-8") as f:

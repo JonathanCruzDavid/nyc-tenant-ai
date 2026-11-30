@@ -46,13 +46,17 @@ class OpenLegClient:
         return self._get(f"/laws/{law_id}", full="true")
 
 
-def iter_sections(tree: dict) -> Iterator[dict]:
-    """Walk the nested law tree and yield every SECTION node (depth-first, in order)."""
+def iter_sections(tree: dict) -> Iterator[tuple[dict, list[dict]]]:
+    """Walk the nested law tree and yield (section, ancestors) for every SECTION node,
+    depth-first and in order. Ancestors are the ARTICLE/TITLE/PART nodes above it,
+    outermost first (the law's root CHAPTER node is left out)."""
 
-    def walk(node: dict) -> Iterator[dict]:
+    def walk(node: dict, ancestors: list[dict]) -> Iterator[tuple[dict, list[dict]]]:
         if node.get("docType") == "SECTION":
-            yield node
+            yield node, ancestors
+            return
+        below = ancestors if node.get("docType") == "CHAPTER" else ancestors + [node]
         for child in (node.get("documents") or {}).get("items", []):
-            yield from walk(child)
+            yield from walk(child, below)
 
-    yield from walk(tree["documents"])
+    yield from walk(tree["documents"], [])

@@ -1,0 +1,266 @@
+{
+  "summary": {
+    "vector": {
+      "hit@1": 0.5833333333333334,
+      "hit@5": 0.7916666666666666,
+      "MRR": 0.6720129985754987
+    },
+    "keyword": {
+      "hit@1": 0.5,
+      "hit@5": 0.9166666666666666,
+      "MRR": 0.6726190476190476
+    },
+    "hybrid": {
+      "hit@1": 0.7083333333333334,
+      "hit@5": 0.9166666666666666,
+      "MRR": 0.7899305555555555
+    },
+    "hybrid+rerank": {
+      "hit@1": 0.7083333333333334,
+      "hit@5": 0.875,
+      "MRR": 0.7751984126984127
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "My landlord wants two months' rent as a security deposit. Is that allowed?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 2,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q02",
+      "question": "I'm moving into a rent-stabilized apartment in Brooklyn. What's the most they can ask me for as a deposit?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q03",
+      "question": "I'm renting a beach house for the summer, about 3 months. Can the deposit be bigger than one month's rent?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 4,
+        "hybrid": 2,
+        "hybrid+rerank": 2
+      }
+    },
+    {
+      "id": "q04",
+      "question": "Can my landlord keep part of my deposit for normal wear and tear?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q05",
+      "question": "The tenant before me left holes in the walls. Now my landlord wants to take the repair cost out of my deposit. Can they?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q06",
+      "question": "What is my landlord actually allowed to take out of my security deposit?",
+      "ranks": {
+        "vector": 3,
+        "keyword": 2,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q07",
+      "question": "I moved out three weeks ago and haven't gotten my deposit back or any letter. What are my rights?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 3,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q08",
+      "question": "If I take my landlord to small claims court over my deposit, who has to prove the deductions were fair?",
+      "ranks": {
+        "vector": 4,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 5
+      }
+    },
+    {
+      "id": "q09",
+      "question": "What happens to a landlord who deliberately refuses to return a security deposit?",
+      "ranks": {
+        "vector": 2,
+        "keyword": 2,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Can I do a walkthrough before moving in so I don't get blamed later for damage that was already there?",
+      "ranks": {
+        "vector": 2,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q11",
+      "question": "I'm moving out next month. Is there a way to find out what the landlord plans to charge me for before I leave, so I can fix it myself?",
+      "ranks": {
+        "vector": 4,
+        "keyword": 3,
+        "hybrid": 4,
+        "hybrid+rerank": 4
+      }
+    },
+    {
+      "id": "q12",
+      "question": "If I only give my landlord one week's notice that I'm leaving, do they still have to tell me about a move-out inspection?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q13",
+      "question": "Is my landlord allowed to just put my deposit in their personal bank account and spend it?",
+      "ranks": {
+        "vector": 10,
+        "keyword": 1,
+        "hybrid": 3,
+        "hybrid+rerank": 12
+      }
+    },
+    {
+      "id": "q14",
+      "question": "Do I earn interest on my security deposit?",
+      "ranks": {
+        "vector": 13,
+        "keyword": 1,
+        "hybrid": 2,
+        "hybrid+rerank": 2
+      }
+    },
+    {
+      "id": "q15",
+      "question": "My building only has 4 apartments. Does my landlord have to put my deposit in an interest-bearing account?",
+      "ranks": {
+        "vector": 18,
+        "keyword": 2,
+        "hybrid": 8,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Is my landlord supposed to tell me which bank my security deposit is in?",
+      "ranks": {
+        "vector": 16,
+        "keyword": 1,
+        "hybrid": 4,
+        "hybrid+rerank": 14
+      }
+    },
+    {
+      "id": "q17",
+      "question": "My building just got sold to a new owner. Who is responsible for giving back my deposit now?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 3,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q18",
+      "question": "The new owner of my building sent me a letter saying they have no record of my security deposit. What should I do?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 4,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q19",
+      "question": "My lease says I give up my right to get my deposit back within 14 days. Is that enforceable?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 2,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q20",
+      "question": "Can the state go after a landlord who keeps breaking the security deposit rules?",
+      "ranks": {
+        "vector": null,
+        "keyword": null,
+        "hybrid": null,
+        "hybrid+rerank": null
+      }
+    },
+    {
+      "id": "q21",
+      "question": "How much can a landlord charge me for an application fee in New York?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q22",
+      "question": "My rent was due on the 1st, I paid on the 4th, and my landlord charged me a $75 late fee. Is that legal?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q23",
+      "question": "My rent check bounced. Can my landlord charge me a fee for that?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 1,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    },
+    {
+      "id": "q24",
+      "question": "There's a serious mold problem in my apartment and it's making me sick. Does my landlord have a legal duty to fix it?",
+      "ranks": {
+        "vector": 1,
+        "keyword": 7,
+        "hybrid": 1,
+        "hybrid+rerank": 1
+      }
+    }
+  ]
+}

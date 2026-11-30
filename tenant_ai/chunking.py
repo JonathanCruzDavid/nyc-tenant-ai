@@ -59,24 +59,37 @@ def clean_text(raw: str) -> str:
     for line in lines:
         if not line:
             continue
-        if out and not _SUBDIVISION.match(line):
+        # A real subdivision follows a finished sentence or list item. "(b)" right after
+        # "...paragraph" is a cross-reference ("paragraph (b) of this subdivision"), not a new one.
+        starts_new = _SUBDIVISION.match(line) and out[-1].endswith((".", ":", ";")) if out else True
+        if not starts_new:
             out[-1] += " " + line
         else:
             out.append(line)
     return "\n".join(out)
 
 
-def citation_header(law_name: str, location_id: str, title: str) -> str:
-    return f"New York {law_name} § {location_id}. {title}".rstrip(".") + "."
+def citation_header(law_name: str, location_id: str, title: str, ancestors: list[dict] = ()) -> str:
+    """E.g. "New York General Obligations Law > Article 7: Obligations Relating to
+    Property Received As Security > Title 1: Money Deposited As Security ...
+    § 7-109. Commencement of a proceeding ... by the attorney general ..."
+
+    The article/title breadcrumb matters: some sections (like 7-109) never say
+    "deposit" themselves and are only findable through what they sit under.
+    """
+    trail = [f"New York {law_name} Law"] + [
+        f"{a['docType'].title()} {a['docLevelId']}: {a['title'].strip()}" for a in ancestors
+    ]
+    return " > ".join(trail) + "\n" + f"§ {location_id}. {title}".rstrip(".") + "."
 
 
-def chunk_section(law_id: str, law_name: str, section: dict) -> list[Chunk]:
+def chunk_section(law_id: str, law_name: str, section: dict, ancestors: list[dict] = ()) -> list[Chunk]:
     body = clean_text(section.get("text") or "")
     if not body:
         return []
     loc = section["locationId"]
     title = (section.get("title") or "").strip()
-    header = citation_header(law_name, loc, title)
+    header = citation_header(law_name, loc, title, ancestors)
     pieces = _splitter.split_text(body)
     return [
         Chunk(

@@ -12,18 +12,23 @@ def section(loc: str, text: str, title: str = "Limits on security deposits") -> 
 
 
 def test_clean_text_unwraps_lines_but_keeps_subdivisions():
-    raw = "  § 7-108. Deposits made by\\nunits.  1. This section shall\napply to all units.\n1-a. No deposit\nshall exceed\n(a) one month's rent."
+    raw = "  § 7-108. Deposits made by\\nunits.  1. This section shall\napply to all units.\n1-a. No deposit\nshall exceed:\n(a) one month's rent."
     assert clean_text(raw) == (
         "§ 7-108. Deposits made by units. 1. This section shall apply to all units.\n"
-        "1-a. No deposit shall exceed\n"
+        "1-a. No deposit shall exceed:\n"
         "(a) one month's rent."
     )
+
+
+def test_clean_text_does_not_split_on_cross_references():
+    raw = "(c) With respect to subparagraph (i) of paragraph\n(b) of this subdivision, the grantee shall notify."
+    assert clean_text(raw) == "(c) With respect to subparagraph (i) of paragraph (b) of this subdivision, the grantee shall notify."
 
 
 def test_short_section_is_one_chunk_with_citation_header():
     chunks = chunk_section("GOB", "General Obligations", section("7-108", "1. Short rule."))
     assert len(chunks) == 1
-    assert chunks[0].text.startswith("New York General Obligations § 7-108. Limits on security deposits.")
+    assert chunks[0].text.startswith("New York General Obligations Law\n§ 7-108. Limits on security deposits.")
     assert chunks[0].url == "https://www.nysenate.gov/legislation/laws/GOB/7-108"
 
 
@@ -33,7 +38,7 @@ def test_long_section_splits_and_every_chunk_keeps_header():
     assert len(chunks) > 1
     assert len({c.id for c in chunks}) == len(chunks)
     for c in chunks:
-        assert c.text.startswith("New York General Obligations § 7-108.")
+        assert c.text.startswith("New York General Obligations Law\n§ 7-108.")
         assert len(c.text) < CHUNK_CHARS + 200  # body limit + header
 
 
@@ -44,7 +49,22 @@ def test_iter_sections_walks_nested_tree_in_order():
         ]}},
         section("7-108", "c"),
     ]}}}
-    assert [s["locationId"] for s in iter_sections(tree)] == ["7-101", "7-103", "7-108"]
+    found = [(s["locationId"], [a["locationId"] for a in anc]) for s, anc in iter_sections(tree)]
+    assert found == [("7-101", ["A7"]), ("7-103", ["A7"]), ("7-108", [])]
+
+
+def test_header_includes_article_and_title_breadcrumb():
+    ancestors = [
+        {"docType": "ARTICLE", "docLevelId": "7", "title": "Obligations Relating to Property Received As Security"},
+        {"docType": "TITLE", "docLevelId": "1", "title": "Money Deposited As Security to Be Held In Trust"},
+    ]
+    chunk = chunk_section("GOB", "General Obligations", section("7-109", "The attorney general may sue.",
+                          title="Commencement of a proceeding by the attorney general"), ancestors)[0]
+    assert chunk.text.startswith(
+        "New York General Obligations Law > Article 7: Obligations Relating to Property Received As Security"
+        " > Title 1: Money Deposited As Security to Be Held In Trust\n"
+        "§ 7-109. Commencement of a proceeding by the attorney general."
+    )
 
 
 def test_source_patterns():

@@ -36,7 +36,7 @@ It provides legal information, not legal advice. That line appears in the app.
 | Embeddings | **`BAAI/bge-small-en-v1.5`**, run locally through `fastembed` | Free, fast on a laptop CPU, and no extra API key. It's a well-known open model that ranks well on retrieval benchmarks. | Paid embedding APIs: they cost money on every re-index and add another key. We can benchmark one later as an experiment. |
 | Database | **Postgres + `pgvector`**, hosted on **Neon** (free tier) | One database holds the text, the vectors and the keyword index, so hybrid search is a single SQL query. It's the same database in development and production, and "Postgres" is a common requirement in job posts. Neon means you don't need Docker. | Pinecone or Chroma: a separate vector store just for embeddings, plus a second system for keyword search. |
 | Search | **Hybrid: keyword (Postgres full-text) + vector, merged with Reciprocal Rank Fusion (RRF)** | Legal questions mix exact terms ("§ 7-108", "security deposit") with plain-English phrasing ("get my money back"). Keyword search catches the first kind, vector search the second, and RRF combines the two ranked lists without having to tune weights. | Vector-only search: it misses exact section numbers and defined terms. This is the classic mistake in beginner RAG projects. |
-| Reranking | **Cross-encoder `ms-marco-MiniLM-L-6-v2`** (local, through `fastembed`) | Reads the question and each candidate passage *together*, which is more accurate than comparing embeddings. It's too slow to run on everything, so it runs on the top 20 only. | No reranker: lower precision. A paid rerank API: costs money, and we can compare against one later. |
+| Reranking | **Cross-encoder (local, through `fastembed`). Currently off: the eval showed it hurt (see Results log)** | Reads the question and each candidate passage *together*, which is more accurate than comparing embeddings. It's too slow to run on everything, so it runs on the top 20 only. | No reranker: lower precision. A paid rerank API: costs money, and we can compare against one later. |
 | LLM | **Claude Opus 5.5** through the official `anthropic` SDK, with **search-result citations** | We pass the retrieved passages as `search_result` blocks, and Claude returns which passage supports each sentence. Citations come from the API itself, not from the model writing "[1]" in its text. A model setting turns on server-side fallback if a request is declined. | Asking the model to write citations by hand in text: it can make them up, and you can't check them reliably. |
 | LangChain | **Text splitter now, LangGraph in v3 (the agent)** | In v1 we write the search pipeline ourselves so you can explain every step in an interview. ("How would you do this without LangChain?" is a common question.) LangGraph comes in when we have a real multi-step agent, where it adds real value. | Wrapping everything in LangChain from day one: hides the parts interviewers ask about. |
 | Evals | **Your own question set + scripts** (v2) | Retrieval accuracy (is the right section in the top 5?) and answer accuracy (graded against the right answer). This produces the numbers for your resume bullet. | No evals: then there are no numbers to put on the resume. |
@@ -84,3 +84,26 @@ Put them in `.env` (copy `.env.example`). Never commit `.env`.
 - Cost and response time per question (logged from v1 onward)
 - Number of statute sections indexed, and how many laws and jurisdictions
 - The automated law-update job (v4)
+
+---
+
+## Results log
+
+### 2026-11-30: first retrieval eval (24 answerable questions, 42 chunks, 9 sections)
+
+| Setup | hit@1 | hit@5 | MRR |
+|---|---|---|---|
+| Vector only | 58% | 79% | 0.67 |
+| Keyword only | 50% | 92% | 0.67 |
+| **Hybrid (RRF)** | **71%** | **92%** | **0.79** |
+| Hybrid + MiniLM-L6 reranker | 71% | 88% | 0.78 |
+| Hybrid + bge-reranker-base | 67% | 83% | 0.74 |
+| Hybrid + jina-turbo reranker | 50% | 79% | 0.62 |
+
+**What we learned**
+- Hybrid beats either search method alone: +13 points hit@1 over vector, and matches keyword's hit@5.
+- **Rerankers trained on web search hurt on statute text.** All three ranked worse than hybrid, so reranking is off by default.
+- **Article and title breadcrumbs in chunk headers: no measurable gain yet.** § 7-109 (Attorney General enforcement) never says "deposit", so we added "Article 7: … Received As Security > Title 1 …" to each header. It didn't rescue q20, and hybrid hit@1 moved from 75% to 71% (one question out of 24, within noise). We're keeping the breadcrumbs, because they should matter once several laws with similar wording are indexed. Re-check then.
+- **Still failing with hybrid search:**
+  - **q20** ("Can *the state* go after a landlord…?"): the law says "attorney general", not "the state", so § 7-109 ranks 39th of 42 by meaning and 32nd by keyword. That's a vocabulary gap. Next experiment: **query rewriting**, turning the renter's question into legal terms before searching.
+  - **q15** ("my building has only 4 apartments… interest-bearing account?"), rank 8: the "six or more units" rule in § 7-103(2-a) gets outranked by the longer § 7-107 and § 7-108 chunks.

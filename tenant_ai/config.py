@@ -19,7 +19,7 @@ load_dotenv(ROOT / ".env")
 # Local models (downloaded once on first use, then cached).
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 EMBED_DIM = 384
-RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
+RERANK_MODEL = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
 
 
 @dataclass(frozen=True)

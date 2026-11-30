@@ -70,7 +70,14 @@ def fetch_passages(conn: psycopg.Connection, ids: list[str]) -> list[Passage]:
     return [by_id[i] for i in ids if i in by_id]
 
 
-def retrieve(conn: psycopg.Connection, query: str, top_k: int = 5, rerank: bool = True) -> list[Passage]:
+# Off by default: on the eval set, every cross-encoder we tried (MiniLM-L6, bge-reranker-base,
+# jina-turbo) scored *below* plain hybrid search on this legal text. See PLAN.md > Results log.
+# Re-test with `python -m eval.run_retrieval` whenever the corpus grows.
+RERANK_BY_DEFAULT = False
+
+
+def retrieve(conn: psycopg.Connection, query: str, top_k: int = 5,
+             rerank: bool = RERANK_BY_DEFAULT) -> list[Passage]:
     fused = reciprocal_rank_fusion([vector_search(conn, query), keyword_search(conn, query)])
     pool = fetch_passages(conn, [doc_id for doc_id, _ in fused[:RERANK_POOL]])
     if not rerank:
