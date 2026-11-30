@@ -1,31 +1,61 @@
 # NYC Tenant AI
 
-Ask questions about your rights as a New York City renter and get answers from the actual text of New York law, with a citation for every claim.
+Ask questions about your rights as a New York City renter and get answers from the actual text of New York State and New York City law, with a citation for every claim.
 
 > Legal information, not legal advice.
 
-**Status:** v2. Covers NY security deposits, fees, habitability, Good Cause Eviction, lease renewal and non-renewal notices, roommates, subletting, retaliation, lockouts and more: 42 statute sections. NYC local law (heat, broker fees) is not indexed yet. See [PLAN.md](PLAN.md) for the architecture, the measured results and the roadmap.
+## Results
+
+Measured on 56 test questions (52 answerable, 4 out of scope). Each question's expected facts and evidence phrases were checked against the statute text. Answers are graded by an LLM grader (Claude Haiku 5.5). Its run-to-run agreement was measured at 99% on fact checks, and a human spot-check of its grades is in progress.
+
+| | |
+|---|---|
+| Answers with every key fact correct | **90%** (47/52). The first version scored 75% on the original 24 questions |
+| Out-of-scope questions correctly declined | **4/4**, no invented rules |
+| Answers with no unsupported legal claims | **93%** |
+| Needed statute text reached the model | **90%** (a free retrieval metric that matched answer completeness on 52/52 questions) |
+| Cost per question | ~6.5¢ (Claude Opus 5.5); evaluation runs use the Batch API at half price |
+
+Every experiment, including the ones that didn't work, is logged with numbers in [PLAN.md](PLAN.md#results-log). Highlights:
+- **Hybrid search beat vector-only** by 13 points on getting the top result right.
+- **Cross-encoder rerankers hurt** on statute text, so reranking is off.
+- **Larger embedding models didn't help** (3 compared), so the 67 MB model stays, which matters for cheap hosting.
+- **Sending whole statute sections instead of chunks** raised answer completeness from 75% to 96% on the first test set.
+- **Query rewriting** into statutory vocabulary is worth +18 points of retrieval coverage.
+- **Packing sections by a character budget,** with a search inside long sections, adds a further +5 points at about the same cost.
+
+## Coverage
+
+88 sections of law:
+- **NY General Obligations Law:** security deposits
+- **NY Real Property Law:** Good Cause Eviction, renewal and non-renewal notices, roommates, subletting, retaliation, receipts, bed bugs, fees, habitability, and more
+- **NY Real Property Actions and Proceedings Law:** eviction notices, lockouts
+- **NYC Administrative Code:** Housing Maintenance Code (heat, hot water, repairs, mold, pests, painting, pets, window guards, the 2030 cooling rule), Rent Stabilization Law, unlawful eviction, and the FARE Act (broker fees)
 
 ## How it works
-1. **Ingest:** pulls statute sections from the NY Senate Open Legislation API and splits them into chunks that each carry their own citation.
-2. **Index:** embeds the chunks with a local model (`bge-small-en-v1.5`) and stores them in Postgres with pgvector plus a full-text index.
-3. **Rewrite:** a small model (Claude Haiku) turns the renter's question into a few searches phrased the way a statute would put it.
-4. **Retrieve:** runs keyword and vector search for the question and each rewrite, merges the results with Reciprocal Rank Fusion, and sends the top 3 *whole sections* those chunks belong to. (A cross-encoder reranker was tested and is off because it hurt accuracy.)
-5. **Answer:** Claude Opus answers using only those sections, and the citations come back through the API.
-6. **Evaluate:** `eval/` holds 45 questions with verified answers, scripts that score retrieval and answers, and a log of every experiment in PLAN.md.
+1. **Ingest:** pulls state statutes from the NY Senate Open Legislation API. City law comes from a PDF export of the NYC Administrative Code (`tenant_ai/nyc_code.py`). Text is split into chunks that each carry their own citation breadcrumb.
+2. **Index:** embeds chunks with a local model (`bge-small-en-v1.5`) into Postgres with pgvector, plus a full-text index.
+3. **Rewrite:** Claude Haiku turns the renter's question into up to 3 searches phrased the way a statute would put it.
+4. **Retrieve:** runs keyword and vector search for the question and each rewrite, merged with Reciprocal Rank Fusion. Matching chunks are expanded to their statute sections and packed into a ~24K-character budget; long sections are trimmed to their most relevant parts.
+5. **Answer:** Claude Opus answers only from those sections, and the citations come back through the API (`search_result` blocks), not from text the model writes.
+6. **Evaluate:** `eval/` has the question set with verified evidence phrases, retrieval and answer evaluations, an LLM grader checked for consistency, and cost controls: answer and grade caching, `--dry-run` cost estimates, and `--batch`.
 
 ## Setup (Windows PowerShell)
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env   # then fill in the three keys
+copy .env.example .env   # then fill in the NY Senate API key, Postgres URL, and Anthropic key
 ```
 
 ## Run
 ```powershell
-python -m tenant_ai.ingest     # download statutes -> data/chunks.jsonl
+python -m tenant_ai.nyc_code path\to\newyorkcity-ny.pdf   # one time: extract the NYC Administrative Code PDF (optional)
+python -m tenant_ai.ingest     # download state statutes, parse city code -> data/
 python -m tenant_ai.index      # embed + load into Postgres
-python -m tenant_ai.ask "Can my landlord keep my deposit for normal wear and tear?" --show-passages
+python -m tenant_ai.ask "How warm does my landlord have to keep my apartment at night?" --show-passages
 pytest                         # offline tests
+
+python -m eval.run_retrieval              # free: retrieval coverage
+python -m eval.run_answers --batch --dry-run   # what an answer eval would cost
 ```
