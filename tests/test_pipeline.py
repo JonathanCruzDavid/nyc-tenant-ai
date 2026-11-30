@@ -3,7 +3,7 @@
 from tenant_ai.chunking import CHUNK_CHARS, chunk_section, clean_text
 from tenant_ai.nysenate import iter_sections
 from tenant_ai.retrieve import reciprocal_rank_fusion
-from tenant_ai.sources import V1_SOURCES
+from tenant_ai.sources import SOURCES
 
 
 def section(loc: str, text: str, title: str = "Limits on security deposits") -> dict:
@@ -68,9 +68,11 @@ def test_header_includes_article_and_title_breadcrumb():
 
 
 def test_source_patterns():
-    gob, rpp = V1_SOURCES
+    gob, rpp, rpa = SOURCES
     assert gob.sections.match("7-108") and not gob.sections.match("7-201")
-    assert rpp.sections.match("235-b") and not rpp.sections.match("235")
+    assert rpp.sections.match("235-b") and rpp.sections.match("216")
+    assert not rpp.sections.match("233") and not rpp.sections.match("213")  # mobile homes; outside NYC
+    assert rpa.sections.match("768") and not rpa.sections.match("7680")
 
 
 def test_rrf_rewards_agreement_between_lists():

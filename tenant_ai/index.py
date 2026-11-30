@@ -28,6 +28,8 @@ def main() -> None:
     print(f"Embedded {len(chunks)} chunks in {time.perf_counter() - started:.1f}s")
 
     with connect() as conn:
+        # Rebuild from scratch: a different embedding model can change the vector size.
+        conn.execute("DROP TABLE IF EXISTS chunks")
         create_schema(conn)
         with conn.transaction():
             conn.execute("DELETE FROM chunks")

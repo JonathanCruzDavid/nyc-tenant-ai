@@ -7,7 +7,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .config import EMBED_MODEL, MODELS_DIR, RERANK_MODEL
+from .config import EMBED_MODEL, MODELS_DIR, QUERY_PREFIX, RERANK_MODEL
 
 
 @lru_cache(maxsize=1)
@@ -27,8 +27,8 @@ def embed_documents(texts: list[str]) -> list[np.ndarray]:
 
 
 def embed_query(text: str) -> np.ndarray:
-    # query_embed applies the query-side formatting the model was trained with.
-    return next(iter(_embedder().query_embed(text)))
+    # fastembed doesn't add query instructions, so add the one the model was trained with (if any).
+    return next(iter(_embedder().query_embed(QUERY_PREFIX + text)))
 
 
 def rerank_scores(query: str, texts: list[str]) -> list[float]:

@@ -130,10 +130,40 @@ def grade(client: anthropic.Anthropic, q: dict, passages: list[Passage], answer_
     return response.parsed_output, cost
 
 
+def grade_key(grader: str, q: dict, passages: list[Passage], answer_text: str) -> str:
+    """Everything a grade depends on. If none of it changed, the saved grade is reused."""
+    material = json.dumps([grader, GRADER_PROMPT, q["question"], q["answerable"], q["key_facts"],
+                           [(p.id, p.text) for p in passages], answer_text])
+    return hashlib.sha256(material.encode()).hexdigest()[:16]
+
+
+def pending_work(model: str, questions: list[dict], retrieved: dict[str, list[Passage]],
+                 grader: str = GRADER_MODEL) -> tuple[list[str], list[str]]:
+    """IDs of questions that would need a new answer, and that would need a new grade."""
+    answers = _load(CACHE_DIR / f"answers-{model}.json")
+    grades = _load(CACHE_DIR / f"grades-{grader}.json")
+    need_answer, need_grade = [], []
+    for q in questions:
+        cached = answers.get(cache_key(model, q["question"], retrieved[q["id"]]))
+        if cached is None:
+            need_answer.append(q["id"]); need_grade.append(q["id"])
+        elif grade_key(grader, q, retrieved[q["id"]], cached["answer"]["text"]) not in grades:
+            need_grade.append(q["id"])
+    return need_answer, need_grade
+
+
+def _load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[Passage]],
-                   client: anthropic.Anthropic, regrade_only: bool, grader: str = GRADER_MODEL) -> dict:
+                   client: anthropic.Anthropic, regrade_only: bool, grader: str = GRADER_MODEL,
+                   fresh_grades: bool = False) -> dict:
+    """fresh_grades=True ignores saved grades (used by check_grader to measure grader noise)."""
     cache_file = CACHE_DIR / f"answers-{model}.json"
-    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
+    cache = _load(cache_file)
+    grade_file = CACHE_DIR / f"grades-{grader}.json"
+    grade_cache = _load(grade_file)
 
     def run_one(q: dict) -> dict:
         passages = retrieved[q["id"]]
@@ -146,7 +176,13 @@ def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[
             result = answer(q["question"], passages, client=client, model=model)
             cached = {"answer": asdict(result), "seconds": time.perf_counter() - started}
             cache[key] = cached
-        g, grade_cost = grade(client, q, passages, cached["answer"]["text"], grader)
+        gkey = grade_key(grader, q, passages, cached["answer"]["text"])
+        if gkey in grade_cache and not fresh_grades:
+            g, grade_cost = Grade.model_validate(grade_cache[gkey]), 0.0  # already graded: free
+        else:
+            g, grade_cost = grade(client, q, passages, cached["answer"]["text"], grader)
+            if not fresh_grades:
+                grade_cache[gkey] = g.model_dump()
         cited = {section_from_url(c["url"]) for c in cached["answer"]["citations"]}
         return {
             "id": q["id"], "question": q["question"], "answerable": q["answerable"],
@@ -161,6 +197,7 @@ def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[
 
     CACHE_DIR.mkdir(exist_ok=True)
     cache_file.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+    grade_file.write_text(json.dumps(grade_cache, indent=1), encoding="utf-8")
 
     ans = [r for r in rows if r["answerable"]]
     oos = [r for r in rows if not r["answerable"]]
@@ -188,6 +225,8 @@ def main() -> None:
     parser.add_argument("--grader", default=GRADER_MODEL, help="model that grades the answers")
     parser.add_argument("--retrieval", choices=["sections", "chunks"], default="sections",
                         help="sections = top whole sections (production); chunks = top 5 chunks (old)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="only report how many answers and grades are missing from the cache, and the estimated cost")
     args = parser.parse_args()
 
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -198,6 +237,20 @@ def main() -> None:
                          for q in questions}
         else:
             retrieved = {q["id"]: retrieve(conn, q["question"]) for q in questions}
+
+    if args.dry_run:
+        # Rough per-question costs measured on earlier runs (whole-section retrieval).
+        answer_cost = {"claude-opus-5-5": 0.060, "claude-sonnet-5-5": 0.030, "claude-haiku-5-5": 0.002}
+        grade_cost = {"claude-haiku-5-5": 0.002, "claude-sonnet-5-5": 0.030}
+        total = 0.0
+        for m in args.models:
+            need_answer, need_grade = pending_work(m, questions, retrieved, args.grader)
+            est = len(need_answer) * answer_cost.get(m, 0.06) + len(need_grade) * grade_cost.get(args.grader, 0.03)
+            total += est
+            print(f"{m}: {len(need_answer)} new answers {need_answer}\n"
+                  f"{'':>{len(m)}}  {len(need_grade)} new grades (rest reused) · est. ${est:.2f}")
+        print(f"Estimated total: ${total:.2f}")
+        return
 
     client = anthropic.Anthropic()
     results = [evaluate_model(m, questions, retrieved, client, args.regrade, args.grader) for m in args.models]

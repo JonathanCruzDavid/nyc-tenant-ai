@@ -204,3 +204,47 @@ There were no regressions. **q20 still misses, but now for a different reason.**
 | **After** | **96%** | **77%** | $0.060 |
 
 The outside-knowledge additions ("withholding rent risks eviction", "sue in small claims") are gone. The +7 to 14 point gain is 2–4 questions, against 1–2 questions of grader noise, so it's likely real but small. Most remaining flags turn on whether *rent-controlled* units fall under § 7-108(1-a). The grader errs both ways on that: on q09 it calls Opus's correct reading wrong, and on u05 it misses the § 235-b(2) waiver rule. The human review will show how often.
+
+### 2026-11-30: expanded to 42 sections of state law (v2 corpus)
+
+**Added** (all from the NY Senate API): Real Property Law Article 6-A (Good Cause Eviction, §§ 210–218 except 213, which applies outside NYC only) and RPL §§ 223-B, 226-B, 226-C, 227, 227-A, 227-C, 227-E, 230, 232-A, 234, 235, 235-A, 235-C, 235-D, 235-E, 235-F, 235-I, 235-J, 236, 236-A. Also RPAPL §§ 711, 749, 753, 768, 853. That's 9 sections / 42 chunks → **42 sections / 147 chunks**.
+
+**Deferred: NYC local law** (Housing Maintenance Code: heat and repairs; FARE Act: broker fees; NYC Rent Stabilization Law). It isn't in the state API, and codelibrary.amlegal.com refuses automated downloads (HTTP 403). Plan: download its bulk XML in a browser and ingest it from the file.
+
+**Test set: 30 → 45 questions** (40 answerable, 5 out of scope). u03, u04 and u06 became answerable (q25–q27). Added q28–q40 and two new out-of-scope questions (u07 housing vouchers, u08 air conditioning). All 19 new evidence phrases were verified against the statute text.
+
+**Retrieval (40 answerable questions, free):**
+
+| Setup | Answer text reached Claude | Top section correct |
+|---|---|---|
+| Top 3 sections, no rewriting | 70% | 50% |
+| **Top 3 sections + rewriting (production)** | **88%** | 65% |
+| Top 4 sections + rewriting | 90% (+q27 only) | n/a |
+
+The original 24 questions held at 96% despite 4× more competing text. Rewriting is now worth +18 points. **Kept 3 sections**: a 4th fixes one question at +27% input on every question. Re-test with a bigger set.
+
+**Embedding model experiment (free, production setup):**
+
+| Model | Size | Answer text reached Claude | Top section correct |
+|---|---|---|---|
+| **bge-small-en-v1.5 (kept)** | 67 MB | **88%** | 65% |
+| bge-base-en-v1.5 | 210 MB | 82% | 78% |
+| snowflake-arctic-embed-m | 430 MB | 88% | 75% |
+| mxbai-embed-large-v1 | 640 MB | 80% | 68% |
+
+Bigger models put the right section on top more often, but they don't get more answers *to Claude*, and they are 3–10× larger, which matters on a small host. q20 fails with every model, so the embedding model isn't its cause.
+
+**Answers (Opus 5.5, graded by Haiku grader v2). Only the 29 answers whose question or retrieved text changed were generated ($1.71).** Grades are now cached too, and `--dry-run` shows the work and cost before anything is spent.
+
+| Questions | All facts |
+|---|---|
+| Original 24 | 23/24 (96%), no regression |
+| New 16 | 10/16 (63%) |
+| **All 40** | **82%** (facts 86%, cited 88%, declined 5/5, no unsupported claims 80%) |
+
+**Every incomplete answer is a retrieval miss, not a model error.** In 5 of them the right law never reached Claude: q20 attorney general, q27 lockouts, q28 good cause, q33 gas shut-off, q37 breaking a lease. In 2 more (q29, q35), the question needed two sections and got one. The retrieval metric counted those two as hits because it accepts any evidence phrase. **Fix the metric next:** require one phrase per needed section.
+
+**Next**
+1. Retrieval for the five misses. They're all "right section ranks 4th or lower" cases, and the hits from the big sections (227-C, 216, 7-108) crowd them out. Try ranking sections by how many top chunks they have rather than by their single best chunk, or allow a 4th section only when it scores close to the 3rd.
+2. Make the evidence metric require every needed section.
+3. Grader spot-check (human), still pending.

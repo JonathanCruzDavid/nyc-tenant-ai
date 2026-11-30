@@ -47,7 +47,8 @@ def main() -> None:
                      for q in questions}
     client = anthropic.Anthropic()
 
-    runs = [[evaluate_model(m, questions, retrieved, client, True, args.grader) for m in ANSWER_MODELS]
+    runs = [[evaluate_model(m, questions, retrieved, client, True, args.grader, fresh_grades=True)
+             for m in ANSWER_MODELS]
             for _ in range(2)]
 
     print(f"\nGrader {args.grader}, same cached answers graded twice\n")

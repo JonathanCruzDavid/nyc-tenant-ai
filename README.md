@@ -4,7 +4,7 @@ Ask questions about your rights as a New York City renter and get answers from t
 
 > Legal information, not legal advice.
 
-**Status:** v1, covering security deposits from the command line. See [PLAN.md](PLAN.md) for the architecture, the reasons behind each choice, and the roadmap.
+**Status:** v2. Covers NY security deposits, fees, habitability, Good Cause Eviction, lease renewal and non-renewal notices, roommates, subletting, retaliation, lockouts and more: 42 statute sections. NYC local law (heat, broker fees) is not indexed yet. See [PLAN.md](PLAN.md) for the architecture, the measured results and the roadmap.
 
 ## How it works
 1. **Ingest:** pulls statute sections from the NY Senate Open Legislation API and splits them into chunks that each carry their own citation.

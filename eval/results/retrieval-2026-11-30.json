@@ -1,54 +1,54 @@
 {
   "summary": {
     "vector": {
-      "answer": 0.6666666666666666,
-      "section@1": 0.5833333333333334,
-      "chars": 5936.583333333333
+      "answer": 0.65,
+      "section@1": 0.675,
+      "chars": 6519.425
     },
     "keyword": {
-      "answer": 0.625,
-      "section@1": 0.4166666666666667,
-      "chars": 7568.916666666667
+      "answer": 0.525,
+      "section@1": 0.4,
+      "chars": 7346.3
     },
     "hybrid": {
-      "answer": 0.7916666666666666,
-      "section@1": 0.6666666666666666,
-      "chars": 7225.375
+      "answer": 0.625,
+      "section@1": 0.625,
+      "chars": 7188.2
     },
     "hybrid+rerank": {
-      "answer": 0.7083333333333334,
-      "section@1": 0.7083333333333334,
-      "chars": 6673.375
+      "answer": 0.65,
+      "section@1": 0.625,
+      "chars": 6683.575
     },
     "sections k=1": {
-      "answer": 0.6666666666666666,
-      "section@1": 0.6666666666666666,
-      "chars": 7427.125
+      "answer": 0.575,
+      "section@1": 0.625,
+      "chars": 6395.0
     },
     "sections k=2": {
-      "answer": 0.8333333333333334,
-      "section@1": 0.6666666666666666,
-      "chars": 16278.125
+      "answer": 0.675,
+      "section@1": 0.625,
+      "chars": 13187.775
     },
     "sections k=3": {
-      "answer": 0.9583333333333334,
-      "section@1": 0.6666666666666666,
-      "chars": 21916.5
+      "answer": 0.775,
+      "section@1": 0.625,
+      "chars": 19120.075
     },
     "sections k=4": {
-      "answer": 0.9583333333333334,
-      "section@1": 0.6666666666666666,
-      "chars": 26025.0
+      "answer": 0.85,
+      "section@1": 0.625,
+      "chars": 24182.325
     },
     "hybrid +rewrite": {
-      "answer": 0.875,
-      "section@1": 0.75,
-      "chars": 7364.833333333333
+      "answer": 0.75,
+      "section@1": 0.675,
+      "chars": 7150.225
     },
     "sections k=3 +rw": {
-      "answer": 0.9583333333333334,
-      "section@1": 0.75,
-      "chars": 21951.25
+      "answer": 0.8,
+      "section@1": 0.675,
+      "chars": 20281.975
     }
   },
   "questions": [
@@ -64,13 +64,13 @@
         "vector": {
           "answer": false,
           "section@1": true,
-          "chars": 5660,
+          "chars": 6814,
           "sent": [
             "GOB:7-107:2",
             "GOB:7-108:2",
-            "GOB:7-108:8",
-            "GOB:7-105:0",
-            "GOB:7-108:7"
+            "GOB:7-107:1",
+            "GOB:7-108:1",
+            "GOB:7-108:6"
           ]
         },
         "keyword": {
@@ -88,25 +88,25 @@
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7145,
+          "chars": 7498,
           "sent": [
             "GOB:7-107:3",
-            "GOB:7-107:2",
+            "GOB:7-108:1",
+            "GOB:7-107:0",
             "GOB:7-108:3",
-            "GOB:7-108:2",
-            "GOB:7-107:0"
+            "GOB:7-107:2"
           ]
         },
         "hybrid+rerank": {
-          "answer": false,
+          "answer": true,
           "section@1": true,
-          "chars": 6161,
+          "chars": 6609,
           "sent": [
             "GOB:7-108:2",
             "GOB:7-107:2",
             "GOB:7-107:6",
             "GOB:7-108:6",
-            "GOB:7-107:4"
+            "GOB:7-107:0"
           ]
         },
         "sections k=1": {
@@ -129,34 +129,34 @@
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 19750,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105"
+            "RPP:232-A"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 25003,
+          "chars": 32697,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105",
-            "GOB:7-103"
+            "RPP:232-A",
+            "RPP:227-C"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 7458,
+          "chars": 7928,
           "sent": [
             "GOB:7-107:3",
+            "GOB:7-108:1",
             "GOB:7-107:0",
             "GOB:7-108:3",
-            "GOB:7-108:1",
-            "GOB:7-107:6"
+            "GOB:7-107:5"
           ]
         },
         "sections k=3 +rw": {
@@ -183,13 +183,13 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 6580,
+          "chars": 7258,
           "sent": [
             "GOB:7-107:0",
-            "GOB:7-107:2",
+            "GOB:7-108:1",
+            "GOB:7-107:3",
             "GOB:7-107:1",
-            "GOB:7-108:2",
-            "GOB:7-107:3"
+            "GOB:7-108:3"
           ]
         },
         "keyword": {
@@ -211,9 +211,9 @@
           "sent": [
             "GOB:7-107:0",
             "GOB:7-107:3",
-            "GOB:7-108:0",
             "GOB:7-108:3",
-            "GOB:7-108:1"
+            "GOB:7-108:1",
+            "GOB:7-108:0"
           ]
         },
         "hybrid+rerank": {
@@ -248,11 +248,11 @@
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 23882,
+          "chars": 21940,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-101"
+            "GOB:7-103"
           ]
         },
         "sections k=4": {
@@ -262,30 +262,30 @@
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-101",
-            "GOB:7-103"
+            "GOB:7-103",
+            "GOB:7-101"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 7458,
+          "chars": 7928,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-107:3",
-            "GOB:7-108:1",
             "GOB:7-108:3",
-            "GOB:7-107:6"
+            "GOB:7-108:1",
+            "GOB:7-107:5"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 23882,
+          "chars": 21940,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-101"
+            "GOB:7-103"
           ]
         }
       }
@@ -302,49 +302,49 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 6567,
+          "chars": 7370,
           "sent": [
-            "GOB:7-108:7",
+            "GOB:7-108:1",
+            "GOB:7-108:3",
             "GOB:7-107:0",
-            "GOB:7-108:8",
-            "GOB:7-107:6",
-            "GOB:7-108:6"
+            "GOB:7-108:7",
+            "GOB:7-107:3"
           ]
         },
         "keyword": {
           "answer": false,
           "section@1": false,
-          "chars": 7352,
+          "chars": 7422,
           "sent": [
+            "RPP:214:3",
             "GOB:7-103:1",
             "GOB:7-101:0",
             "GOB:7-107:0",
-            "GOB:7-108:0",
-            "GOB:7-101:1"
+            "GOB:7-108:0"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": false,
-          "chars": 7242,
+          "chars": 7438,
           "sent": [
             "GOB:7-107:0",
-            "GOB:7-108:6",
-            "GOB:7-107:6",
+            "GOB:7-101:0",
             "GOB:7-108:3",
-            "GOB:7-107:3"
+            "GOB:7-108:0",
+            "GOB:7-108:6"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": false,
-          "chars": 6773,
+          "chars": 6276,
           "sent": [
             "GOB:7-107:0",
             "GOB:7-108:6",
             "GOB:7-107:6",
             "GOB:7-108:0",
-            "GOB:7-107:2"
+            "GOB:7-107:4"
           ]
         },
         "sections k=1": {
@@ -356,55 +356,55 @@
           ]
         },
         "sections k=2": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 18645,
+          "chars": 12859,
           "sent": [
             "GOB:7-107",
-            "GOB:7-108"
+            "GOB:7-101"
           ]
         },
         "sections k=3": {
           "answer": true,
           "section@1": false,
-          "chars": 24763,
+          "chars": 23882,
           "sent": [
             "GOB:7-107",
-            "GOB:7-108",
-            "RPP:238-A"
+            "GOB:7-101",
+            "GOB:7-108"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": false,
-          "chars": 28058,
+          "chars": 27177,
           "sent": [
             "GOB:7-107",
+            "GOB:7-101",
             "GOB:7-108",
-            "RPP:238-A",
             "GOB:7-103"
           ]
         },
         "hybrid +rewrite": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 7638,
+          "chars": 7665,
           "sent": [
             "GOB:7-107:0",
-            "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-108:6",
-            "GOB:7-108:1"
+            "GOB:7-107:3",
+            "GOB:7-108:1",
+            "GOB:7-108:0"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": false,
-          "chars": 24763,
+          "chars": 23882,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "RPP:238-A"
+            "GOB:7-101"
           ]
         }
       }
@@ -421,13 +421,13 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 7258,
           "sent": [
             "GOB:7-108:1",
-            "GOB:7-107:2",
             "GOB:7-107:3",
-            "GOB:7-107:1",
-            "GOB:7-108:2"
+            "GOB:7-108:3",
+            "GOB:7-107:0",
+            "GOB:7-107:1"
           ]
         },
         "keyword": {
@@ -450,8 +450,8 @@
             "GOB:7-108:1",
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-107:1",
-            "GOB:7-107:0"
+            "GOB:7-107:0",
+            "GOB:7-107:1"
           ]
         },
         "hybrid+rerank": {
@@ -511,8 +511,8 @@
           "sent": [
             "GOB:7-108:1",
             "GOB:7-107:3",
-            "GOB:7-108:3",
             "GOB:7-107:0",
+            "GOB:7-108:3",
             "GOB:7-107:2"
           ]
         },
@@ -540,13 +540,13 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 6950,
           "sent": [
             "GOB:7-108:1",
-            "GOB:7-107:2",
+            "GOB:7-108:3",
             "GOB:7-107:1",
             "GOB:7-108:2",
-            "GOB:7-107:3"
+            "GOB:7-107:0"
           ]
         },
         "keyword": {
@@ -564,25 +564,25 @@
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7550,
+          "chars": 7501,
           "sent": [
             "GOB:7-108:1",
-            "GOB:7-107:2",
-            "GOB:7-107:3",
             "GOB:7-108:3",
+            "GOB:7-107:3",
+            "GOB:7-107:0",
             "GOB:7-108:2"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 6922,
           "sent": [
             "GOB:7-108:1",
             "GOB:7-108:2",
             "GOB:7-107:1",
-            "GOB:7-107:2",
-            "GOB:7-107:3"
+            "RPP:216:1",
+            "GOB:7-107:2"
           ]
         },
         "sections k=1": {
@@ -605,44 +605,44 @@
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 28511,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "GOB:7-105"
+            "RPP:216"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 27826,
+          "chars": 33091,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "GOB:7-105",
-            "RPP:238-A"
+            "RPP:216",
+            "RPP:226-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 7498,
+          "chars": 7258,
           "sent": [
             "GOB:7-108:1",
-            "GOB:7-107:3",
-            "GOB:7-108:3",
+            "GOB:7-107:1",
             "GOB:7-107:0",
-            "GOB:7-107:2"
+            "GOB:7-108:3",
+            "GOB:7-107:3"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 28511,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "GOB:7-105"
+            "RPP:216"
           ]
         }
       }
@@ -658,14 +658,14 @@
       "setups": {
         "vector": {
           "answer": true,
-          "section@1": false,
-          "chars": 5062,
+          "section@1": true,
+          "chars": 7550,
           "sent": [
-            "GOB:7-105:0",
-            "GOB:7-105:3",
-            "GOB:7-107:1",
+            "GOB:7-107:3",
             "GOB:7-107:2",
-            "GOB:7-108:1"
+            "GOB:7-108:1",
+            "GOB:7-108:3",
+            "GOB:7-108:2"
           ]
         },
         "keyword": {
@@ -683,13 +683,13 @@
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7369,
+          "chars": 8039,
           "sent": [
             "GOB:7-107:3",
-            "GOB:7-108:1",
             "GOB:7-108:3",
-            "GOB:7-107:1",
-            "GOB:7-105:4"
+            "GOB:7-108:1",
+            "GOB:7-105:4",
+            "GOB:7-107:5"
           ]
         },
         "hybrid+rerank": {
@@ -745,13 +745,13 @@
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 7560,
+          "chars": 7928,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:1",
             "GOB:7-108:3",
             "GOB:7-107:0",
-            "GOB:7-105:4"
+            "GOB:7-107:5"
           ]
         },
         "sections k=3 +rw": {
@@ -776,14 +776,14 @@
       ],
       "setups": {
         "vector": {
-          "answer": true,
+          "answer": false,
           "section@1": true,
-          "chars": 7250,
+          "chars": 7091,
           "sent": [
             "GOB:7-107:2",
             "GOB:7-108:2",
-            "GOB:7-107:3",
-            "GOB:7-107:0",
+            "RPP:235-E:1",
+            "RPP:227-C:9",
             "GOB:7-107:5"
           ]
         },
@@ -802,13 +802,13 @@
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7145,
+          "chars": 7624,
           "sent": [
-            "GOB:7-107:3",
             "GOB:7-107:2",
             "GOB:7-108:2",
+            "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-107:0"
+            "GOB:7-107:5"
           ]
         },
         "hybrid+rerank": {
@@ -843,34 +843,34 @@
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 21940,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105"
+            "GOB:7-103"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 25003,
+          "chars": 27177,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105",
-            "GOB:7-103"
+            "GOB:7-103",
+            "GOB:7-101"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 7550,
+          "chars": 7624,
           "sent": [
-            "GOB:7-107:3",
             "GOB:7-107:2",
+            "GOB:7-107:3",
             "GOB:7-108:3",
             "GOB:7-108:2",
-            "GOB:7-108:1"
+            "GOB:7-107:5"
           ]
         },
         "sections k=3 +rw": {
@@ -896,50 +896,50 @@
       "setups": {
         "vector": {
           "answer": true,
-          "section@1": false,
-          "chars": 6086,
+          "section@1": true,
+          "chars": 7258,
           "sent": [
-            "GOB:7-105:3",
-            "GOB:7-105:0",
-            "GOB:7-105:2",
+            "GOB:7-108:1",
+            "GOB:7-107:1",
             "GOB:7-107:3",
-            "GOB:7-108:3"
+            "GOB:7-108:3",
+            "GOB:7-107:0"
           ]
         },
         "keyword": {
           "answer": true,
           "section@1": false,
-          "chars": 8048,
+          "chars": 7455,
           "sent": [
+            "RPA:753:3",
             "GOB:7-103:1",
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-101:0",
-            "GOB:7-108:1"
+            "GOB:7-101:0"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7609,
+          "chars": 7070,
           "sent": [
             "GOB:7-107:3",
-            "GOB:7-108:3",
             "GOB:7-108:1",
-            "GOB:7-107:2",
-            "GOB:7-105:4"
+            "GOB:7-108:3",
+            "RPA:753:3",
+            "GOB:7-107:1"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": false,
-          "chars": 5837,
+          "chars": 6776,
           "sent": [
-            "GOB:7-105:2",
-            "GOB:7-105:3",
             "GOB:7-105:4",
-            "GOB:7-105:0",
-            "GOB:7-108:3"
+            "GOB:7-108:3",
+            "GOB:7-107:3",
+            "RPA:753:3",
+            "GOB:7-107:1"
           ]
         },
         "sections k=1": {
@@ -962,34 +962,34 @@
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 22808,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105"
+            "RPA:753"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 26945,
+          "chars": 25871,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105",
-            "GOB:7-101"
+            "RPA:753",
+            "GOB:7-105"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 7612,
+          "chars": 7369,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
             "GOB:7-108:1",
             "GOB:7-105:4",
-            "GOB:7-108:2"
+            "GOB:7-107:1"
           ]
         },
         "sections k=3 +rw": {
@@ -1016,13 +1016,13 @@
         "vector": {
           "answer": true,
           "section@1": false,
-          "chars": 5675,
+          "chars": 6592,
           "sent": [
-            "GOB:7-105:4",
-            "GOB:7-108:1",
-            "GOB:7-105:3",
+            "RPP:227-C:9",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
             "GOB:7-105:0",
-            "GOB:7-107:3"
+            "GOB:7-105:4"
           ]
         },
         "keyword": {
@@ -1040,13 +1040,13 @@
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7369,
+          "chars": 7609,
           "sent": [
             "GOB:7-107:3",
+            "GOB:7-108:3",
             "GOB:7-105:4",
             "GOB:7-108:1",
-            "GOB:7-108:3",
-            "GOB:7-107:1"
+            "GOB:7-107:2"
           ]
         },
         "hybrid+rerank": {
@@ -1072,10 +1072,10 @@
         "sections k=2": {
           "answer": true,
           "section@1": true,
-          "chars": 10685,
+          "chars": 18645,
           "sent": [
             "GOB:7-107",
-            "GOB:7-105"
+            "GOB:7-108"
           ]
         },
         "sections k=3": {
@@ -1084,31 +1084,31 @@
           "chars": 21708,
           "sent": [
             "GOB:7-107",
-            "GOB:7-105",
-            "GOB:7-108"
+            "GOB:7-108",
+            "GOB:7-105"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 25003,
+          "chars": 34655,
           "sent": [
             "GOB:7-107",
-            "GOB:7-105",
             "GOB:7-108",
-            "GOB:7-103"
+            "GOB:7-105",
+            "RPP:227-C"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 7369,
+          "chars": 8039,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
             "GOB:7-108:1",
             "GOB:7-105:4",
-            "GOB:7-107:1"
+            "GOB:7-107:5"
           ]
         },
         "sections k=3 +rw": {
@@ -1134,50 +1134,50 @@
       "setups": {
         "vector": {
           "answer": true,
-          "section@1": false,
-          "chars": 6768,
+          "section@1": true,
+          "chars": 6587,
           "sent": [
+            "GOB:7-108:1",
             "RPP:235-B:1",
             "GOB:7-107:1",
-            "GOB:7-108:1",
-            "GOB:7-107:2",
-            "GOB:7-108:2"
+            "GOB:7-108:2",
+            "RPP:235-B:0"
           ]
         },
         "keyword": {
           "answer": true,
           "section@1": true,
-          "chars": 7258,
+          "chars": 6416,
           "sent": [
             "GOB:7-108:1",
+            "RPP:227-E:0",
             "GOB:7-107:0",
-            "GOB:7-107:1",
-            "GOB:7-107:3",
-            "GOB:7-108:3"
+            "RPA:853:0",
+            "RPP:227-A:7"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7076,
+          "chars": 6684,
           "sent": [
             "GOB:7-108:1",
+            "RPP:227-E:0",
             "GOB:7-107:1",
             "RPP:235-B:1",
-            "GOB:7-107:2",
-            "GOB:7-107:3"
+            "GOB:7-107:2"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 6768,
+          "chars": 7033,
           "sent": [
             "GOB:7-108:1",
             "GOB:7-107:1",
             "RPP:235-B:1",
-            "GOB:7-108:2",
-            "GOB:7-107:2"
+            "RPP:227-A:7",
+            "RPP:227-E:0"
           ]
         },
         "sections k=1": {
@@ -1191,53 +1191,53 @@
         "sections k=2": {
           "answer": true,
           "section@1": true,
-          "chars": 18645,
+          "chars": 12253,
           "sent": [
             "GOB:7-108",
-            "GOB:7-107"
+            "RPP:227-E"
           ]
         },
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 20946,
+          "chars": 19875,
           "sent": [
             "GOB:7-108",
-            "GOB:7-107",
-            "RPP:235-B"
+            "RPP:227-E",
+            "GOB:7-107"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 22180,
+          "chars": 22176,
           "sent": [
             "GOB:7-108",
+            "RPP:227-E",
             "GOB:7-107",
-            "RPP:235-B",
-            "GOB:7-109"
+            "RPP:235-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 6593,
           "sent": [
             "GOB:7-108:1",
             "GOB:7-107:2",
             "GOB:7-107:1",
             "GOB:7-108:2",
-            "GOB:7-107:3"
+            "RPP:227-E:0"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 20946,
+          "chars": 19875,
           "sent": [
             "GOB:7-108",
             "GOB:7-107",
-            "RPP:235-B"
+            "RPP:227-E"
           ]
         }
       }
@@ -1254,49 +1254,49 @@
         "vector": {
           "answer": true,
           "section@1": false,
-          "chars": 5441,
+          "chars": 7120,
           "sent": [
-            "RPP:238-A:5",
-            "RPP:238-A:0",
-            "RPP:238-A:3",
+            "RPP:216:1",
+            "GOB:7-108:2",
+            "GOB:7-108:1",
             "GOB:7-107:2",
-            "GOB:7-108:2"
+            "RPP:238-A:5"
           ]
         },
         "keyword": {
           "answer": false,
           "section@1": false,
-          "chars": 6968,
+          "chars": 6863,
           "sent": [
+            "RPP:232-A:0",
+            "RPP:216:6",
             "RPP:238-A:6",
-            "RPP:238-A:5",
-            "GOB:7-108:1",
-            "RPP:238-A:1",
-            "RPP:238-A:3"
+            "RPP:234:0",
+            "RPP:238-A:5"
           ]
         },
         "hybrid": {
           "answer": false,
           "section@1": false,
-          "chars": 6968,
+          "chars": 6985,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:6",
-            "RPP:238-A:3",
             "GOB:7-108:1",
-            "RPP:238-A:1"
+            "RPP:238-A:3",
+            "RPP:223-B:5"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "section@1": false,
-          "chars": 6968,
+          "chars": 6748,
           "sent": [
             "RPP:238-A:5",
-            "RPP:238-A:1",
+            "RPP:232-A:0",
+            "RPP:226-B:2",
             "RPP:238-A:3",
-            "GOB:7-108:1",
-            "RPP:238-A:6"
+            "GOB:7-108:1"
           ]
         },
         "sections k=1": {
@@ -1319,44 +1319,44 @@
         "sections k=3": {
           "answer": true,
           "section@1": false,
-          "chars": 24763,
+          "chars": 23638,
           "sent": [
             "RPP:238-A",
             "GOB:7-108",
-            "GOB:7-107"
+            "RPP:223-B"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": false,
-          "chars": 27064,
+          "chars": 27369,
           "sent": [
             "RPP:238-A",
             "GOB:7-108",
-            "GOB:7-107",
-            "RPP:235-B"
+            "RPP:223-B",
+            "RPP:226-C"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 6625,
           "sent": [
-            "GOB:7-107:2",
             "GOB:7-108:1",
+            "GOB:7-107:2",
             "GOB:7-108:2",
-            "GOB:7-107:3",
-            "GOB:7-107:1"
+            "GOB:7-107:1",
+            "GOB:7-107:0"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 31592,
           "sent": [
-            "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105"
+            "GOB:7-107",
+            "RPP:227-C"
           ]
         }
       }
@@ -1373,57 +1373,57 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 5662,
           "sent": [
-            "GOB:7-107:2",
             "GOB:7-108:2",
-            "GOB:7-107:1",
-            "GOB:7-108:1",
-            "GOB:7-107:3"
+            "GOB:7-107:2",
+            "RPP:227-A:8",
+            "RPP:227-A:9",
+            "RPP:226-C:3"
           ]
         },
         "keyword": {
           "answer": true,
-          "section@1": true,
-          "chars": 6736,
+          "section@1": false,
+          "chars": 6264,
           "sent": [
+            "RPP:226-C:1",
             "GOB:7-107:2",
             "GOB:7-108:2",
-            "GOB:7-108:1",
-            "GOB:7-107:1",
-            "GOB:7-105:4"
+            "RPP:226-C:3",
+            "RPP:227-A:8"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 6264,
           "sent": [
-            "GOB:7-107:2",
             "GOB:7-108:2",
-            "GOB:7-107:1",
-            "GOB:7-108:1",
-            "GOB:7-107:3"
+            "GOB:7-107:2",
+            "RPP:227-A:8",
+            "RPP:226-C:3",
+            "RPP:226-C:1"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 5662,
           "sent": [
             "GOB:7-108:2",
             "GOB:7-107:2",
-            "GOB:7-107:1",
-            "GOB:7-108:1",
-            "GOB:7-107:3"
+            "RPP:227-A:9",
+            "RPP:227-A:8",
+            "RPP:226-C:3"
           ]
         },
         "sections k=1": {
           "answer": true,
           "section@1": true,
-          "chars": 7622,
+          "chars": 11023,
           "sent": [
-            "GOB:7-107"
+            "GOB:7-108"
           ]
         },
         "sections k=2": {
@@ -1431,51 +1431,51 @@
           "section@1": true,
           "chars": 18645,
           "sent": [
-            "GOB:7-107",
-            "GOB:7-108"
+            "GOB:7-108",
+            "GOB:7-107"
           ]
         },
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 27027,
           "sent": [
-            "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105"
+            "GOB:7-107",
+            "RPP:227-A"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 24009,
+          "chars": 30758,
           "sent": [
-            "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105",
-            "RPP:235-B"
+            "GOB:7-107",
+            "RPP:227-A",
+            "RPP:226-C"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 6985,
+          "chars": 7370,
           "sent": [
             "GOB:7-107:2",
             "GOB:7-108:2",
             "GOB:7-108:1",
-            "GOB:7-107:3",
-            "GOB:7-107:1"
+            "RPP:227-C:1",
+            "RPP:227-C:9"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 21708,
+          "chars": 31592,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105"
+            "RPP:227-C"
           ]
         }
       }
@@ -1492,76 +1492,76 @@
         "vector": {
           "answer": false,
           "section@1": false,
-          "chars": 3736,
+          "chars": 7478,
           "sent": [
-            "GOB:7-105:0",
-            "GOB:7-101:2",
-            "GOB:7-105:3",
+            "GOB:7-107:3",
             "GOB:7-107:0",
-            "GOB:7-101:3"
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-103:2"
           ]
         },
         "keyword": {
           "answer": false,
           "section@1": true,
-          "chars": 7870,
+          "chars": 7746,
           "sent": [
             "GOB:7-103:1",
             "GOB:7-101:1",
             "GOB:7-101:0",
-            "GOB:7-107:3",
-            "GOB:7-108:3"
+            "RPP:216:6",
+            "GOB:7-107:3"
           ]
         },
         "hybrid": {
           "answer": false,
           "section@1": false,
-          "chars": 6920,
+          "chars": 7827,
           "sent": [
-            "GOB:7-101:1",
-            "GOB:7-101:2",
-            "GOB:7-103:1",
-            "GOB:7-108:1",
-            "GOB:7-107:3"
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:0",
+            "GOB:7-103:2",
+            "GOB:7-108:1"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "section@1": false,
-          "chars": 5342,
+          "chars": 8229,
           "sent": [
-            "GOB:7-105:0",
             "GOB:7-107:3",
+            "GOB:7-105:2",
             "GOB:7-108:3",
-            "GOB:7-105:3",
-            "GOB:7-107:1"
+            "GOB:7-108:1",
+            "GOB:7-101:1"
           ]
         },
         "sections k=1": {
           "answer": false,
           "section@1": false,
-          "chars": 5237,
+          "chars": 7622,
           "sent": [
-            "GOB:7-101"
+            "GOB:7-107"
           ]
         },
         "sections k=2": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 8532,
+          "chars": 18645,
           "sent": [
-            "GOB:7-101",
-            "GOB:7-103"
+            "GOB:7-107",
+            "GOB:7-108"
           ]
         },
         "sections k=3": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 19555,
+          "chars": 23882,
           "sent": [
-            "GOB:7-101",
-            "GOB:7-103",
-            "GOB:7-108"
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-101"
           ]
         },
         "sections k=4": {
@@ -1569,32 +1569,32 @@
           "section@1": false,
           "chars": 27177,
           "sent": [
-            "GOB:7-101",
-            "GOB:7-103",
+            "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-107"
+            "GOB:7-101",
+            "GOB:7-103"
           ]
         },
         "hybrid +rewrite": {
           "answer": false,
           "section@1": false,
-          "chars": 7258,
+          "chars": 8002,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
             "GOB:7-108:1",
-            "GOB:7-107:1",
+            "GOB:7-105:2",
             "GOB:7-107:0"
           ]
         },
         "sections k=3 +rw": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 21940,
+          "chars": 21708,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-103"
+            "GOB:7-105"
           ]
         }
       }
@@ -1611,13 +1611,13 @@
         "vector": {
           "answer": false,
           "section@1": false,
-          "chars": 4887,
+          "chars": 7101,
           "sent": [
+            "GOB:7-108:1",
+            "GOB:7-108:9",
             "GOB:7-107:1",
-            "GOB:7-107:2",
-            "GOB:7-108:2",
-            "GOB:7-105:3",
-            "GOB:7-101:2"
+            "GOB:7-107:3",
+            "GOB:7-107:5"
           ]
         },
         "keyword": {
@@ -1633,15 +1633,15 @@
           ]
         },
         "hybrid": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 7550,
+          "chars": 8155,
           "sent": [
             "GOB:7-107:3",
+            "GOB:7-107:5",
             "GOB:7-108:3",
-            "GOB:7-103:1",
-            "GOB:7-103:2",
-            "GOB:7-101:1"
+            "GOB:7-101:1",
+            "GOB:7-108:1"
           ]
         },
         "hybrid+rerank": {
@@ -1674,13 +1674,13 @@
           ]
         },
         "sections k=3": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 21940,
+          "chars": 23882,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-103"
+            "GOB:7-101"
           ]
         },
         "sections k=4": {
@@ -1690,20 +1690,20 @@
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-103",
-            "GOB:7-101"
+            "GOB:7-101",
+            "GOB:7-103"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": false,
-          "chars": 7287,
+          "chars": 7779,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-108:1",
             "GOB:7-103:2",
-            "GOB:7-107:1"
+            "GOB:7-101:1",
+            "GOB:7-107:5"
           ]
         },
         "sections k=3 +rw": {
@@ -1728,15 +1728,15 @@
       ],
       "setups": {
         "vector": {
-          "answer": false,
+          "answer": true,
           "section@1": false,
-          "chars": 6055,
+          "chars": 6698,
           "sent": [
-            "GOB:7-107:0",
-            "GOB:7-107:6",
-            "GOB:7-107:1",
             "GOB:7-108:9",
-            "GOB:7-108:6"
+            "GOB:7-107:0",
+            "GOB:7-108:1",
+            "GOB:7-103:2",
+            "GOB:7-108:0"
           ]
         },
         "keyword": {
@@ -1752,15 +1752,15 @@
           ]
         },
         "hybrid": {
-          "answer": false,
-          "section@1": false,
-          "chars": 7258,
+          "answer": true,
+          "section@1": true,
+          "chars": 7478,
           "sent": [
-            "GOB:7-107:3",
-            "GOB:7-107:1",
+            "GOB:7-103:2",
             "GOB:7-108:3",
-            "GOB:7-107:0",
-            "GOB:7-108:1"
+            "GOB:7-108:1",
+            "GOB:7-107:3",
+            "GOB:7-107:0"
           ]
         },
         "hybrid+rerank": {
@@ -1776,52 +1776,52 @@
           ]
         },
         "sections k=1": {
-          "answer": false,
-          "section@1": false,
-          "chars": 7622,
+          "answer": true,
+          "section@1": true,
+          "chars": 3295,
           "sent": [
-            "GOB:7-107"
+            "GOB:7-103"
           ]
         },
         "sections k=2": {
-          "answer": false,
-          "section@1": false,
-          "chars": 18645,
+          "answer": true,
+          "section@1": true,
+          "chars": 14318,
           "sent": [
-            "GOB:7-107",
+            "GOB:7-103",
             "GOB:7-108"
           ]
         },
         "sections k=3": {
           "answer": true,
-          "section@1": false,
+          "section@1": true,
           "chars": 21940,
           "sent": [
-            "GOB:7-107",
+            "GOB:7-103",
             "GOB:7-108",
-            "GOB:7-103"
+            "GOB:7-107"
           ]
         },
         "sections k=4": {
           "answer": true,
-          "section@1": false,
-          "chars": 25003,
+          "section@1": true,
+          "chars": 27177,
           "sent": [
-            "GOB:7-107",
-            "GOB:7-108",
             "GOB:7-103",
-            "GOB:7-105"
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-101"
           ]
         },
         "hybrid +rewrite": {
-          "answer": false,
+          "answer": true,
           "section@1": false,
-          "chars": 7638,
+          "chars": 7478,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
+            "GOB:7-103:2",
             "GOB:7-108:1",
-            "GOB:7-108:6",
             "GOB:7-107:0"
           ]
         },
@@ -1849,13 +1849,13 @@
         "vector": {
           "answer": false,
           "section@1": false,
-          "chars": 4709,
+          "chars": 6995,
           "sent": [
+            "GOB:7-107:4",
+            "GOB:7-107:5",
             "GOB:7-107:2",
-            "GOB:7-107:1",
-            "GOB:7-108:2",
-            "GOB:7-105:0",
-            "GOB:7-105:3"
+            "GOB:7-105:2",
+            "GOB:7-108:2"
           ]
         },
         "keyword": {
@@ -1873,144 +1873,25 @@
         "hybrid": {
           "answer": true,
           "section@1": false,
-          "chars": 6889,
+          "chars": 8251,
           "sent": [
-            "GOB:7-107:1",
             "GOB:7-107:3",
-            "GOB:7-107:2",
-            "GOB:7-103:1",
-            "GOB:7-105:4"
+            "GOB:7-107:5",
+            "GOB:7-108:3",
+            "GOB:7-108:5",
+            "GOB:7-103:1"
           ]
         },
         "hybrid+rerank": {
           "answer": false,
           "section@1": false,
-          "chars": 5272,
+          "chars": 6442,
           "sent": [
             "GOB:7-105:4",
             "GOB:7-105:2",
-            "GOB:7-105:0",
             "GOB:7-105:3",
-            "GOB:7-107:1"
-          ]
-        },
-        "sections k=1": {
-          "answer": false,
-          "section@1": false,
-          "chars": 7622,
-          "sent": [
-            "GOB:7-107"
-          ]
-        },
-        "sections k=2": {
-          "answer": true,
-          "section@1": false,
-          "chars": 10917,
-          "sent": [
-            "GOB:7-107",
-            "GOB:7-103"
-          ]
-        },
-        "sections k=3": {
-          "answer": true,
-          "section@1": false,
-          "chars": 13980,
-          "sent": [
-            "GOB:7-107",
-            "GOB:7-103",
-            "GOB:7-105"
-          ]
-        },
-        "sections k=4": {
-          "answer": true,
-          "section@1": false,
-          "chars": 25003,
-          "sent": [
-            "GOB:7-107",
-            "GOB:7-103",
-            "GOB:7-105",
-            "GOB:7-108"
-          ]
-        },
-        "hybrid +rewrite": {
-          "answer": true,
-          "section@1": true,
-          "chars": 7414,
-          "sent": [
-            "GOB:7-103:1",
-            "GOB:7-107:3",
-            "GOB:7-105:4",
-            "GOB:7-108:3",
-            "GOB:7-107:6"
-          ]
-        },
-        "sections k=3 +rw": {
-          "answer": true,
-          "section@1": true,
-          "chars": 13980,
-          "sent": [
-            "GOB:7-103",
-            "GOB:7-107",
-            "GOB:7-105"
-          ]
-        }
-      }
-    },
-    {
-      "id": "q17",
-      "question": "My building just got sold to a new owner. Who is responsible for giving back my deposit now?",
-      "rewrites": [
-        "transfer of landlord interest security deposit successor liability",
-        "sale of rental premises tenant security deposit obligations new owner",
-        "grantee of premises liable for return of security deposit to tenant"
-      ],
-      "setups": {
-        "vector": {
-          "answer": false,
-          "section@1": true,
-          "chars": 6736,
-          "sent": [
-            "GOB:7-108:1",
-            "GOB:7-108:2",
-            "GOB:7-107:2",
-            "GOB:7-105:4",
-            "GOB:7-107:1"
-          ]
-        },
-        "keyword": {
-          "answer": false,
-          "section@1": false,
-          "chars": 7870,
-          "sent": [
-            "GOB:7-103:1",
-            "GOB:7-101:0",
-            "GOB:7-101:1",
-            "GOB:7-107:3",
-            "GOB:7-108:3"
-          ]
-        },
-        "hybrid": {
-          "answer": true,
-          "section@1": false,
-          "chars": 8113,
-          "sent": [
-            "GOB:7-107:3",
-            "GOB:7-108:3",
-            "GOB:7-105:4",
-            "GOB:7-108:1",
-            "GOB:7-105:2"
-          ]
-        },
-        "hybrid+rerank": {
-          "answer": true,
-          "section@1": true,
-          "chars": 7446,
-          "sent": [
-            "GOB:7-105:4",
-            "GOB:7-105:2",
-            "GOB:7-107:3",
-            "GOB:7-108:3",
-            "GOB:7-108:9"
+            "GOB:7-107:1",
+            "GOB:7-107:3"
           ]
         },
         "sections k=1": {
@@ -2033,11 +1914,11 @@
         "sections k=3": {
           "answer": true,
           "section@1": false,
-          "chars": 21708,
+          "chars": 21940,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105"
+            "GOB:7-103"
           ]
         },
         "sections k=4": {
@@ -2047,29 +1928,148 @@
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
-            "GOB:7-105",
-            "GOB:7-103"
+            "GOB:7-103",
+            "GOB:7-105"
           ]
         },
         "hybrid +rewrite": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
-          "chars": 8113,
+          "chars": 8112,
           "sent": [
+            "GOB:7-107:5",
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-108:1",
-            "GOB:7-105:4",
-            "GOB:7-105:2"
+            "GOB:7-108:5",
+            "GOB:7-105:4"
           ]
         },
         "sections k=3 +rw": {
-          "answer": true,
+          "answer": false,
           "section@1": false,
           "chars": 21708,
           "sent": [
             "GOB:7-107",
             "GOB:7-108",
+            "GOB:7-105"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "question": "My building just got sold to a new owner. Who is responsible for giving back my deposit now?",
+      "rewrites": [
+        "transfer of landlord interest security deposit successor liability",
+        "sale of rental premises tenant security deposit obligations new owner",
+        "grantee of premises liable for return of security deposit to tenant"
+      ],
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": true,
+          "chars": 6859,
+          "sent": [
+            "GOB:7-105:4",
+            "GOB:7-108:3",
+            "GOB:7-105:3",
+            "GOB:7-108:1",
+            "GOB:7-107:3"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:0",
+            "GOB:7-101:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 8113,
+          "sent": [
+            "GOB:7-108:3",
+            "GOB:7-107:3",
+            "GOB:7-105:4",
+            "GOB:7-105:2",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7446,
+          "sent": [
+            "GOB:7-105:4",
+            "GOB:7-105:2",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:9"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": true,
+          "chars": 11023,
+          "sent": [
+            "GOB:7-108"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": true,
+          "chars": 8039,
+          "sent": [
+            "GOB:7-108:3",
+            "GOB:7-107:3",
+            "GOB:7-105:4",
+            "GOB:7-108:1",
+            "GOB:7-107:5"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
             "GOB:7-105"
           ]
         }
@@ -2087,13 +2087,13 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 7177,
+          "chars": 7322,
           "sent": [
-            "GOB:7-108:2",
             "GOB:7-108:5",
-            "GOB:7-107:2",
             "GOB:7-107:5",
-            "GOB:7-107:1"
+            "RPP:235-E:1",
+            "GOB:7-108:2",
+            "GOB:7-107:2"
           ]
         },
         "keyword": {
@@ -2111,25 +2111,25 @@
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 8554,
+          "chars": 8291,
           "sent": [
             "GOB:7-108:5",
             "GOB:7-107:5",
-            "GOB:7-107:3",
-            "GOB:7-108:3",
-            "GOB:7-105:2"
+            "GOB:7-105:4",
+            "GOB:7-105:2",
+            "GOB:7-107:3"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 8018,
+          "chars": 7940,
           "sent": [
             "GOB:7-108:5",
             "GOB:7-107:5",
             "GOB:7-105:2",
             "GOB:7-107:6",
-            "GOB:7-108:6"
+            "GOB:7-105:4"
           ]
         },
         "sections k=1": {
@@ -2173,13 +2173,13 @@
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 8038,
+          "chars": 8112,
           "sent": [
+            "GOB:7-107:5",
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-108:1",
-            "GOB:7-105:4",
-            "GOB:7-108:5"
+            "GOB:7-108:5",
+            "GOB:7-105:4"
           ]
         },
         "sections k=3 +rw": {
@@ -2206,13 +2206,13 @@
         "vector": {
           "answer": false,
           "section@1": true,
-          "chars": 7550,
+          "chars": 7392,
           "sent": [
-            "GOB:7-107:2",
-            "GOB:7-108:2",
-            "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-108:1"
+            "GOB:7-107:3",
+            "GOB:7-108:2",
+            "RPP:227-C:9",
+            "GOB:7-107:2"
           ]
         },
         "keyword": {
@@ -2230,12 +2230,12 @@
         "hybrid": {
           "answer": false,
           "section@1": true,
-          "chars": 7698,
+          "chars": 8554,
           "sent": [
-            "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-107:2",
-            "GOB:7-108:2",
+            "GOB:7-107:3",
+            "GOB:7-107:5",
+            "GOB:7-108:5",
             "GOB:7-105:2"
           ]
         },
@@ -2254,9 +2254,9 @@
         "sections k=1": {
           "answer": true,
           "section@1": true,
-          "chars": 7622,
+          "chars": 11023,
           "sent": [
-            "GOB:7-107"
+            "GOB:7-108"
           ]
         },
         "sections k=2": {
@@ -2264,8 +2264,8 @@
           "section@1": true,
           "chars": 18645,
           "sent": [
-            "GOB:7-107",
-            "GOB:7-108"
+            "GOB:7-108",
+            "GOB:7-107"
           ]
         },
         "sections k=3": {
@@ -2273,8 +2273,8 @@
           "section@1": true,
           "chars": 21708,
           "sent": [
-            "GOB:7-107",
             "GOB:7-108",
+            "GOB:7-107",
             "GOB:7-105"
           ]
         },
@@ -2283,22 +2283,22 @@
           "section@1": true,
           "chars": 25003,
           "sent": [
-            "GOB:7-107",
             "GOB:7-108",
+            "GOB:7-107",
             "GOB:7-105",
             "GOB:7-103"
           ]
         },
         "hybrid +rewrite": {
-          "answer": true,
+          "answer": false,
           "section@1": true,
-          "chars": 7569,
+          "chars": 8050,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
-            "GOB:7-108:1",
-            "GOB:7-107:6",
-            "GOB:7-105:4"
+            "GOB:7-107:5",
+            "GOB:7-108:5",
+            "GOB:7-107:2"
           ]
         },
         "sections k=3 +rw": {
@@ -2325,13 +2325,13 @@
         "vector": {
           "answer": false,
           "section@1": false,
-          "chars": 5512,
+          "chars": 6382,
           "sent": [
             "GOB:7-105:4",
             "GOB:7-105:0",
-            "GOB:7-105:3",
-            "GOB:7-107:2",
-            "GOB:7-105:2"
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "RPP:235:0"
           ]
         },
         "keyword": {
@@ -2349,13 +2349,13 @@
         "hybrid": {
           "answer": false,
           "section@1": false,
-          "chars": 8113,
+          "chars": 7609,
           "sent": [
-            "GOB:7-105:4",
             "GOB:7-107:3",
             "GOB:7-108:3",
+            "GOB:7-105:4",
             "GOB:7-108:1",
-            "GOB:7-105:2"
+            "GOB:7-107:2"
           ]
         },
         "hybrid+rerank": {
@@ -2373,18 +2373,18 @@
         "sections k=1": {
           "answer": false,
           "section@1": false,
-          "chars": 3063,
+          "chars": 7622,
           "sent": [
-            "GOB:7-105"
+            "GOB:7-107"
           ]
         },
         "sections k=2": {
           "answer": false,
           "section@1": false,
-          "chars": 10685,
+          "chars": 18645,
           "sent": [
-            "GOB:7-105",
-            "GOB:7-107"
+            "GOB:7-107",
+            "GOB:7-108"
           ]
         },
         "sections k=3": {
@@ -2392,9 +2392,9 @@
           "section@1": false,
           "chars": 21708,
           "sent": [
-            "GOB:7-105",
             "GOB:7-107",
-            "GOB:7-108"
+            "GOB:7-108",
+            "GOB:7-105"
           ]
         },
         "sections k=4": {
@@ -2402,22 +2402,22 @@
           "section@1": false,
           "chars": 25003,
           "sent": [
-            "GOB:7-105",
             "GOB:7-107",
             "GOB:7-108",
+            "GOB:7-105",
             "GOB:7-103"
           ]
         },
         "hybrid +rewrite": {
           "answer": false,
           "section@1": false,
-          "chars": 8113,
+          "chars": 7560,
           "sent": [
             "GOB:7-107:3",
             "GOB:7-108:3",
             "GOB:7-105:4",
             "GOB:7-108:1",
-            "GOB:7-105:2"
+            "GOB:7-107:0"
           ]
         },
         "sections k=3 +rw": {
@@ -2444,49 +2444,49 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 5463,
+          "chars": 4952,
           "sent": [
-            "RPP:238-A:0",
-            "RPP:238-A:5",
             "RPP:238-A:3",
+            "RPP:238-A:2",
             "RPP:238-A:1",
-            "RPP:238-A:6"
+            "RPP:235-I:0",
+            "RPP:238-A:5"
           ]
         },
         "keyword": {
           "answer": true,
           "section@1": true,
-          "chars": 6968,
+          "chars": 7178,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:6",
+            "RPP:234:0",
             "RPP:238-A:5",
-            "RPP:238-A:1",
-            "GOB:7-108:1"
+            "RPP:223-B:2"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 5463,
+          "chars": 6752,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:5",
             "RPP:238-A:6",
             "RPP:238-A:1",
-            "RPP:238-A:0"
+            "RPP:234:0"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 5979,
+          "chars": 5800,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:5",
             "RPP:238-A:1",
-            "RPP:238-A:6",
-            "RPP:238-A:2"
+            "RPP:235-I:0",
+            "RPP:238-A:6"
           ]
         },
         "sections k=1": {
@@ -2500,53 +2500,53 @@
         "sections k=2": {
           "answer": true,
           "section@1": true,
-          "chars": 13740,
+          "chars": 8076,
           "sent": [
             "RPP:238-A",
-            "GOB:7-107"
+            "RPP:234"
           ]
         },
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 24763,
+          "chars": 14573,
           "sent": [
             "RPP:238-A",
-            "GOB:7-107",
-            "GOB:7-108"
+            "RPP:234",
+            "RPP:223-B"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 30000,
+          "chars": 19153,
           "sent": [
             "RPP:238-A",
-            "GOB:7-107",
-            "GOB:7-108",
-            "GOB:7-101"
+            "RPP:234",
+            "RPP:223-B",
+            "RPP:226-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 6968,
+          "chars": 6439,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:6",
             "RPP:238-A:5",
-            "RPP:238-A:1",
-            "GOB:7-108:1"
+            "RPP:223-B:5",
+            "RPP:238-A:1"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 24763,
+          "chars": 14573,
           "sent": [
             "RPP:238-A",
-            "GOB:7-108",
-            "GOB:7-107"
+            "RPP:223-B",
+            "RPP:234"
           ]
         }
       }
@@ -2563,49 +2563,49 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 4562,
+          "chars": 6337,
           "sent": [
             "RPP:238-A:5",
-            "RPP:238-A:0",
             "RPP:238-A:6",
-            "RPP:238-A:7",
-            "RPP:238-A:3"
+            "RPP:235-E:1",
+            "RPP:238-A:3",
+            "RPP:235-A:0"
           ]
         },
         "keyword": {
           "answer": true,
           "section@1": true,
-          "chars": 6968,
+          "chars": 7223,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:3",
             "RPP:238-A:6",
-            "GOB:7-108:1",
-            "RPP:238-A:1"
+            "RPP:234:0",
+            "RPP:216:0"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 5463,
+          "chars": 7155,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:6",
             "RPP:238-A:3",
-            "RPP:238-A:1",
-            "RPP:238-A:0"
+            "RPP:234:0",
+            "RPP:235-E:0"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 6968,
+          "chars": 6897,
           "sent": [
             "RPP:238-A:5",
+            "RPP:223-B:5",
+            "RPA:711:5",
             "RPP:238-A:6",
-            "RPP:238-A:3",
-            "RPP:238-A:1",
-            "GOB:7-108:1"
+            "RPA:711:4"
           ]
         },
         "sections k=1": {
@@ -2619,53 +2619,53 @@
         "sections k=2": {
           "answer": true,
           "section@1": true,
-          "chars": 13740,
+          "chars": 8076,
           "sent": [
             "RPP:238-A",
-            "GOB:7-107"
+            "RPP:234"
           ]
         },
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 24763,
+          "chars": 10712,
           "sent": [
             "RPP:238-A",
-            "GOB:7-107",
-            "GOB:7-108"
+            "RPP:234",
+            "RPP:235-E"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 27064,
+          "chars": 17209,
           "sent": [
             "RPP:238-A",
-            "GOB:7-107",
-            "GOB:7-108",
-            "RPP:235-B"
+            "RPP:234",
+            "RPP:235-E",
+            "RPP:223-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 6563,
+          "chars": 6920,
           "sent": [
             "RPP:238-A:5",
             "RPP:238-A:6",
-            "GOB:7-107:0",
-            "RPP:238-A:1",
+            "RPP:235-E:0",
+            "RPP:235-E:1",
             "RPP:238-A:3"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 24763,
+          "chars": 15740,
           "sent": [
             "RPP:238-A",
-            "GOB:7-107",
-            "GOB:7-108"
+            "RPP:235-E",
+            "RPA:711"
           ]
         }
       }
@@ -2682,49 +2682,49 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 6009,
+          "chars": 7326,
           "sent": [
-            "RPP:238-A:3",
             "RPP:238-A:6",
+            "RPP:238-A:3",
             "RPP:238-A:5",
-            "RPP:238-A:0",
-            "GOB:7-108:1"
+            "RPP:235-E:0",
+            "GOB:7-107:3"
           ]
         },
         "keyword": {
           "answer": true,
           "section@1": true,
-          "chars": 6968,
+          "chars": 7069,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:6",
             "RPP:238-A:5",
-            "RPP:238-A:1",
-            "GOB:7-108:1"
+            "RPP:234:0",
+            "RPP:226-C:1"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 6968,
+          "chars": 6842,
           "sent": [
-            "RPP:238-A:3",
             "RPP:238-A:6",
+            "RPP:238-A:3",
             "RPP:238-A:5",
-            "GOB:7-108:1",
-            "RPP:238-A:1"
+            "RPP:235-E:0",
+            "RPP:223-B:5"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 5979,
+          "chars": 6439,
           "sent": [
             "RPP:238-A:3",
             "RPP:238-A:6",
             "RPP:238-A:5",
-            "RPP:238-A:1",
-            "RPP:238-A:2"
+            "RPP:223-B:5",
+            "RPP:238-A:1"
           ]
         },
         "sections k=1": {
@@ -2738,53 +2738,53 @@
         "sections k=2": {
           "answer": true,
           "section@1": true,
-          "chars": 17141,
+          "chars": 8754,
           "sent": [
             "RPP:238-A",
-            "GOB:7-108"
+            "RPP:235-E"
           ]
         },
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 24763,
+          "chars": 15251,
           "sent": [
             "RPP:238-A",
-            "GOB:7-108",
-            "GOB:7-107"
+            "RPP:235-E",
+            "RPP:223-B"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 27826,
+          "chars": 26274,
           "sent": [
             "RPP:238-A",
-            "GOB:7-108",
-            "GOB:7-107",
-            "GOB:7-105"
+            "RPP:235-E",
+            "RPP:223-B",
+            "GOB:7-108"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 6615,
+          "chars": 6842,
           "sent": [
             "RPP:238-A:6",
             "RPP:238-A:5",
             "RPP:238-A:3",
-            "RPP:238-A:1",
-            "GOB:7-108:2"
+            "RPP:223-B:5",
+            "RPP:235-E:0"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 24763,
+          "chars": 15251,
           "sent": [
             "RPP:238-A",
-            "GOB:7-108",
-            "GOB:7-107"
+            "RPP:223-B",
+            "RPP:235-E"
           ]
         }
       }
@@ -2801,109 +2801,2013 @@
         "vector": {
           "answer": true,
           "section@1": true,
-          "chars": 4038,
+          "chars": 5172,
           "sent": [
             "RPP:235-B:0",
             "RPP:235-B:1",
-            "RPP:238-A:0",
-            "RPP:238-A:7",
-            "RPP:238-A:1"
+            "RPP:235-J:1",
+            "RPP:223-B:1",
+            "RPP:235-J:0"
           ]
         },
         "keyword": {
           "answer": false,
           "section@1": false,
-          "chars": 7271,
+          "chars": 6953,
           "sent": [
-            "GOB:7-108:1",
-            "RPP:238-A:3",
-            "RPP:238-A:6",
-            "GOB:7-107:1",
-            "GOB:7-107:3"
+            "RPP:216:6",
+            "RPP:227-E:0",
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6226,
+          "sent": [
+            "RPP:235-J:0",
+            "RPP:223-B:3",
+            "RPP:223-B:0",
+            "RPP:227-E:0",
+            "RPP:236:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5198,
+          "sent": [
+            "RPP:235-J:1",
+            "RPP:216:1",
+            "RPP:223-B:0",
+            "RPP:223-B:1",
+            "RPP:227-E:0"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 1670,
+          "sent": [
+            "RPP:235-J"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 8167,
+          "sent": [
+            "RPP:235-J",
+            "RPP:223-B"
+          ]
+        },
+        "sections k=3": {
+          "answer": false,
+          "section@1": false,
+          "chars": 9397,
+          "sent": [
+            "RPP:235-J",
+            "RPP:223-B",
+            "RPP:227-E"
+          ]
+        },
+        "sections k=4": {
+          "answer": false,
+          "section@1": false,
+          "chars": 12287,
+          "sent": [
+            "RPP:235-J",
+            "RPP:223-B",
+            "RPP:227-E",
+            "RPP:236"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6196,
+          "sent": [
+            "RPP:227-E:0",
+            "RPP:223-B:5",
+            "RPP:216:1",
+            "RPP:223-B:0",
+            "RPP:223-B:3"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": false,
+          "section@1": false,
+          "chars": 17593,
+          "sent": [
+            "RPP:227-E",
+            "RPP:223-B",
+            "RPP:216"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "question": "How much notice does my landlord have to give me if they decide not to renew my lease?",
+      "rewrites": [
+        "landlord notice of non-renewal of residential lease tenancy",
+        "termination of tenancy notice period landlord to tenant residential premises",
+        "notice to quit or vacate by landlord upon expiration of lease term"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5234,
+          "sent": [
+            "RPP:226-C:3",
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:226-C:2",
+            "RPP:232-A:0"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": true,
+          "chars": 6400,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:216:6",
+            "RPP:226-B:2",
+            "RPP:232-A:0"
           ]
         },
         "hybrid": {
           "answer": true,
           "section@1": true,
-          "chars": 7039,
+          "chars": 5779,
           "sent": [
-            "RPP:235-B:1",
-            "RPP:238-A:6",
-            "RPP:235-B:0",
-            "GOB:7-108:1",
-            "GOB:7-107:2"
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:226-C:3",
+            "RPP:232-A:0",
+            "RPP:226-B:2"
           ]
         },
         "hybrid+rerank": {
           "answer": true,
           "section@1": true,
-          "chars": 3369,
+          "chars": 5498,
           "sent": [
-            "RPP:235-B:0",
-            "RPP:238-A:0",
-            "RPP:235-B:1",
-            "RPP:238-A:7",
-            "GOB:7-105:0"
+            "RPP:226-C:3",
+            "RPP:226-C:0",
+            "RPP:227-A:9",
+            "RPP:226-C:1",
+            "RPP:227-A:8"
           ]
         },
         "sections k=1": {
           "answer": true,
           "section@1": true,
-          "chars": 2301,
+          "chars": 3731,
           "sent": [
-            "RPP:235-B"
+            "RPP:226-C"
           ]
         },
         "sections k=2": {
           "answer": true,
           "section@1": true,
-          "chars": 8419,
+          "chars": 4836,
           "sent": [
-            "RPP:235-B",
+            "RPP:226-C",
+            "RPP:232-A"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 9416,
+          "sent": [
+            "RPP:226-C",
+            "RPP:232-A",
+            "RPP:226-B"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 12306,
+          "sent": [
+            "RPP:226-C",
+            "RPP:232-A",
+            "RPP:226-B",
+            "RPP:236"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6439,
+          "sent": [
+            "RPP:232-A:0",
+            "RPP:226-C:1",
+            "RPP:226-C:3",
+            "RPP:227-C:1",
+            "RPP:236-A:0"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 17783,
+          "sent": [
+            "RPP:232-A",
+            "RPP:226-C",
+            "RPP:227-C"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q26",
+      "question": "Can my landlord stop me from having a roommate?",
+      "rewrites": [
+        "landlord consent to occupancy by additional occupants tenant sublet assignment",
+        "tenant right to sublet or assign lease without landlord consent residential premises",
+        "restrictions on occupancy of dwelling unit by persons other than tenant of record"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6185,
+          "sent": [
+            "RPP:235-F:1",
+            "RPP:235-F:0",
+            "RPP:211:1",
+            "RPP:235-F:2",
+            "RPP:226-B:2"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7270,
+          "sent": [
+            "RPP:216:6",
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0",
+            "RPP:223-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6985,
+          "sent": [
+            "RPP:226-B:2",
+            "RPP:211:1",
+            "RPP:216:6",
+            "RPP:236:1",
+            "RPP:211:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6750,
+          "sent": [
+            "RPP:216:6",
+            "RPP:235-D:0",
+            "RPP:230:0",
+            "RPP:235-F:1",
+            "RPP:227-A:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 4580,
+          "sent": [
+            "RPP:226-B"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 9585,
+          "sent": [
+            "RPP:226-B",
+            "RPP:211"
+          ]
+        },
+        "sections k=3": {
+          "answer": false,
+          "section@1": false,
+          "chars": 19451,
+          "sent": [
+            "RPP:226-B",
+            "RPP:211",
+            "RPP:216"
+          ]
+        },
+        "sections k=4": {
+          "answer": false,
+          "section@1": false,
+          "chars": 22341,
+          "sent": [
+            "RPP:226-B",
+            "RPP:211",
+            "RPP:216",
+            "RPP:236"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6633,
+          "sent": [
+            "RPP:235-F:1",
+            "RPP:235-F:0",
+            "RPP:227-C:10",
+            "RPP:226-B:2",
+            "RPP:236:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20702,
+          "sent": [
+            "RPP:235-F",
+            "RPP:227-C",
+            "RPP:226-B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "question": "Can my landlord change the locks while I'm still living in the apartment?",
+      "rewrites": [
+        "landlord lockout tenant possession premises changing locks",
+        "landlord right of entry tenant occupancy lock change prohibited",
+        "unlawful eviction landlord interference with tenant possession of dwelling unit"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": false,
+          "chars": 5748,
+          "sent": [
+            "RPP:227-A:6",
+            "RPP:235-I:0",
+            "RPA:768:0",
+            "RPP:227-A:8",
+            "RPP:235-F:1"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7270,
+          "sent": [
+            "RPP:216:6",
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0",
+            "RPP:223-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6902,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:223-B:2",
+            "RPP:236:1",
+            "RPP:227-A:6",
+            "RPP:216:6"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7500,
+          "sent": [
+            "RPP:227-A:8",
+            "RPP:216:7",
+            "RPP:223-B:2",
+            "RPP:216:6",
+            "RPA:768:0"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 3731,
+          "sent": [
+            "RPP:226-C"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 10228,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B"
+          ]
+        },
+        "sections k=3": {
+          "answer": false,
+          "section@1": false,
+          "chars": 13118,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:236"
+          ]
+        },
+        "sections k=4": {
+          "answer": false,
+          "section@1": false,
+          "chars": 21500,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:236",
+            "RPP:227-A"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7303,
+          "sent": [
+            "RPP:223-B:2",
+            "RPP:236:1",
+            "RPP:235-F:0",
+            "RPA:768:0",
+            "RPP:235-F:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": false,
+          "section@1": false,
+          "chars": 12562,
+          "sent": [
+            "RPP:223-B",
+            "RPP:236",
+            "RPP:235-F"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "question": "I'm not rent-stabilized. My landlord says they just won't renew my lease and won't tell me why. Can they do that?",
+      "rewrites": [
+        "landlord termination of tenancy without cause notice requirement New York Real Property Law",
+        "expiration of lease non-renewal notice to quit residential tenant month-to-month holdover",
+        "tenant right to notice of landlord intent not to renew lease residential premises"
+      ],
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5676,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:226-C:3",
+            "RPP:226-C:2",
+            "RPP:223-B:2"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7112,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:216:0",
+            "RPP:216:6",
+            "RPP:223-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6972,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:223-B:2",
+            "RPP:216:1",
+            "RPP:235-B:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6002,
+          "sent": [
+            "RPA:711:3",
+            "RPP:226-C:0",
+            "RPP:226-C:1",
+            "GOB:7-108:1",
+            "RPP:223-B:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 3731,
+          "sent": [
+            "RPP:226-C"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 10228,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B"
+          ]
+        },
+        "sections k=3": {
+          "answer": false,
+          "section@1": false,
+          "chars": 20094,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:216"
+          ]
+        },
+        "sections k=4": {
+          "answer": false,
+          "section@1": false,
+          "chars": 22395,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:216",
+            "RPP:235-B"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6795,
+          "sent": [
+            "RPP:226-C:0",
+            "RPP:226-C:1",
+            "RPP:232-A:0",
+            "RPP:227-C:1",
+            "RPP:227-A:7"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": false,
+          "section@1": false,
+          "chars": 17783,
+          "sent": [
+            "RPP:226-C",
+            "RPP:232-A",
+            "RPP:227-C"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "question": "My landlord wants to raise my rent 15% at renewal. Is there a limit? My apartment isn't rent-stabilized.",
+      "rewrites": [
+        "landlord increase rent lease renewal notice unregulated residential premises New York",
+        "rent increase limitation residential tenancy not subject to rent stabilization",
+        "landlord notice of rent increase tenant periodic tenancy thirty days notice termination"
+      ],
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": true,
+          "chars": 5688,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:216:1",
+            "RPP:226-C:3",
+            "RPP:226-C:2"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7125,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPA:711:4",
+            "RPP:223-B:2",
+            "RPP:216:0"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": true,
+          "chars": 7092,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:223-B:2",
+            "RPP:216:1",
+            "RPA:711:4"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": true,
+          "chars": 5688,
+          "sent": [
+            "RPP:226-C:0",
+            "RPP:226-C:1",
+            "RPP:216:1",
+            "RPP:226-C:3",
+            "RPP:226-C:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": true,
+          "chars": 3731,
+          "sent": [
+            "RPP:226-C"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": true,
+          "chars": 10228,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20094,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:216"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 27080,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:216",
+            "RPA:711"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6491,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:216:0",
+            "RPP:226-C:3",
+            "RPP:223-B:2"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20094,
+          "sent": [
+            "RPP:226-C",
+            "RPP:216",
+            "RPP:223-B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "question": "Does the Good Cause Eviction law cover me if my building was built in 2015?",
+      "rewrites": [
+        "good cause eviction covered premises certificate of occupancy after 2008",
+        "rent stabilized housing exemption new construction certificate of occupancy issued",
+        "good cause eviction law exemptions residential units built or first occupied"
+      ],
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6619,
+          "sent": [
+            "RPP:216:1",
+            "RPP:214:1",
+            "RPP:215:0",
+            "RPP:214:0",
+            "RPP:216:7"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6728,
+          "sent": [
+            "RPP:214:2",
+            "RPP:216:6",
+            "RPP:215:0",
+            "RPP:214:1",
+            "RPP:216:0"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6695,
+          "sent": [
+            "RPP:214:1",
+            "RPP:215:0",
+            "RPP:214:2",
+            "RPP:216:1",
+            "RPP:216:6"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5460,
+          "sent": [
+            "RPP:216:5",
+            "RPP:214:0",
+            "RPP:216:2",
+            "RPP:215:0",
+            "RPP:216:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5759,
+          "sent": [
+            "RPP:214"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6243,
+          "sent": [
+            "RPP:214",
+            "RPP:215"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 16109,
+          "sent": [
+            "RPP:214",
+            "RPP:215",
+            "RPP:216"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 16307,
+          "sent": [
+            "RPP:214",
+            "RPP:215",
+            "RPP:216",
+            "RPP:210"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7803,
+          "sent": [
+            "RPP:214:1",
+            "RPP:214:2",
+            "RPP:214:3",
+            "RPP:216:6",
+            "RPP:216:0"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 16109,
+          "sent": [
+            "RPP:214",
+            "RPP:216",
+            "RPP:215"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q31",
+      "question": "My landlord says he wants my apartment back so his daughter can live there. Can he evict me for that?",
+      "rewrites": [
+        "landlord recovery of possession for personal use by family member residential tenancy",
+        "owner occupancy eviction grounds holdover proceeding warrant of eviction",
+        "termination of tenancy notice to quit landlord relative occupancy good cause"
+      ],
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7178,
+          "sent": [
+            "RPA:768:0",
+            "RPP:236:1",
+            "RPP:227-C:9",
+            "RPP:223-B:2",
+            "RPA:768:1"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7167,
+          "sent": [
+            "RPP:216:6",
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0",
+            "RPP:214:0"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7171,
+          "sent": [
+            "RPP:216:6",
+            "RPP:236:1",
+            "RPP:223-B:2",
+            "RPP:226-B:2",
+            "RPP:211:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7237,
+          "sent": [
+            "RPP:216:6",
+            "RPP:214:0",
+            "RPA:768:0",
+            "RPP:211:1",
+            "RPP:211:0"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 9866,
+          "sent": [
+            "RPP:216"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 12756,
+          "sent": [
+            "RPP:216",
+            "RPP:236"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19253,
+          "sent": [
+            "RPP:216",
+            "RPP:236",
+            "RPP:223-B"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 23833,
+          "sent": [
+            "RPP:216",
+            "RPP:236",
+            "RPP:223-B",
+            "RPP:226-B"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7079,
+          "sent": [
+            "RPP:216:6",
+            "RPA:711:4",
+            "RPA:711:1",
+            "RPA:768:1",
+            "RPA:711:5"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20035,
+          "sent": [
+            "RPP:216",
+            "RPA:711",
+            "RPA:768"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q32",
+      "question": "I complained to the city about mold, and now my landlord says he won't renew my lease. Is that allowed?",
+      "rewrites": [
+        "retaliatory eviction tenant complaint housing code violation landlord New York",
+        "landlord retaliation against tenant for complaint to government agency lease renewal refusal",
+        "tenant protection from retaliation after report of hazardous condition mold habitability"
+      ],
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6029,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:3",
+            "RPP:226-C:0",
+            "RPP:223-B:2",
+            "RPP:235-B:0"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6842,
+          "sent": [
+            "RPP:216:6",
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:223-B:2",
+            "RPP:226-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6993,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:226-C:0",
+            "RPP:223-B:2",
+            "RPP:236:1",
+            "RPP:216:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": true,
+          "chars": 7113,
+          "sent": [
+            "RPP:223-B:2",
+            "RPP:216:1",
+            "RPP:236:1",
+            "RPP:235-D:0",
+            "RPP:226-C:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 3731,
+          "sent": [
+            "RPP:226-C"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": false,
+          "chars": 10228,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 13118,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:236"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 22984,
+          "sent": [
+            "RPP:226-C",
+            "RPP:223-B",
+            "RPP:236",
+            "RPP:216"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6523,
+          "sent": [
+            "RPP:223-B:2",
+            "RPP:223-B:5",
+            "RPP:223-B:3",
+            "RPP:223-B:0",
+            "RPP:227-C:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 22334,
+          "sent": [
+            "RPP:223-B",
+            "RPP:227-C",
+            "RPP:236"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q33",
+      "question": "My landlord shut off my gas to try to get me to move out. Is that legal?",
+      "rewrites": [
+        "landlord utility service interruption tenant eviction unlawful",
+        "landlord willful interruption of gas electric or water service to tenant",
+        "tenant harassment landlord actions to induce vacate dwelling penalties"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6374,
+          "sent": [
+            "RPA:768:0",
+            "RPP:235-A:1",
+            "RPP:227-A:6",
+            "RPP:216:7",
+            "RPP:216:2"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7270,
+          "sent": [
+            "RPP:216:6",
+            "RPP:226-B:2",
+            "RPP:226-C:1",
+            "RPP:234:0",
+            "RPP:223-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7169,
+          "sent": [
+            "RPP:226-B:2",
+            "RPP:223-B:3",
+            "RPP:216:7",
+            "RPP:216:4",
+            "RPP:216:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6285,
+          "sent": [
+            "RPP:227-A:8",
+            "RPP:227-A:6",
+            "RPP:216:7",
+            "RPP:235-A:1",
+            "RPP:216:6"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 4580,
+          "sent": [
+            "RPP:226-B"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 11077,
+          "sent": [
+            "RPP:226-B",
+            "RPP:223-B"
+          ]
+        },
+        "sections k=3": {
+          "answer": false,
+          "section@1": false,
+          "chars": 20943,
+          "sent": [
+            "RPP:226-B",
+            "RPP:223-B",
+            "RPP:216"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 24126,
+          "sent": [
+            "RPP:226-B",
+            "RPP:223-B",
+            "RPP:216",
+            "RPA:768"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6471,
+          "sent": [
+            "RPP:216:4",
+            "RPP:223-B:2",
+            "RPP:223-B:5",
+            "RPP:223-B:3",
+            "RPP:223-B:0"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": false,
+          "section@1": false,
+          "chars": 20943,
+          "sent": [
+            "RPP:216",
+            "RPP:223-B",
+            "RPP:226-B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q34",
+      "question": "I pay my rent in cash. Does my landlord have to give me a receipt?",
+      "rewrites": [
+        "landlord duty to provide receipt for rent payment",
+        "tenant right to written receipt for cash rent payment",
+        "rent payment receipts required landlord residential tenancy"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7532,
+          "sent": [
+            "RPP:235-E:0",
+            "GOB:7-107:5",
+            "GOB:7-108:5",
+            "GOB:7-107:2",
+            "RPP:235-E:1"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7613,
+          "sent": [
+            "RPP:235-E:0",
+            "RPP:226-C:1",
+            "RPP:216:0",
+            "RPP:216:6",
+            "RPP:223-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7410,
+          "sent": [
+            "RPP:235-E:0",
+            "GOB:7-108:1",
+            "RPP:235-E:1",
+            "GOB:7-107:0",
+            "GOB:7-107:5"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7340,
+          "sent": [
+            "RPP:235-E:0",
+            "RPP:235-E:1",
+            "GOB:7-107:3",
+            "GOB:7-108:1",
+            "GOB:7-107:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 2636,
+          "sent": [
+            "RPP:235-E"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 13659,
+          "sent": [
+            "RPP:235-E",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21281,
+          "sent": [
+            "RPP:235-E",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25012,
+          "sent": [
+            "RPP:235-E",
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:226-C"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6938,
+          "sent": [
+            "RPP:235-E:0",
+            "RPP:235-E:1",
+            "GOB:7-108:1",
+            "RPP:238-A:5",
+            "GOB:7-107:0"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19777,
+          "sent": [
+            "RPP:235-E",
+            "GOB:7-108",
+            "RPP:238-A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q35",
+      "question": "If I'm late with rent, does my landlord have to let me know before trying to evict me?",
+      "rewrites": [
+        "landlord notice to tenant before eviction proceeding for nonpayment of rent",
+        "notice of default in payment of rent residential tenancy termination",
+        "petition to recover possession of premises summary proceeding nonpayment of rent"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5772,
+          "sent": [
+            "RPP:235-E:1",
+            "RPP:238-A:5",
+            "RPP:235-E:0",
+            "GOB:7-105:0",
+            "GOB:7-107:2"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7591,
+          "sent": [
+            "RPP:216:0",
+            "RPP:226-C:1",
+            "RPP:216:6",
+            "RPP:235-E:0",
+            "RPA:711:4"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": true,
+          "chars": 6576,
+          "sent": [
+            "RPP:235-E:0",
+            "RPP:238-A:5",
+            "RPP:226-C:1",
+            "RPP:226-B:2",
+            "RPP:226-C:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6422,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:235-E:1",
+            "RPP:216:0",
+            "RPP:226-C:0",
+            "RPP:226-B:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 2636,
+          "sent": [
+            "RPP:235-E"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 8754,
+          "sent": [
+            "RPP:235-E",
             "RPP:238-A"
           ]
         },
         "sections k=3": {
           "answer": true,
           "section@1": true,
-          "chars": 19442,
+          "chars": 12485,
           "sent": [
-            "RPP:235-B",
+            "RPP:235-E",
             "RPP:238-A",
-            "GOB:7-108"
+            "RPP:226-C"
           ]
         },
         "sections k=4": {
           "answer": true,
           "section@1": true,
-          "chars": 27064,
+          "chars": 17065,
           "sent": [
-            "RPP:235-B",
+            "RPP:235-E",
             "RPP:238-A",
-            "GOB:7-108",
-            "GOB:7-107"
+            "RPP:226-C",
+            "RPP:226-B"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6711,
+          "sent": [
+            "RPP:226-C:1",
+            "RPP:235-E:1",
+            "RPA:711:4",
+            "RPP:226-C:0",
+            "RPP:227-C:9"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": false,
+          "chars": 13353,
+          "sent": [
+            "RPP:226-C",
+            "RPP:235-E",
+            "RPA:711"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q36",
+      "question": "I want to sublet my apartment for the summer. Can my landlord just say no?",
+      "rewrites": [
+        "tenant right to sublet or assign leased premises landlord consent",
+        "landlord refusal of consent to sublease unreasonably withheld",
+        "tenant subletting restrictions lease provisions real property law 226-b"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5914,
+          "sent": [
+            "RPP:226-B:2",
+            "RPP:236:1",
+            "RPP:226-B:0",
+            "RPP:226-B:1",
+            "RPP:211:1"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": true,
+          "chars": 7149,
+          "sent": [
+            "RPP:226-B:2",
+            "RPP:216:6",
+            "RPP:236:1",
+            "RPP:226-C:1",
+            "RPP:234:0"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": true,
+          "chars": 7050,
+          "sent": [
+            "RPP:226-B:2",
+            "RPP:236:1",
+            "RPP:211:1",
+            "RPP:223-B:2",
+            "RPP:236:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5819,
+          "sent": [
+            "RPP:226-B:2",
+            "RPP:236:1",
+            "RPP:226-B:0",
+            "RPP:226-B:1",
+            "RPP:238-A:5"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 4580,
+          "sent": [
+            "RPP:226-B"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7470,
+          "sent": [
+            "RPP:226-B",
+            "RPP:236"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 12475,
+          "sent": [
+            "RPP:226-B",
+            "RPP:236",
+            "RPP:211"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18972,
+          "sent": [
+            "RPP:226-B",
+            "RPP:236",
+            "RPP:211",
+            "RPP:223-B"
           ]
         },
         "hybrid +rewrite": {
           "answer": true,
           "section@1": true,
-          "chars": 6584,
+          "chars": 6486,
           "sent": [
-            "RPP:235-B:0",
+            "RPP:226-B:2",
+            "RPP:226-B:0",
+            "RPP:236:1",
+            "RPP:236:0",
+            "RPP:211:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 12475,
+          "sent": [
+            "RPP:226-B",
+            "RPP:236",
+            "RPP:211"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q37",
+      "question": "I have to break my lease early. Do I owe rent for all the months left on it?",
+      "rewrites": [
+        "tenant early termination of lease liability for rent after surrender of premises",
+        "landlord duty to mitigate damages re-letting premises after tenant abandonment",
+        "lease termination option military service or other statutory early release of residential tenant"
+      ],
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5797,
+          "sent": [
+            "RPP:227-C:9",
+            "RPP:227-A:8",
+            "RPP:232-A:0",
+            "RPP:227-A:3",
+            "RPP:238-A:5"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7305,
+          "sent": [
+            "RPP:216:0",
+            "RPP:235-E:0",
+            "RPP:232-A:0",
+            "RPP:214:3",
+            "RPA:711:4"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6813,
+          "sent": [
+            "RPP:232-A:0",
+            "RPP:238-A:5",
+            "RPP:227-C:9",
             "RPP:235-B:1",
-            "GOB:7-108:1",
-            "GOB:7-107:1",
+            "RPA:711:4"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6555,
+          "sent": [
+            "RPP:227-C:9",
+            "RPP:227-A:4",
+            "RPP:238-A:5",
+            "RPP:235-E:1",
+            "RPP:227-A:8"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 1105,
+          "sent": [
+            "RPP:232-A"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7223,
+          "sent": [
+            "RPP:232-A",
+            "RPP:238-A"
+          ]
+        },
+        "sections k=3": {
+          "answer": false,
+          "section@1": false,
+          "chars": 20170,
+          "sent": [
+            "RPP:232-A",
+            "RPP:238-A",
+            "RPP:227-C"
+          ]
+        },
+        "sections k=4": {
+          "answer": false,
+          "section@1": false,
+          "chars": 22471,
+          "sent": [
+            "RPP:232-A",
+            "RPP:238-A",
+            "RPP:227-C",
+            "RPP:235-B"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6935,
+          "sent": [
+            "RPP:227-C:9",
+            "RPP:227-C:10",
+            "RPP:236-A:0",
+            "RPP:227-C:1",
+            "RPP:227-A:8"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": false,
+          "section@1": false,
+          "chars": 23067,
+          "sent": [
+            "RPP:227-C",
+            "RPP:236-A",
+            "RPP:227-A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q38",
+      "question": "The apartment next to mine has bed bugs. Is my landlord required to tell me?",
+      "rewrites": [
+        "landlord duty to disclose infestation of vermin in dwelling unit",
+        "landlord obligation to maintain premises free of insects and pests tenant",
+        "notice to tenants of pest infestation in adjoining apartment multiple dwelling"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5725,
+          "sent": [
+            "RPP:235-J:0",
+            "RPP:235-J:1",
+            "RPP:226-B:2",
+            "GOB:7-107:2",
+            "GOB:7-108:2"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7224,
+          "sent": [
+            "RPP:235-J:0",
+            "RPP:216:6",
+            "RPP:226-C:1",
+            "RPP:236:1",
+            "RPP:223-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6145,
+          "sent": [
+            "RPP:235-J:0",
+            "RPP:226-B:2",
+            "RPP:236:1",
+            "RPP:223-B:0",
+            "RPP:226-C:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6124,
+          "sent": [
+            "RPP:235-J:0",
+            "RPP:235-J:1",
+            "RPP:227-C:4",
+            "RPP:226-B:2",
+            "RPP:236:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 1670,
+          "sent": [
+            "RPP:235-J"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6250,
+          "sent": [
+            "RPP:235-J",
+            "RPP:226-B"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 9140,
+          "sent": [
+            "RPP:235-J",
+            "RPP:226-B",
+            "RPP:236"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 15637,
+          "sent": [
+            "RPP:235-J",
+            "RPP:226-B",
+            "RPP:236",
+            "RPP:223-B"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6019,
+          "sent": [
+            "RPP:235-J:0",
+            "RPP:223-B:0",
+            "RPP:223-B:5",
+            "RPP:223-B:3",
             "GOB:7-107:2"
           ]
         },
         "sections k=3 +rw": {
           "answer": true,
           "section@1": true,
-          "chars": 20946,
+          "chars": 15789,
           "sent": [
-            "RPP:235-B",
-            "GOB:7-108",
+            "RPP:235-J",
+            "RPP:223-B",
             "GOB:7-107"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q39",
+      "question": "My landlord charges $50 every time I need a copy of my key. Is that allowed?",
+      "rewrites": [
+        "landlord fees for replacement keys tenant dwelling unit",
+        "prohibited fees charged by landlord to tenant residential premises",
+        "lessor charges lessee for duplicate key or lock change residential"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6203,
+          "sent": [
+            "RPP:235-I:0",
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:235-E:0",
+            "RPP:238-A:5"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6936,
+          "sent": [
+            "RPP:216:6",
+            "RPP:238-A:6",
+            "RPP:226-C:1",
+            "RPP:223-B:5",
+            "RPP:226-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6346,
+          "sent": [
+            "RPP:238-A:6",
+            "RPP:238-A:3",
+            "RPP:235-I:0",
+            "GOB:7-108:1",
+            "RPP:238-A:5"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5800,
+          "sent": [
+            "RPP:235-I:0",
+            "RPP:238-A:3",
+            "RPP:238-A:5",
+            "RPP:238-A:1",
+            "RPP:238-A:6"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6118,
+          "sent": [
+            "RPP:238-A"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6617,
+          "sent": [
+            "RPP:238-A",
+            "RPP:235-I"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 17640,
+          "sent": [
+            "RPP:238-A",
+            "RPP:235-I",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 27506,
+          "sent": [
+            "RPP:238-A",
+            "RPP:235-I",
+            "GOB:7-108",
+            "RPP:216"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": false,
+          "chars": 5817,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "RPP:235-I:0",
+            "RPP:223-B:5"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": false,
+          "chars": 13114,
+          "sent": [
+            "RPP:238-A",
+            "RPP:235-I",
+            "RPP:223-B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q40",
+      "question": "Can my landlord stop us from starting a tenants' association in our building?",
+      "rewrites": [
+        "tenants association organization right of tenants to form",
+        "landlord interference with tenant organization or collective action",
+        "retaliation against tenant for joining tenant organization"
+      ],
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5579,
+          "sent": [
+            "RPP:230:0",
+            "RPP:211:1",
+            "RPP:235-F:1",
+            "RPP:235-D:0",
+            "RPP:238-A:2"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7014,
+          "sent": [
+            "GOB:7-108:1",
+            "RPP:216:4",
+            "RPP:235-F:0",
+            "RPP:223-B:5",
+            "RPP:226-B:2"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6542,
+          "sent": [
+            "RPP:235-F:0",
+            "RPP:230:0",
+            "RPP:235-F:1",
+            "RPP:227-C:10",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6022,
+          "sent": [
+            "RPP:230:0",
+            "RPP:235-D:0",
+            "RPP:235-D:1",
+            "RPP:216:6",
+            "RPP:223-B:5"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 3175,
+          "sent": [
+            "RPP:235-F"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": false,
+          "chars": 4165,
+          "sent": [
+            "RPP:235-F",
+            "RPP:230"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 17112,
+          "sent": [
+            "RPP:235-F",
+            "RPP:230",
+            "RPP:227-C"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 28135,
+          "sent": [
+            "RPP:235-F",
+            "RPP:230",
+            "RPP:227-C",
+            "GOB:7-108"
+          ]
+        },
+        "hybrid +rewrite": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6212,
+          "sent": [
+            "RPP:230:0",
+            "RPP:227-C:10",
+            "RPP:223-B:5",
+            "RPP:227-C:1",
+            "RPP:235-F:1"
+          ]
+        },
+        "sections k=3 +rw": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20434,
+          "sent": [
+            "RPP:230",
+            "RPP:227-C",
+            "RPP:223-B"
           ]
         }
       }

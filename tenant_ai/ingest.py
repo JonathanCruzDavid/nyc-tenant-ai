@@ -11,7 +11,7 @@ import json
 from .chunking import chunk_section, full_section
 from .config import CHUNKS_FILE, RAW_DIR, SECTIONS_FILE, get_settings, require
 from .nysenate import OpenLegClient, iter_sections
-from .sources import V1_SOURCES
+from .sources import SOURCES
 
 
 def load_tree(client: OpenLegClient | None, law_id: str, refresh: bool) -> dict:
@@ -42,7 +42,7 @@ def main() -> None:
         return
 
     chunks, sections = [], []
-    for source in V1_SOURCES:
+    for source in SOURCES:
         tree = load_tree(client, source.law_id, args.refresh)
         law_name = tree["info"]["name"]
         kept = [(s, anc) for s, anc in iter_sections(tree) if source.sections.match(s["locationId"])]
