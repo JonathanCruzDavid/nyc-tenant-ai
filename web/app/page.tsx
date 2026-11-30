@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Ask from "./ask";
 
 export default function Home() {
@@ -11,18 +12,30 @@ export default function Home() {
         </p>
         <p className="text-xs text-muted">
           Covers security deposits, Good Cause Eviction, lease renewals, heat and repairs, rent
-          stabilization, broker fees, lockouts and more. Legal information, not legal advice.
+          stabilization, broker fees, lockouts and more.{" "}
+          <Link href="/about" className="text-accent hover:underline">Sources & what&apos;s not covered</Link>
         </p>
       </header>
 
       <Ask />
 
-      <footer className="mt-auto border-t border-line pt-6 text-xs text-muted">
-        Built with retrieval over 88 statute sections and Claude.{" "}
-        <a href="https://github.com/JonathanCruzDavid/nyc-tenant-ai" className="underline hover:text-accent">
-          Source code and evaluation results
-        </a>
-        .
+      <footer className="mt-auto flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted">
+        <p>
+          Legal information, not legal advice. Law text from the{" "}
+          <a href="https://legislation.nysenate.gov" className="underline hover:text-accent">NY State Senate</a> and the{" "}
+          <a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview" className="underline hover:text-accent">
+            NYC Administrative Code (American Legal Publishing)
+          </a>.
+        </p>
+        <p>
+          <Link href="/about" className="underline hover:text-accent">Sources & how it works</Link>
+          {" · "}
+          <Link href="/terms" className="underline hover:text-accent">Terms of Use & Disclaimer</Link>
+          {" · "}
+          <a href="https://github.com/JonathanCruzDavid/nyc-tenant-ai" className="underline hover:text-accent">
+            Source code and evaluation results
+          </a>
+        </p>
       </footer>
     </main>
   );
