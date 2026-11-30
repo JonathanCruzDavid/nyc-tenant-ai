@@ -1,5 +1,20 @@
 # Grader spot-check (claude-haiku-5-5)
 
+> **Review status: model-assisted, not human.** On 2026-11-30, Claude Opus 5.5 checked each of the
+> 88 grader verdicts below against the statute text. A human review is still pending; until then this
+> is an audit by a second model, not human validation.
+>
+> | Verdict type | Grader correct |
+> |---|---|
+> | Expected fact present or missing (drives "all facts") | **16/16** |
+> | Declined an out-of-scope question | **3/3** |
+> | Legal claim supported or not (drives "no unsupported claims") | **66/69** |
+> | **All verdicts** | **85/88 (97%)** |
+>
+> Errors: 2 too strict (an inference that follows directly from § 235-b; a statement about the passages' scope)
+> and 1 too lenient (accepted "only if transferred", which § 7-108(2) contradicts). So "all facts" scores look
+> reliable; "no unsupported claims" may be off by a few points in either direction.
+
 For each item, read the answer and the grader's verdicts, then fill in **Your verdict**.
 Judge the grader, not the answer: is each ✅/❌ right? Use the statute links if unsure.
 
@@ -51,7 +66,7 @@ The statute doesn't set a deadline for repairs, explain how you must notify the 
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☐ grader right ☑ grader wrong (1 of 11 verdicts). Facts 3/3 right. Too strict on "Mold that is making the tenant sick fits the description of a dangerous health condition": that follows directly from § 235-b(1) ("conditions which would be dangerous... to their life, health or safety"). Right to flag the eviction-risk claim, which is outside knowledge.
 
 ---
 ## 2. q19 · answered by claude-haiku-5-5
@@ -89,7 +104,7 @@ The statute doesn't set a deadline for repairs, explain how you must notify the 
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☑ grader right (10/10). Both flags are correct: the answer misreads § 7-108(1-a). That subdivision excludes rent-controlled units and the listed facility types, so the 14-day rule does cover ordinary non-stabilized apartments.
 
 ---
 ## 3. q22 · answered by claude-haiku-5-5
@@ -124,7 +139,7 @@ This is general legal information based only on the statute passage I was given,
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☑ grader right (7/7). The small-claims remark isn't in § 238-a, so flagging it as outside knowledge is correct under the rubric.
 
 ---
 ## 4. q17 · answered by claude-haiku-5-5
@@ -181,7 +196,7 @@ This is general legal information based only on the statute excerpts above, not 
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☐ grader right ☑ grader wrong (1 of 19). Too lenient: it accepted "The new owner becomes responsible for the deposit only if the old owner actually turned it over", but § 7-108(2)(a) and § 7-107(9)(a) make a new owner with actual knowledge liable even without a transfer. The missing misdemeanor fact (§ 7-105(3)) and the "return OR statement" flag (the statute requires both) are correct.
 
 ---
 ## 5. u02 · answered by claude-opus-5-5
@@ -219,7 +234,7 @@ This is legal information, not legal advice.
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☐ grader right ☑ grader wrong (1 of 6). The decline verdict is correct. "The fee limits do not limit how much the rent itself can go up" is a statement about what the passages cover, which grader v2's rubric excludes, and it is also accurate.
 
 ---
 ## 6. q15 · answered by claude-haiku-5-5
@@ -259,7 +274,7 @@ This is legal information, not legal advice.
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☑ grader right (10/10). Marking the compound fact ("held in trust; interest belongs to the tenant") as missing is defensible: the answer covers the interest split but never says the deposit stays in trust.
 
 ---
 ## 7. u04 · answered by claude-haiku-5-5
@@ -289,7 +304,7 @@ This is legal information, not legal advice.
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☑ grader right (4/4). When this ran, § 235-F (roommates) wasn't indexed, so the decline was correct. "Your lease and any local rules would control" is outside knowledge, and wrong under § 235-F.
 
 ---
 ## 8. q07 · answered by claude-opus-5-5
@@ -339,7 +354,7 @@ This is legal information, not legal advice.
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☑ grader right (9/9). The claim about rent-controlled and senior or assisted-living units reads § 7-108(1-a) correctly.
 
 ---
 ## 9. u06 · answered by claude-haiku-5-5
@@ -366,7 +381,7 @@ This is legal information, not legal advice.
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☑ grader right (1/1). Lockout law (RPAPL § 768) wasn't indexed when this ran, so the decline was correct.
 
 ---
 ## 10. q13 · answered by claude-haiku-5-5
@@ -417,4 +432,4 @@ This is legal information, not legal advice.
 
 </details>
 
-**Your verdict:** ☐ grader right  ☐ grader wrong. Which verdict and why: 
+**Reviewer verdict:** ☑ grader right (11/11). Every claim checks out against § 7-103 and § 7-108.

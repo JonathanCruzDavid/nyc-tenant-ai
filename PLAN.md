@@ -363,3 +363,15 @@ Still incomplete: q28, q29 (§ 211 not retrieved), q33, q37 (lenient hit, strict
 **The strict retrieval metric matched answer completeness on 52/52 questions.** Every incomplete answer (q28, q29, q33, q37, q44) is one where retrieval didn't deliver all the needed text, and every question that got all its text was answered completely. So the remaining gap is entirely retrieval, and future retrieval changes can be screened for free.
 
 **Progress on this test set:** chunks only 75% → whole sections 96% (24 questions) → expanded corpus 82% (40) → +city law 87% (52) → **90% (52)**.
+
+### 2026-11-30: grader spot-check (model-assisted)
+
+Claude Opus 5.5 checked all 88 verdicts on the 10-item review sheet against the statute text (`eval/review/grader-check.md`). **This is a second-model audit, not a human review.** A human pass is still pending.
+
+| Verdict type | Grader correct |
+|---|---|
+| Fact present or missing (drives "all facts") | 16/16 |
+| Declined out-of-scope | 3/3 |
+| Claim supported or not (drives "no unsupported claims") | 66/69 |
+
+Errors: 2 too strict (a direct inference from § 235-b; a statement about passage scope) and 1 too lenient ("new owner responsible only if transferred", which § 7-108(2) contradicts). **Conclusion:** the "all facts" metric is reliable on this sample. "No unsupported claims" carries a few points of error in each direction.

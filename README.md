@@ -6,7 +6,7 @@ Ask questions about your rights as a New York City renter and get answers from t
 
 ## Results
 
-Measured on 56 test questions (52 answerable, 4 out of scope). Each question's expected facts and evidence phrases were checked against the statute text. Answers are graded by an LLM grader (Claude Haiku 5.5). Its run-to-run agreement was measured at 99% on fact checks, and a human spot-check of its grades is in progress.
+Measured on 56 test questions (52 answerable, 4 out of scope). Each question's expected facts and evidence phrases were checked against the statute text. Answers are graded by an LLM grader (Claude Haiku 5.5). On fact checks it agrees with itself 99% of the time across repeated runs. In an audit of 88 of its verdicts, each checked against the statute text, it got all 16 fact verdicts right and 85/88 overall ([review](eval/review/grader-check.md)). That audit was model-assisted (Claude Opus 5.5); a human review is pending.
 
 | | |
 |---|---|
