@@ -347,4 +347,19 @@ Comparable to the previous run: the 40 questions from before went from 33/40 to 
 
 **Caveat:** the best of 8 variants was chosen on the same 52 questions, and the gaps between variants are 1–3 questions. Some of the gain may be fit to this set. Re-check once the test set grows.
 
-Still incomplete: q28, q29 (§ 211 not retrieved), q33, q37 (lenient hit, strict miss) and q44 (§ 27-2030's 78°F definition and opt-in date). The answer run that measures this setup is pending.
+Still incomplete: q28, q29 (§ 211 not retrieved), q33, q37 (lenient hit, strict miss) and q44 (§ 27-2030's 78°F definition and opt-in date).
+
+**Answers with this setup** (Opus 5.5, Batch API, 53 changed answers; $1.72 answers + $0.11 grading):
+
+| | Previous run | **Now** |
+|---|---|---|
+| All facts (52 answerable) | 87% | **90% (47/52)** |
+| Key facts | 90% | 92% |
+| Cited a right section | 94% | 94% |
+| Declined out-of-scope | 4/4 | 4/4 |
+| No unsupported claims | 88% | **93%** |
+| Cost per question (live, non-batch) | ~6¢ | ~6.5¢ |
+
+**The strict retrieval metric matched answer completeness on 52/52 questions.** Every incomplete answer (q28, q29, q33, q37, q44) is one where retrieval didn't deliver all the needed text, and every question that got all its text was answered completely. So the remaining gap is entirely retrieval, and future retrieval changes can be screened for free.
+
+**Progress on this test set:** chunks only 75% → whole sections 96% (24 questions) → expanded corpus 82% (40) → +city law 87% (52) → **90% (52)**.
