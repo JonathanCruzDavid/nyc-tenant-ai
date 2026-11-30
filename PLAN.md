@@ -107,3 +107,17 @@ Put them in `.env` (copy `.env.example`). Never commit `.env`.
 - **Still failing with hybrid search:**
   - **q20** ("Can *the state* go after a landlord…?"): the law says "attorney general", not "the state", so § 7-109 ranks 39th of 42 by meaning and 32nd by keyword. That's a vocabulary gap. Next experiment: **query rewriting**, turning the renter's question into legal terms before searching.
   - **q15** ("my building has only 4 apartments… interest-bearing account?"), rank 8: the "six or more units" rule in § 7-103(2-a) gets outranked by the longer § 7-107 and § 7-108 chunks.
+
+### 2026-11-30: first answer eval (30 questions, graded by Claude Haiku 5.5)
+
+| Answer model | Key facts | All facts | Cited right section | Declined out-of-scope | No unsupported claims | $/question | s/question |
+|---|---|---|---|---|---|---|---|
+| Claude Opus 5.5 | 82% | 75% | 92% | 100% | 77% | $0.037 | 9.6 |
+| Claude Haiku 5.5 | 77% | 71% | 92% | 100% | 83% | $0.001 | 7.0 |
+
+**What we learned**
+- **Haiku is close to Opus at about 1/33 of the cost.** "All facts" differs by one question out of 24, which is within noise at this sample size. Not decided yet: re-test after the retrieval fix.
+- **Both models declined all 6 out-of-scope questions.** Neither invented a broker-fee or heat rule.
+- **Most wrong answers are retrieval failures, not model failures.** Claude said "the passages don't cover this" because the paragraph with the answer ranked just outside the top 5: q11 #6, q17 #6, q15 #8, q13 #14. Both models fail the same questions.
+- **The retrieval eval was too generous.** It counted a hit when *any* chunk of the right section showed up, but sections 7-107 and 7-108 are split into 6 to 9 chunks. Next: label each question with the exact text that answers it, and score retrieval at the chunk level.
+- **Grader caveat:** Haiku's grades haven't been spot-checked by hand yet. Some "unsupported" flags are harmless, like "NYC 311 handles heat complaints", which the system prompt itself suggests. The first grader version contradicted itself; requiring a quoted passage for each claim fixed that.

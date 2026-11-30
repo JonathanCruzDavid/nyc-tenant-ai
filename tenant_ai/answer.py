@@ -13,6 +13,7 @@ from .config import get_settings
 from .retrieve import Passage
 
 # USD per million tokens (input, output). Update if you change CLAUDE_MODEL.
+# (Haiku 5.5's price applies to prompts up to 100K tokens; ours are ~4K.)
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
@@ -62,17 +63,23 @@ def _search_result(p: Passage) -> dict:
     }
 
 
-def answer(question: str, passages: list[Passage], client: anthropic.Anthropic | None = None) -> Answer:
-    client = client or anthropic.Anthropic()
-    model = get_settings().claude_model
+# Models that support server-side refusal fallbacks (Haiku 5.5 doesn't).
+FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}
 
+
+def answer(question: str, passages: list[Passage], client: anthropic.Anthropic | None = None,
+           model: str | None = None) -> Answer:
+    client = client or anthropic.Anthropic()
+    model = model or get_settings().claude_model
+
+    # If a request is declined by a safety classifier, retry on a fallback model server-side.
+    fallback = ({"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+                if model in FALLBACK_MODELS else {})
     response = client.beta.messages.create(
         model=model,
         max_tokens=16000,
         output_config={"effort": "medium"},
-        # If a request is declined by a safety classifier, retry on a fallback model server-side.
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
+        **fallback,
         system=SYSTEM_PROMPT,
         messages=[{
             "role": "user",

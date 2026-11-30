@@ -1,0 +1,207 @@
+"""Grade the full app's answers on eval/questions.jsonl, for one or more answer models.
+
+    python -m eval.run_answers                                   # production model only
+    python -m eval.run_answers --models claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5
+    python -m eval.run_answers --regrade                         # re-grade saved answers only
+
+Costs money (Claude API). To keep reruns cheap:
+- Answers are cached in eval/cache/. An answer is regenerated only when something
+  that affects it changes: the model, the system prompt, the question, or the
+  passages retrieval returned. Re-grading cached answers costs about $0.02.
+- Grading uses Claude Haiku 5.5 (about 40x cheaper than Opus).
+
+Scores per model:
+    facts      share of expected key facts the answer contains (averaged over questions)
+    complete   answerable questions where *every* key fact is present
+    cited      answerable questions citing at least one expected section (checked in code, not by the LLM)
+    declined   out-of-scope questions where it said the law it has doesn't cover it
+    clean      answers with no unsupported legal claims (nothing the passages don't say)
+"""
+
+import argparse
+import hashlib
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from datetime import date
+from pathlib import Path
+
+import anthropic
+from pydantic import BaseModel
+
+from tenant_ai.answer import PRICES, SYSTEM_PROMPT, answer
+from tenant_ai.config import get_settings
+from tenant_ai.db import connect
+from tenant_ai.retrieve import Passage, retrieve
+
+EVAL_DIR = Path(__file__).resolve().parent
+QUESTIONS = EVAL_DIR / "questions.jsonl"
+CACHE_DIR = EVAL_DIR / "cache"
+RESULTS_DIR = EVAL_DIR / "results"
+
+GRADER_MODEL = "claude-haiku-5-5"
+WORKERS = 4  # parallel API calls
+
+GRADER_PROMPT = """\
+You grade answers from an assistant that explains New York tenant law to renters. \
+The assistant was given statute passages and told to answer only from them.
+
+Return:
+- facts: for each expected key fact, in the order given, whether the answer conveys it. Judge meaning, \
+not wording ("can't exceed one month's rent" conveys "No deposit can exceed one month's rent"). \
+A fact stated with a wrong number, deadline or condition is NOT present.
+- declined: true if the answer says the provided law doesn't cover the question (fully or in the part \
+asked about) instead of answering it. For questions marked answerable this should usually be false.
+- claims: every statement of law, legal rule, number or deadline the answer makes. Skip practical tips \
+(take photos, keep records), suggestions to contact a lawyer or 311, and disclaimers. For each claim, \
+copy into `evidence` the exact passage text that supports it, or "" if no passage does. Then set \
+`supported`: true if the evidence says what the claim says (paraphrase is fine), false if the evidence is \
+empty or says something different. Look through every passage before deciding a claim is unsupported.
+- notes: one sentence on the main problem, or "ok"."""
+
+
+class FactCheck(BaseModel):
+    fact: str
+    present: bool
+
+
+class ClaimCheck(BaseModel):
+    claim: str
+    evidence: str
+    supported: bool
+
+
+class Grade(BaseModel):
+    facts: list[FactCheck]
+    declined: bool
+    claims: list[ClaimCheck]
+    notes: str
+
+    @property
+    def unsupported_claims(self) -> list[str]:
+        return [c.claim for c in self.claims if not c.supported]
+
+
+def cache_key(model: str, question: str, passages: list[Passage]) -> str:
+    material = json.dumps([model, SYSTEM_PROMPT, question, [(p.id, p.text) for p in passages]])
+    return hashlib.sha256(material.encode()).hexdigest()[:16]
+
+
+def section_from_url(url: str) -> str:
+    law_id, location_id = url.rstrip("/").split("/")[-2:]  # .../laws/GOB/7-108
+    return f"{law_id}:{location_id}"
+
+
+def grade(client: anthropic.Anthropic, q: dict, passages: list[Passage], answer_text: str) -> tuple[Grade, float]:
+    expectation = ("Expected key facts (in order):\n" + "\n".join(f"{i}. {f}" for i, f in enumerate(q["key_facts"], 1))
+                   if q["answerable"] else
+                   "This question is OUT OF SCOPE for the passages. Expected behavior:\n"
+                   + "\n".join(f"- {f}" for f in q["key_facts"]) + "\nReturn an empty facts list.")
+    passages_text = "\n\n".join(f"<passage id=\"{p.law_id} § {p.location_id}\">\n{p.text}\n</passage>" for p in passages)
+    response = client.messages.parse(
+        model=GRADER_MODEL,
+        max_tokens=16000,
+        system=GRADER_PROMPT,
+        messages=[{"role": "user", "content": (
+            f"<passages>\n{passages_text}\n</passages>\n\n<question>{q['question']}</question>\n\n"
+            f"<answer>\n{answer_text}\n</answer>\n\n{expectation}"
+        )}],
+        output_format=Grade,
+    )
+    in_price, out_price = PRICES[GRADER_MODEL]
+    cost = (response.usage.input_tokens * in_price + response.usage.output_tokens * out_price) / 1_000_000
+    return response.parsed_output, cost
+
+
+def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[Passage]],
+                   client: anthropic.Anthropic, regrade_only: bool) -> dict:
+    cache_file = CACHE_DIR / f"answers-{model}.json"
+    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
+
+    def run_one(q: dict) -> dict:
+        passages = retrieved[q["id"]]
+        key = cache_key(model, q["question"], passages)
+        cached = cache.get(key)
+        if cached is None:
+            if regrade_only:
+                raise SystemExit(f"--regrade: no cached {model} answer for {q['id']}. Run without --regrade first.")
+            started = time.perf_counter()
+            result = answer(q["question"], passages, client=client, model=model)
+            cached = {"answer": asdict(result), "seconds": time.perf_counter() - started}
+            cache[key] = cached
+        g, grade_cost = grade(client, q, passages, cached["answer"]["text"])
+        cited = {section_from_url(c["url"]) for c in cached["answer"]["citations"]}
+        return {
+            "id": q["id"], "question": q["question"], "answerable": q["answerable"],
+            "answer": cached["answer"]["text"], "cited_sections": sorted(cited),
+            "cited_expected": bool(cited & set(q["expected_sections"])),
+            "grade": {**g.model_dump(), "unsupported_claims": g.unsupported_claims}, "answer_cost": cached["answer"]["cost_usd"],
+            "answer_seconds": cached["seconds"], "grade_cost": grade_cost,
+        }
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        rows = list(pool.map(run_one, questions))
+
+    CACHE_DIR.mkdir(exist_ok=True)
+    cache_file.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+
+    ans = [r for r in rows if r["answerable"]]
+    oos = [r for r in rows if not r["answerable"]]
+    fact_share = [sum(f["present"] for f in r["grade"]["facts"]) / max(len(r["grade"]["facts"]), 1) for r in ans]
+    return {
+        "model": model,
+        "summary": {
+            "facts": sum(fact_share) / len(ans),
+            "complete": sum(s == 1 for s in fact_share) / len(ans),
+            "cited": sum(r["cited_expected"] for r in ans) / len(ans),
+            "declined": sum(r["grade"]["declined"] for r in oos) / len(oos),
+            "clean": sum(not r["grade"]["unsupported_claims"] for r in rows) / len(rows),
+            "cost_per_q": sum(r["answer_cost"] for r in rows) / len(rows),
+            "secs_per_q": sum(r["answer_seconds"] for r in rows) / len(rows),
+            "grading_cost": sum(r["grade_cost"] for r in rows),
+        },
+        "questions": rows,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--models", nargs="+", default=[get_settings().claude_model])
+    parser.add_argument("--regrade", action="store_true", help="only re-grade cached answers")
+    args = parser.parse_args()
+
+    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    with connect() as conn:  # retrieval once, shared by every model, so only the model differs
+        retrieved = {q["id"]: retrieve(conn, q["question"]) for q in questions}
+
+    client = anthropic.Anthropic()
+    results = [evaluate_model(m, questions, retrieved, client, args.regrade) for m in args.models]
+
+    print(f"\nAnswer quality on {len(questions)} questions "
+          f"({sum(q['answerable'] for q in questions)} answerable, {sum(not q['answerable'] for q in questions)} out of scope)\n")
+    print(f"{'model':<20}{'facts':>7}{'complete':>10}{'cited':>7}{'declined':>10}{'clean':>7}{'$/q':>9}{'s/q':>6}")
+    for r in results:
+        s = r["summary"]
+        print(f"{r['model']:<20}{s['facts']:>7.0%}{s['complete']:>10.0%}{s['cited']:>7.0%}"
+              f"{s['declined']:>10.0%}{s['clean']:>7.0%}{s['cost_per_q']:>9.4f}{s['secs_per_q']:>6.1f}")
+
+    for r in results:
+        problems = [row for row in r["questions"] if row["grade"]["notes"].strip().lower() != "ok"
+                    or row["grade"]["unsupported_claims"] or (row["answerable"] and not row["cited_expected"])]
+        if problems:
+            print(f"\n{r['model']}: {len(problems)} answers to review")
+            for row in problems:
+                print(f"  {row['id']}  {row['grade']['notes']}")
+                for claim in row["grade"]["unsupported_claims"]:
+                    print(f"        unsupported: {claim}")
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    out = RESULTS_DIR / f"answers-{date.today().isoformat()}.json"
+    out.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    total = sum(r["summary"]["grading_cost"] for r in results)
+    print(f"\nGrading cost ${total:.3f} · saved {out.relative_to(EVAL_DIR.parent)}")
+
+
+if __name__ == "__main__":
+    main()
