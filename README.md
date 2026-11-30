@@ -56,6 +56,8 @@ python -m tenant_ai.index      # embed + load into Postgres
 python -m tenant_ai.ask "How warm does my landlord have to keep my apartment at night?" --show-passages
 pytest                         # offline tests
 
+uvicorn tenant_ai.api:app --reload        # web API on http://127.0.0.1:8000 (POST /ask streams the answer)
+
 python -m eval.run_retrieval              # free: retrieval coverage
 python -m eval.run_answers --batch --dry-run   # what an answer eval would cost
 ```
