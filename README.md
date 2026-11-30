@@ -9,8 +9,10 @@ Ask questions about your rights as a New York City renter and get answers from t
 ## How it works
 1. **Ingest:** pulls statute sections from the NY Senate Open Legislation API and splits them into chunks that each carry their own citation.
 2. **Index:** embeds the chunks with a local model (`bge-small-en-v1.5`) and stores them in Postgres with pgvector plus a full-text index.
-3. **Retrieve:** runs keyword and vector search, merges the results with Reciprocal Rank Fusion, and reranks the top candidates with a cross-encoder.
-4. **Answer:** Claude answers using only the retrieved passages and returns citations through the API.
+3. **Rewrite:** a small model (Claude Haiku) turns the renter's question into a few searches phrased the way a statute would put it.
+4. **Retrieve:** runs keyword and vector search for the question and each rewrite, merges the results with Reciprocal Rank Fusion, and sends the top 3 *whole sections* those chunks belong to. (A cross-encoder reranker was tested and is off because it hurt accuracy.)
+5. **Answer:** Claude Opus answers using only those sections, and the citations come back through the API.
+6. **Evaluate:** `eval/` holds 45 questions with verified answers, scripts that score retrieval and answers, and a log of every experiment in PLAN.md.
 
 ## Setup (Windows PowerShell)
 ```powershell
