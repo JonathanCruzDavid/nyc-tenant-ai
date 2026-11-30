@@ -79,41 +79,59 @@ def hybrid_ranking(conn: psycopg.Connection, query: str, rewrites: list[str] = (
     return [doc_id for doc_id, _ in reciprocal_rank_fusion(lists)]
 
 
-MAX_SECTIONS = 3  # chosen with eval/run_retrieval.py: see PLAN.md > Results log
+# Packing, chosen with eval/experiment_packing.py (PLAN.md > Results log): send sections in rank
+# order up to ~20K characters, trimming any section over 6K to its matching chunks. That fits
+# ~5-6 sections instead of 3 long ones for the same cost (answer coverage 85% -> 92%).
+MAX_SECTIONS = 6
+CHAR_BUDGET = 20_000
 
 
 def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = MAX_SECTIONS,
-                      rewrites: list[str] = ()) -> list[Passage]:
+                      rewrites: list[str] = (), char_budget: int | None = CHAR_BUDGET,
+                      long_chars: int | None = None) -> list[Passage]:
     """Parent-document retrieval: rank chunks, then return the whole sections the top
     chunks belong to (best section first, no duplicates).
 
     Chunks are small, so they match a question precisely. But the paragraph that
     answers it is often a neighbor of the best-matching chunk in the same section,
     so Claude gets the whole section.
+
+    Sections longer than `long_chars` are cut down to their matching chunks. With a
+    `char_budget`, sections are added in rank order while they fit in the budget
+    (up to `max_sections`), so several short sections can replace one long one.
     """
+    long_chars = long_chars or MAX_SECTION_CHARS
     ranking = hybrid_ranking(conn, query, rewrites)
     section_ids: list[str] = []
     for chunk_id in ranking:
         section_id = chunk_id.rsplit(":", 1)[0]
         if section_id not in section_ids:
             section_ids.append(section_id)
-        if len(section_ids) == max_sections:
-            break
+    candidates = section_ids if char_budget else section_ids[:max_sections]
     rows = conn.execute(
         "SELECT id, law_id, location_id, section_title, url, text FROM sections WHERE id = ANY(%s)",
-        (section_ids,),
+        (candidates,),
     ).fetchall()
     by_id = {r[0]: Passage(*r) for r in rows}
-    passages = [by_id[i] for i in section_ids if i in by_id]
-    for p in passages:
-        if len(p.text) > MAX_SECTION_CHARS:
+    passages, used = [], 0
+    for section_id in candidates:
+        p = by_id.get(section_id)
+        if p is None:
+            continue
+        if len(p.text) > long_chars:
             p.text = _matching_parts(conn, p, ranking)
+        if char_budget and passages and used + len(p.text) > char_budget:
+            continue  # doesn't fit; a shorter, lower-ranked section still might
+        passages.append(p)
+        used += len(p.text)
+        if len(passages) == max_sections:
+            break
     return passages
 
 
-# A few sections are very long (rent stabilization § 26-511 is ~40K characters, about 10K tokens).
-# For those, Claude gets the section header plus only the chunks that matched, in document order.
-MAX_SECTION_CHARS = 12_000
+# Long sections (rent stabilization § 26-511 is ~40K characters, about 10K tokens) are cut to the
+# section header plus only the chunks that matched, in document order.
+MAX_SECTION_CHARS = 6_000
 MAX_PARTS = 4
 
 

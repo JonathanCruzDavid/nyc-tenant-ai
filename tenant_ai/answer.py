@@ -75,30 +75,37 @@ def _search_result(p: Passage) -> dict:
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}
 
 
+def build_params(question: str, passages: list[Passage], model: str) -> dict:
+    """The request body, shared by live answers and the evaluation's Batch API runs."""
+    return {
+        "model": model,
+        "max_tokens": 16000,
+        "output_config": {"effort": "medium"},
+        "system": SYSTEM_PROMPT,
+        "messages": [{
+            "role": "user",
+            "content": [*(_search_result(p) for p in passages), {"type": "text", "text": question}],
+        }],
+    }
+
+
 def answer(question: str, passages: list[Passage], client: anthropic.Anthropic | None = None,
            model: str | None = None) -> Answer:
     client = client or anthropic.Anthropic()
     model = model or get_settings().claude_model
-
     # If a request is declined by a safety classifier, retry on a fallback model server-side.
     fallback = ({"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
                 if model in FALLBACK_MODELS else {})
-    response = client.beta.messages.create(
-        model=model,
-        max_tokens=16000,
-        output_config={"effort": "medium"},
-        **fallback,
-        system=SYSTEM_PROMPT,
-        messages=[{
-            "role": "user",
-            "content": [*(_search_result(p) for p in passages), {"type": "text", "text": question}],
-        }],
-    )
+    response = client.beta.messages.create(**build_params(question, passages, model), **fallback)
+    return parse_response(response, model)
 
+
+def parse_response(response, model: str, price_factor: float = 1.0) -> Answer:
+    """Turn a Messages API response into an Answer. price_factor=0.5 for Batch API results."""
     result = Answer(text="", input_tokens=response.usage.input_tokens,
                     output_tokens=response.usage.output_tokens)
     in_price, out_price = PRICES.get(model, (0.0, 0.0))
-    result.cost_usd = (result.input_tokens * in_price + result.output_tokens * out_price) / 1_000_000
+    result.cost_usd = price_factor * (result.input_tokens * in_price + result.output_tokens * out_price) / 1_000_000
 
     if response.stop_reason == "refusal":
         result.refused = True

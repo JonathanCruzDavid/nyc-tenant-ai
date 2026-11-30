@@ -280,3 +280,48 @@ City citations link to the amlegal code with the section as a fragment, because 
 Misses: q20, q24, q28, q29, q33, q37, q43 (pulls § 26-511 instead of § 26-510), and q52 (pulls registration § 26-516/517 instead of § 27-2005).
 
 **Paid answer run deferred on purpose.** The dry run shows 37 new answers for about $2.29. The next step, fixing these retrieval misses, will change the passages for many of the same questions, so running now would mean paying twice.
+
+### 2026-11-30: retrieval fix: pack sections by a character budget
+
+**Diagnosis** (`eval` misses at 85%): 5 of the 8 misses were near misses, with the right section ranked 4th–8th (q20, q24, q29, q37, q43). The 3 slots were taken by long multi-chunk sections (§ 227-C, § 216, § 7-108, § 26-511 at 10–13K characters each). The other 3 were deep misses: q28 (§ 215 at #31), q33 (§ 768 at #12), q52 (§ 27-2005 at #28).
+
+**Experiment** (`python -m eval.experiment_packing`, free apart from ~2¢ of new rewrites):
+
+| Setup | Answer text reached Claude | Avg characters sent | Sections |
+|---|---|---|---|
+| Current: top 3 whole sections (long >12K trimmed) | 85% | 17,851 | 3.0 |
+| **Budget 20K, trim sections >6K, up to 6** | **92%** | 18,810 | 5.7 |
+| Budget 20K, trim >8K, up to 6 | 87% | 18,845 | 5.0 |
+| Budget 24K, trim >6K, up to 6 | 92% | 21,217 | 6.0 |
+| Rewrite prompt v2 ("name the governing law"), 3 sections | 79% | 17,991 | 3.0 |
+| v2 + budget 20K | 88% | 18,758 | 5.6 |
+
+- **Adopted: budget 20K, trim >6K, up to 6 sections.** +7 points for +5% characters (about the same cost), and no question got worse.
+- **Rejected: rewrite v2.** Asking Haiku to name the governing law made retrieval *worse*.
+
+**Answer-key corrections** (not retrieval changes, and reported separately). § 216 also states the good-cause requirement for non-renewal (q28). § 26-517(b) makes rent registration information available to the tenant (q52). Both phrases were verified and added as alternatives. With them, production coverage is **94% (49/52)**. Without them it's 92%.
+
+Still missing: q28, q33, q37, all deep misses. Not tuned further, to avoid fitting the retriever to individual questions.
+
+**Cost control:** the change altered the passages for all 56 questions (dry run: 56 new answers, $3.47). Added `--batch`, which generates answers through the Message Batches API at half price, can resume after an interruption, and runs without server-side fallbacks. The dry run with `--batch` came to $1.79.
+
+**Answers after the fix** (Opus 5.5 via Batch API, Haiku grader v2; 56 questions, $1.69 answers + $0.11 grading):
+
+| Questions | All facts |
+|---|---|
+| Original q01–q24 | 23/24 |
+| State law q25–q40 | 11/16 |
+| City law q41–q52 | 11/12 |
+| **All 52 answerable** | **87%** (facts 90%, cited 94%, declined 4/4, no unsupported claims 88%) |
+
+Comparable to the previous run: the 40 questions from before went from 33/40 to 34/40, and "no unsupported claims" went from 80% to 88%.
+
+**Attribution of the 7 incomplete answers:**
+- **Retrieval misses (3):** q28, q33, q37. The right law never reached Claude.
+- **Caused by the new trimming (2):** q03 needs § 7-108's seasonal-rental subdivisions, and q44 needs § 27-2030's 78°F definition. Both were in parts that trimming cut. **q03 is a regression** (it was correct with whole sections).
+- **Multi-section questions (2):** q29 also needs § 211 (local rent standard), and q35 also needs § 235-E. The retrieval metric accepts *any* evidence phrase, so it scored these as hits.
+
+**Next (free to measure first):**
+1. Make the retrieval metric require evidence for *each* needed section. That catches q29 and q35 types.
+2. Smarter trimming: keep chunks that are definitions or numbered conditions, or raise the trim threshold for sections like § 7-108, so q03 and q44 recover without giving back the packing gain.
+3. Then one batched Opus run, only for the questions whose passages change.

@@ -30,12 +30,12 @@ class Rewrites(BaseModel):
     queries: list[str]
 
 
-def rewrite_query(question: str, client: anthropic.Anthropic | None = None) -> list[str]:
+def rewrite_query(question: str, client: anthropic.Anthropic | None = None, prompt: str | None = None) -> list[str]:
     client = client or anthropic.Anthropic()
     response = client.messages.parse(
         model=REWRITE_MODEL,
         max_tokens=2000,
-        system=REWRITE_PROMPT,
+        system=prompt or REWRITE_PROMPT,
         messages=[{"role": "user", "content": question}],
         output_format=Rewrites,
     )

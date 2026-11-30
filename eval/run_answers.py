@@ -30,6 +30,7 @@ from pathlib import Path
 import anthropic
 from pydantic import BaseModel
 
+from eval.batch import batch_answers
 from eval.rewrites import cached_rewrites
 from tenant_ai.answer import PRICES, SYSTEM_PROMPT, answer
 from tenant_ai.config import get_settings
@@ -158,12 +159,23 @@ def _load(path: Path) -> dict:
 
 def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[Passage]],
                    client: anthropic.Anthropic, regrade_only: bool, grader: str = GRADER_MODEL,
-                   fresh_grades: bool = False) -> dict:
-    """fresh_grades=True ignores saved grades (used by check_grader to measure grader noise)."""
+                   fresh_grades: bool = False, use_batch: bool = False) -> dict:
+    """fresh_grades=True ignores saved grades (used by check_grader to measure grader noise).
+    use_batch=True generates missing answers with the Batch API first (half price, slower)."""
     cache_file = CACHE_DIR / f"answers-{model}.json"
     cache = _load(cache_file)
     grade_file = CACHE_DIR / f"grades-{grader}.json"
     grade_cache = _load(grade_file)
+
+    if use_batch and not regrade_only:
+        missing = {cache_key(model, q["question"], retrieved[q["id"]]): (q["question"], retrieved[q["id"]])
+                   for q in questions}
+        missing = {k: v for k, v in missing.items() if k not in cache}
+        if missing:
+            for key, result in batch_answers(missing, model, client).items():
+                cache[key] = {"answer": asdict(result), "seconds": None}  # batch: no per-answer latency
+            CACHE_DIR.mkdir(exist_ok=True)
+            cache_file.write_text(json.dumps(cache, indent=1), encoding="utf-8")
 
     def run_one(q: dict) -> dict:
         passages = retrieved[q["id"]]
@@ -211,7 +223,9 @@ def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[
             "declined": sum(r["grade"]["declined"] for r in oos) / len(oos),
             "clean": sum(not r["grade"]["unsupported_claims"] for r in rows) / len(rows),
             "cost_per_q": sum(r["answer_cost"] for r in rows) / len(rows),
-            "secs_per_q": sum(r["answer_seconds"] for r in rows) / len(rows),
+            # Batch answers have no latency; average over the ones that were timed (0 if none).
+            "secs_per_q": (sum(t) / len(t)) if (t := [r["answer_seconds"] for r in rows
+                                                       if r["answer_seconds"] is not None]) else 0.0,
             "grading_cost": sum(r["grade_cost"] for r in rows),
         },
         "questions": rows,
@@ -225,6 +239,8 @@ def main() -> None:
     parser.add_argument("--grader", default=GRADER_MODEL, help="model that grades the answers")
     parser.add_argument("--retrieval", choices=["sections", "chunks"], default="sections",
                         help="sections = top whole sections (production); chunks = top 5 chunks (old)")
+    parser.add_argument("--batch", action="store_true",
+                        help="generate missing answers with the Batch API (half price, takes minutes)")
     parser.add_argument("--dry-run", action="store_true",
                         help="only report how many answers and grades are missing from the cache, and the estimated cost")
     args = parser.parse_args()
@@ -245,7 +261,8 @@ def main() -> None:
         total = 0.0
         for m in args.models:
             need_answer, need_grade = pending_work(m, questions, retrieved, args.grader)
-            est = len(need_answer) * answer_cost.get(m, 0.06) + len(need_grade) * grade_cost.get(args.grader, 0.03)
+            per_answer = answer_cost.get(m, 0.06) * (0.5 if args.batch else 1.0)  # Batch API is half price
+            est = len(need_answer) * per_answer + len(need_grade) * grade_cost.get(args.grader, 0.03)
             total += est
             print(f"{m}: {len(need_answer)} new answers {need_answer}\n"
                   f"{'':>{len(m)}}  {len(need_grade)} new grades (rest reused) · est. ${est:.2f}")
@@ -253,7 +270,8 @@ def main() -> None:
         return
 
     client = anthropic.Anthropic()
-    results = [evaluate_model(m, questions, retrieved, client, args.regrade, args.grader) for m in args.models]
+    results = [evaluate_model(m, questions, retrieved, client, args.regrade, args.grader, use_batch=args.batch)
+               for m in args.models]
 
     print(f"\nAnswer quality on {len(questions)} questions, retrieval={args.retrieval} "
           f"({sum(q['answerable'] for q in questions)} answerable, {sum(not q['answerable'] for q in questions)} out of scope)\n")

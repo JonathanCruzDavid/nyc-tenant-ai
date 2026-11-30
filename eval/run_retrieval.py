@@ -69,11 +69,14 @@ def main() -> None:
             }
             sent = {name: [(i, chunk_text[i]) for i in ids] for name, ids in runs.items()}
             for k in (1, 2, 3, 4):
-                sent[f"sections k={k}"] = [(p.id, p.text) for p in retrieve_sections(conn, q["question"], k)]
+                sent[f"sections k={k}"] = [(p.id, p.text) for p in retrieve_sections(  # earlier setup: whole sections
+                    conn, q["question"], k, char_budget=None, long_chars=12_000)]
             sent["hybrid +rewrite"] = [(i, chunk_text[i]) for i in
                                        hybrid_ranking(conn, q["question"], rewrites[q["id"]])[:TOP_CHUNKS]]
-            sent["sections k=3 +rw"] = [(p.id, p.text) for p in
-                                        retrieve_sections(conn, q["question"], 3, rewrites[q["id"]])]
+            sent["sections k=3 +rw"] = [(p.id, p.text) for p in retrieve_sections(
+                conn, q["question"], 3, rewrites[q["id"]], char_budget=None, long_chars=12_000)]
+            sent["production"] = [(p.id, p.text) for p in  # packed by budget + rewriting
+                                  retrieve_sections(conn, q["question"], rewrites=rewrites[q["id"]])]
 
             row = {"id": q["id"], "question": q["question"], "rewrites": rewrites[q["id"]], "setups": {}}
             for name, passages in sent.items():
@@ -101,7 +104,7 @@ def main() -> None:
     for name, m in summary.items():
         print(f"{name:<17}{m['answer']:>8.0%}{m['section@1']:>11.0%}{m['chars']:>8,.0f}")
 
-    production = "sections k=3 +rw"
+    production = "production"
     misses = [row for row in per_question if not row["setups"][production]["answer"]]
     if misses:
         print(f"\nAnswer text not sent to Claude with {production} (production):")

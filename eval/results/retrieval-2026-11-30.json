@@ -46,9 +46,14 @@
       "chars": 7045.538461538462
     },
     "sections k=3 +rw": {
-      "answer": 0.8461538461538461,
+      "answer": 0.8653846153846154,
       "section@1": 0.5961538461538461,
       "chars": 17850.75
+    },
+    "production": {
+      "answer": 0.9423076923076923,
+      "section@1": 0.5961538461538461,
+      "chars": 18809.55769230769
     }
   },
   "questions": [
@@ -167,6 +172,18 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19887,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-101",
+            "RPP:238-A"
           ]
         }
       }
@@ -287,6 +304,19 @@
             "GOB:7-108",
             "GOB:7-101"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19780,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-101",
+            "GOB:7-103",
+            "RPP:238-A",
+            "RPP:232-A"
+          ]
         }
       }
     },
@@ -405,6 +435,18 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-103"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19339,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103",
+            "GOB:7-101",
+            "RPP:235-I"
           ]
         }
       }
@@ -525,6 +567,18 @@
             "GOB:7-107",
             "GOB:7-105"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19930,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105",
+            "GOB:7-101",
+            "GOB:7-106"
+          ]
         }
       }
     },
@@ -643,6 +697,19 @@
             "GOB:7-108",
             "GOB:7-107",
             "RPP:234"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19493,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:234",
+            "RPP:216",
+            "RPP:227-E",
+            "RPP:238-A"
           ]
         }
       }
@@ -763,6 +830,18 @@
             "GOB:7-108",
             "GOB:7-105"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19930,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-101",
+            "GOB:7-106"
+          ]
         }
       }
     },
@@ -881,6 +960,19 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19842,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103",
+            "GOB:7-106",
+            "RPP:223-B"
           ]
         }
       }
@@ -1001,6 +1093,18 @@
             "GOB:7-108",
             "GOB:7-105"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19930,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-101",
+            "GOB:7-106"
+          ]
         }
       }
     },
@@ -1119,6 +1223,19 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19752,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103",
+            "RPP:227-C",
+            "RPP:238-A"
           ]
         }
       }
@@ -1239,6 +1356,19 @@
             "GOB:7-107",
             "RPP:216"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19590,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:216",
+            "RPP:227-E",
+            "RPP:235-A",
+            "NYC:27-2008"
+          ]
         }
       }
     },
@@ -1357,6 +1487,19 @@
             "GOB:7-108",
             "GOB:7-107",
             "RPP:226-B"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19587,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:226-B",
+            "RPP:227-E",
+            "GOB:7-105",
+            "RPP:235-I"
           ]
         }
       }
@@ -1477,6 +1620,17 @@
             "GOB:7-108",
             "RPP:227-C"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19418,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "RPP:227-C",
+            "RPP:227-A"
+          ]
         }
       }
     },
@@ -1595,6 +1749,18 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-103"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19873,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103",
+            "GOB:7-101",
+            "GOB:7-106"
           ]
         }
       }
@@ -1715,6 +1881,19 @@
             "GOB:7-108",
             "GOB:7-103"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19274,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103",
+            "GOB:7-105",
+            "GOB:7-106",
+            "RPP:227-C"
+          ]
         }
       }
     },
@@ -1833,6 +2012,18 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-103"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19982,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103",
+            "GOB:7-101",
+            "RPP:238-A"
           ]
         }
       }
@@ -1953,6 +2144,19 @@
             "GOB:7-107",
             "GOB:7-105"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19562,
+          "sent": [
+            "GOB:7-103",
+            "GOB:7-107",
+            "GOB:7-105",
+            "GOB:7-108",
+            "GOB:7-106",
+            "RPP:232-A"
+          ]
         }
       }
     },
@@ -2071,6 +2275,19 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19461,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103",
+            "GOB:7-106",
+            "RPA:711"
           ]
         }
       }
@@ -2191,6 +2408,19 @@
             "GOB:7-108",
             "GOB:7-105"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19754,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103",
+            "GOB:7-106",
+            "RPP:223-B"
+          ]
         }
       }
     },
@@ -2309,6 +2539,18 @@
             "GOB:7-107",
             "GOB:7-108",
             "GOB:7-105"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19960,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103",
+            "RPP:235-F"
           ]
         }
       }
@@ -2429,6 +2671,19 @@
             "GOB:7-108",
             "GOB:7-105"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19664,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103",
+            "GOB:7-106",
+            "GOB:7-109"
+          ]
         }
       }
     },
@@ -2547,6 +2802,19 @@
             "RPP:238-A",
             "NYC:20-699.21",
             "NYC:20-699.22"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18688,
+          "sent": [
+            "RPP:238-A",
+            "NYC:20-699.21",
+            "NYC:20-699.22",
+            "RPP:234",
+            "NYC:26-513",
+            "RPP:223-B"
           ]
         }
       }
@@ -2667,6 +2935,18 @@
             "NYC:26-517",
             "NYC:26-516"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19742,
+          "sent": [
+            "RPP:238-A",
+            "NYC:26-517",
+            "NYC:26-516",
+            "NYC:20-699.21",
+            "NYC:26-512"
+          ]
         }
       }
     },
@@ -2785,6 +3065,19 @@
             "RPP:238-A",
             "RPP:234",
             "RPP:223-B"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19626,
+          "sent": [
+            "RPP:238-A",
+            "RPP:234",
+            "RPP:223-B",
+            "NYC:26-516",
+            "NYC:20-699.21",
+            "GOB:7-107"
           ]
         }
       }
@@ -2905,6 +3198,19 @@
             "RPP:227-E",
             "RPP:223-B"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 16736,
+          "sent": [
+            "RPP:216",
+            "RPP:227-E",
+            "RPP:223-B",
+            "RPP:235-J",
+            "RPP:235-B",
+            "NYC:27-2017.2"
+          ]
         }
       }
     },
@@ -3023,6 +3329,19 @@
             "RPP:226-C",
             "RPP:226-B",
             "RPP:232-A"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 17819,
+          "sent": [
+            "RPP:226-C",
+            "RPP:226-B",
+            "RPP:232-A",
+            "RPP:236",
+            "RPP:236-A",
+            "RPP:227-A"
           ]
         }
       }
@@ -3143,6 +3462,19 @@
             "RPP:235-F",
             "RPP:236"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 18614,
+          "sent": [
+            "RPP:226-B",
+            "RPP:235-F",
+            "RPP:236",
+            "RPP:230",
+            "GOB:7-108",
+            "RPP:234"
+          ]
         }
       }
     },
@@ -3261,6 +3593,19 @@
             "GOB:7-108",
             "RPP:235-F",
             "NYC:26-521"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19939,
+          "sent": [
+            "GOB:7-108",
+            "RPP:235-F",
+            "NYC:26-521",
+            "RPA:768",
+            "RPP:216",
+            "RPP:238-A"
           ]
         }
       }
@@ -3381,6 +3726,19 @@
             "RPP:232-A",
             "RPP:227-A"
           ]
+        },
+        "production": {
+          "answer": false,
+          "section@1": false,
+          "chars": 18924,
+          "sent": [
+            "RPP:226-C",
+            "RPP:232-A",
+            "RPP:227-A",
+            "RPP:236-A",
+            "RPP:227-C",
+            "RPP:236"
+          ]
         }
       }
     },
@@ -3499,6 +3857,17 @@
             "RPP:226-C",
             "NYC:26-511.1",
             "NYC:26-511"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19929,
+          "sent": [
+            "RPP:226-C",
+            "NYC:26-511.1",
+            "NYC:26-511",
+            "RPP:216"
           ]
         }
       }
@@ -3619,6 +3988,19 @@
             "RPP:216",
             "RPP:214"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 16047,
+          "sent": [
+            "RPP:215",
+            "RPP:216",
+            "RPP:214",
+            "RPA:768",
+            "RPP:217",
+            "RPP:210"
+          ]
         }
       }
     },
@@ -3737,6 +4119,19 @@
             "RPP:216",
             "RPA:768",
             "RPP:226-C"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19345,
+          "sent": [
+            "RPP:216",
+            "RPA:768",
+            "RPP:226-C",
+            "RPA:711",
+            "RPP:232-A",
+            "RPP:235-F"
           ]
         }
       }
@@ -3857,6 +4252,18 @@
             "RPP:216",
             "RPP:235-D"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19798,
+          "sent": [
+            "RPP:223-B",
+            "RPP:216",
+            "RPP:235-D",
+            "RPP:226-B",
+            "RPP:234"
+          ]
         }
       }
     },
@@ -3975,6 +4382,19 @@
             "RPP:223-B",
             "RPP:216",
             "RPP:227-E"
+          ]
+        },
+        "production": {
+          "answer": false,
+          "section@1": false,
+          "chars": 18694,
+          "sent": [
+            "RPP:223-B",
+            "RPP:216",
+            "RPP:227-E",
+            "GOB:7-108",
+            "RPP:234",
+            "RPP:226-B"
           ]
         }
       }
@@ -4095,6 +4515,18 @@
             "GOB:7-108",
             "GOB:7-107"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19987,
+          "sent": [
+            "RPP:235-E",
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:238-A",
+            "RPP:236"
+          ]
         }
       }
     },
@@ -4213,6 +4645,19 @@
             "RPP:226-C",
             "RPP:216",
             "RPA:711"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19971,
+          "sent": [
+            "RPP:226-C",
+            "RPP:216",
+            "RPA:711",
+            "RPP:227-A",
+            "RPP:234",
+            "RPP:232-A"
           ]
         }
       }
@@ -4333,6 +4778,19 @@
             "RPP:236",
             "RPP:223-B"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18478,
+          "sent": [
+            "RPP:226-B",
+            "RPP:236",
+            "RPP:223-B",
+            "RPP:234",
+            "GOB:7-108",
+            "NYC:20-699.21"
+          ]
         }
       }
     },
@@ -4451,6 +4909,18 @@
             "RPP:227-C",
             "RPP:216",
             "RPP:227-A"
+          ]
+        },
+        "production": {
+          "answer": false,
+          "section@1": false,
+          "chars": 19888,
+          "sent": [
+            "RPP:227-C",
+            "RPP:216",
+            "RPP:227-A",
+            "RPP:236-A",
+            "RPP:235-F"
           ]
         }
       }
@@ -4571,6 +5041,19 @@
             "NYC:27-2018.2",
             "NYC:27-2018.1"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 11087,
+          "sent": [
+            "RPP:235-J",
+            "NYC:27-2018.2",
+            "NYC:27-2018.1",
+            "NYC:27-2017.2",
+            "NYC:27-2017.5",
+            "NYC:27-2017"
+          ]
         }
       }
     },
@@ -4689,6 +5172,19 @@
             "RPP:238-A",
             "RPP:223-B",
             "RPP:235-I"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 17488,
+          "sent": [
+            "RPP:238-A",
+            "RPP:223-B",
+            "RPP:235-I",
+            "GOB:7-108",
+            "RPP:234",
+            "NYC:26-512"
           ]
         }
       }
@@ -4809,6 +5305,19 @@
             "RPP:216",
             "RPP:223-B"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19762,
+          "sent": [
+            "RPP:230",
+            "RPP:216",
+            "RPP:223-B",
+            "RPP:235-F",
+            "RPP:227-C",
+            "NYC:27-2008"
+          ]
         }
       }
     },
@@ -4927,6 +5436,19 @@
             "NYC:20-699.21",
             "RPP:234",
             "RPP:223-B"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 17248,
+          "sent": [
+            "NYC:20-699.21",
+            "RPP:234",
+            "RPP:223-B",
+            "RPP:238-A",
+            "NYC:20-699.22",
+            "RPP:235-F"
           ]
         }
       }
@@ -5047,6 +5569,19 @@
             "NYC:27-2028",
             "NYC:27-2031"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18811,
+          "sent": [
+            "NYC:27-2029",
+            "NYC:27-2028",
+            "NYC:27-2031",
+            "NYC:27-2030",
+            "NYC:27-2005",
+            "GOB:7-108"
+          ]
         }
       }
     },
@@ -5165,6 +5700,18 @@
             "RPP:226-C",
             "NYC:26-511",
             "NYC:26-511.1"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19757,
+          "sent": [
+            "RPP:226-C",
+            "NYC:26-511",
+            "NYC:26-511.1",
+            "NYC:26-510",
+            "RPP:230"
           ]
         }
       }
@@ -5285,6 +5832,19 @@
             "NYC:27-2030",
             "NYC:27-2028"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19904,
+          "sent": [
+            "GOB:7-108",
+            "NYC:27-2030",
+            "NYC:27-2028",
+            "NYC:27-2045",
+            "RPP:235",
+            "RPP:230"
+          ]
         }
       }
     },
@@ -5403,6 +5963,19 @@
             "NYC:27-2031",
             "NYC:27-2024",
             "NYC:27-2005"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 14523,
+          "sent": [
+            "NYC:27-2031",
+            "NYC:27-2024",
+            "NYC:27-2005",
+            "NYC:27-2029",
+            "NYC:27-2030",
+            "RPP:235"
           ]
         }
       }
@@ -5523,6 +6096,19 @@
             "NYC:27-2045",
             "RPP:216"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19590,
+          "sent": [
+            "NYC:27-2013",
+            "NYC:27-2045",
+            "RPP:216",
+            "NYC:27-2005",
+            "RPP:227-E",
+            "NYC:27-2017.5"
+          ]
         }
       }
     },
@@ -5641,6 +6227,19 @@
             "RPP:226-C",
             "NYC:27-2009.1",
             "RPA:749"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 17556,
+          "sent": [
+            "RPP:226-C",
+            "NYC:27-2009.1",
+            "RPA:749",
+            "RPP:234",
+            "RPP:216",
+            "RPP:232-A"
           ]
         }
       }
@@ -5761,6 +6360,19 @@
             "RPP:235-F",
             "RPP:216"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18227,
+          "sent": [
+            "NYC:27-2043.1",
+            "RPP:235-F",
+            "RPP:216",
+            "RPP:226-B",
+            "NYC:27-2043",
+            "NYC:26-521"
+          ]
         }
       }
     },
@@ -5879,6 +6491,19 @@
             "RPP:216",
             "GOB:7-108",
             "NYC:27-2005"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19674,
+          "sent": [
+            "RPP:216",
+            "GOB:7-108",
+            "NYC:27-2005",
+            "RPP:223-B",
+            "RPP:234",
+            "NYC:27-2008"
           ]
         }
       }
@@ -5999,6 +6624,19 @@
             "NYC:26-512",
             "NYC:26-511"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19179,
+          "sent": [
+            "NYC:26-514",
+            "NYC:26-512",
+            "NYC:26-511",
+            "NYC:26-516",
+            "GOB:7-107",
+            "NYC:26-503"
+          ]
         }
       }
     },
@@ -6118,6 +6756,19 @@
             "NYC:27-2018.2",
             "NYC:27-2018.1"
           ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 9529,
+          "sent": [
+            "RPP:235-J",
+            "NYC:27-2018.2",
+            "NYC:27-2018.1",
+            "NYC:20-699.22",
+            "NYC:27-2017.5",
+            "NYC:27-2017.2"
+          ]
         }
       }
     },
@@ -6229,13 +6880,25 @@
           ]
         },
         "sections k=3 +rw": {
-          "answer": false,
+          "answer": true,
           "section@1": false,
           "chars": 25430,
           "sent": [
             "NYC:26-516",
             "NYC:26-517",
             "NYC:26-510"
+          ]
+        },
+        "production": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19529,
+          "sent": [
+            "NYC:26-516",
+            "NYC:26-517",
+            "NYC:26-510",
+            "GOB:7-107",
+            "RPP:238-A"
           ]
         }
       }
