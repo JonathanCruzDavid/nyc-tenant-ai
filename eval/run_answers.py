@@ -43,9 +43,18 @@ RESULTS_DIR = EVAL_DIR / "results"
 GRADER_MODEL = "claude-haiku-5-5"
 WORKERS = 4  # parallel API calls
 
+# v2 (2026-11-30): v1 misread exception lists and counted "the passages don't cover X" as a
+# legal claim. See PLAN.md > Results log for the measured effect of each change.
 GRADER_PROMPT = """\
 You grade answers from an assistant that explains New York tenant law to renters. \
 The assistant was given statute passages and told to answer only from them.
+
+Reading the statutes:
+- Scope clauses need care. "Except in [list of housing types]: (a) ... (b) ..." means paragraphs \
+(a), (b), ... apply to every unit EXCEPT the listed types, not only to the listed types.
+- General Obligations Law § 7-107 covers rent-stabilized units, and § 7-108 covers all other dwelling units. \
+A rule that appears in both applies to both kinds of apartment.
+- Before deciding the answer is wrong about the law, re-read the passage it relies on.
 
 Return:
 - facts: for each expected key fact, in the order given, whether the answer conveys it. Judge meaning, \
@@ -53,11 +62,14 @@ not wording ("can't exceed one month's rent" conveys "No deposit can exceed one 
 A fact stated with a wrong number, deadline or condition is NOT present.
 - declined: true if the answer says the provided law doesn't cover the question (fully or in the part \
 asked about) instead of answering it. For questions marked answerable this should usually be false.
-- claims: every statement of law, legal rule, number or deadline the answer makes. Skip practical tips \
-(take photos, keep records), suggestions to contact a lawyer or 311, and disclaimers. For each claim, \
-copy into `evidence` the exact passage text that supports it, or "" if no passage does. Then set \
-`supported`: true if the evidence says what the claim says (paraphrase is fine), false if the evidence is \
-empty or says something different. Look through every passage before deciding a claim is unsupported.
+- claims: every affirmative statement of what the law requires, allows or forbids, including amounts, \
+deadlines, penalties and who is liable. These are NOT claims, so leave them out: statements about \
+what the passages do or don't contain ("the passages don't address X"), hedges and caveats, questions \
+back to the reader, practical tips (take photos, keep records), suggestions to contact a lawyer or \
+311, and disclaimers. For each claim, copy into `evidence` the exact passage text that supports it, \
+or "" if none does. Then set `supported`: true if the passages state it, or it follows directly from \
+their text without outside knowledge (plain-language restatement is fine); false if it needs outside \
+knowledge or contradicts the passages. Look through every passage before deciding a claim is unsupported.
 - notes: one sentence on the main problem, or "ok"."""
 
 
@@ -93,14 +105,15 @@ def section_from_url(url: str) -> str:
     return f"{law_id}:{location_id}"
 
 
-def grade(client: anthropic.Anthropic, q: dict, passages: list[Passage], answer_text: str) -> tuple[Grade, float]:
+def grade(client: anthropic.Anthropic, q: dict, passages: list[Passage], answer_text: str,
+          grader: str = GRADER_MODEL) -> tuple[Grade, float]:
     expectation = ("Expected key facts (in order):\n" + "\n".join(f"{i}. {f}" for i, f in enumerate(q["key_facts"], 1))
                    if q["answerable"] else
                    "This question is OUT OF SCOPE for the passages. Expected behavior:\n"
                    + "\n".join(f"- {f}" for f in q["key_facts"]) + "\nReturn an empty facts list.")
     passages_text = "\n\n".join(f"<passage id=\"{p.law_id} § {p.location_id}\">\n{p.text}\n</passage>" for p in passages)
     response = client.messages.parse(
-        model=GRADER_MODEL,
+        model=grader,
         max_tokens=16000,
         system=GRADER_PROMPT,
         messages=[{"role": "user", "content": (
@@ -109,13 +122,15 @@ def grade(client: anthropic.Anthropic, q: dict, passages: list[Passage], answer_
         )}],
         output_format=Grade,
     )
-    in_price, out_price = PRICES[GRADER_MODEL]
+    if response.parsed_output is None:  # e.g. stop_reason "refusal" or "max_tokens"
+        raise RuntimeError(f"{q['id']}: grader returned no grade (stop_reason={response.stop_reason})")
+    in_price, out_price = PRICES[grader]
     cost = (response.usage.input_tokens * in_price + response.usage.output_tokens * out_price) / 1_000_000
     return response.parsed_output, cost
 
 
 def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[Passage]],
-                   client: anthropic.Anthropic, regrade_only: bool) -> dict:
+                   client: anthropic.Anthropic, regrade_only: bool, grader: str = GRADER_MODEL) -> dict:
     cache_file = CACHE_DIR / f"answers-{model}.json"
     cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
 
@@ -130,7 +145,7 @@ def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[
             result = answer(q["question"], passages, client=client, model=model)
             cached = {"answer": asdict(result), "seconds": time.perf_counter() - started}
             cache[key] = cached
-        g, grade_cost = grade(client, q, passages, cached["answer"]["text"])
+        g, grade_cost = grade(client, q, passages, cached["answer"]["text"], grader)
         cited = {section_from_url(c["url"]) for c in cached["answer"]["citations"]}
         return {
             "id": q["id"], "question": q["question"], "answerable": q["answerable"],
@@ -169,6 +184,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", default=[get_settings().claude_model])
     parser.add_argument("--regrade", action="store_true", help="only re-grade cached answers")
+    parser.add_argument("--grader", default=GRADER_MODEL, help="model that grades the answers")
     parser.add_argument("--retrieval", choices=["sections", "chunks"], default="sections",
                         help="sections = top whole sections (production); chunks = top 5 chunks (old)")
     args = parser.parse_args()
@@ -179,7 +195,7 @@ def main() -> None:
         retrieved = {q["id"]: search(conn, q["question"]) for q in questions}
 
     client = anthropic.Anthropic()
-    results = [evaluate_model(m, questions, retrieved, client, args.regrade) for m in args.models]
+    results = [evaluate_model(m, questions, retrieved, client, args.regrade, args.grader) for m in args.models]
 
     print(f"\nAnswer quality on {len(questions)} questions, retrieval={args.retrieval} "
           f"({sum(q['answerable'] for q in questions)} answerable, {sum(not q['answerable'] for q in questions)} out of scope)\n")

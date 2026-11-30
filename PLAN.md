@@ -160,3 +160,25 @@ So "no unsupported claims" is understated, and differences of one or two questio
 1. Fix the grader: tell it how 1-a's exception list works, exclude statements about passage scope, and spot-check 10 grades by hand. Possibly use Sonnet as the grader.
 2. Add query rewriting for q20-style vocabulary gaps.
 3. Choose the answer model. Haiku is within one question of Opus at about 1/30 of the cost.
+
+### 2026-11-30: grader v2
+
+**Changes to the grader prompt:** it now explains how to read "Except in [list]: (a)…" scope clauses and how § 7-107 and § 7-108 relate. It defines a *claim* as an affirmative statement of law, so statements like "the passages don't cover X" and hedges don't count. Inferences that follow directly from the passages count as supported.
+
+**Consistency:** the same cached answers, graded twice by Haiku 5.5 (`python -m eval.check_grader`, $0.24):
+
+| Verdict | Agreement between the two runs |
+|---|---|
+| Each expected fact present? | 105/106 = 99% |
+| Declined out-of-scope? | 60/60 = 100% |
+| No unsupported claims? | 54/60 = 90% |
+
+| Answer model | Key facts | All facts | No unsupported claims |
+|---|---|---|---|
+| Opus 5.5 (run 1 / run 2) | 96% / 96% | **96% / 96%** | 70% / 63% |
+| Haiku 5.5 (run 1 / run 2) | 89% / 88% | **83% / 79%** | 77% / 83% |
+
+**What we learned**
+- **The fixed grader exposed a real gap between the models.** Haiku's *answers* misread the same § 7-108(1-a) exception list that Haiku-as-grader used to misread. For example, on q19 it says the 14-day rule may not cover ordinary apartments. Grader v1 couldn't catch that. Opus is ahead by about 15 points on "all facts", so **Opus stays the answer model**.
+- **Most remaining "unsupported" flags are real but mild.** The answers add true general knowledge that isn't in the statute: "withholding rent risks eviction", "you can sue in small claims", "your lease controls roommates". The system prompt says not to fill gaps from general knowledge, so this is a **prompt issue to fix and measure next**. A few flags are still over-strict ("mold that's making you sick is a dangerous condition").
+- **Caveat:** the grader prompt was tuned on these same 30 questions, so it may be fit to them. Its real error rate comes from the human review in `eval/review/grader-check.md` (10 items).
