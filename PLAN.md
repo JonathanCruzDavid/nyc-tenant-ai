@@ -121,3 +121,42 @@ Put them in `.env` (copy `.env.example`). Never commit `.env`.
 - **Most wrong answers are retrieval failures, not model failures.** Claude said "the passages don't cover this" because the paragraph with the answer ranked just outside the top 5: q11 #6, q17 #6, q15 #8, q13 #14. Both models fail the same questions.
 - **The retrieval eval was too generous.** It counted a hit when *any* chunk of the right section showed up, but sections 7-107 and 7-108 are split into 6 to 9 chunks. Next: label each question with the exact text that answers it, and score retrieval at the chunk level.
 - **Grader caveat:** Haiku's grades haven't been spot-checked by hand yet. Some "unsupported" flags are harmless, like "NYC 311 handles heat complaints", which the system prompt itself suggests. The first grader version contradicted itself; requiring a quoted passage for each claim fixed that.
+
+### 2026-11-30: retrieval fix: whole sections instead of chunks
+
+**1. A stricter retrieval metric.** Each answerable question now has the exact statute phrase that answers it (37 phrases, each verified against the statute text and the chunks). `answer` = did that text reach Claude? Under this metric the old "92% hit@5" was really **79%**: the right section often appeared, but as the wrong paragraph.
+
+**2. Parent-document retrieval.** Rank chunks with hybrid search, then send the **top 3 whole sections** those chunks come from.
+
+| What Claude receives | Answer text reached Claude | Avg characters sent |
+|---|---|---|
+| Top 5 chunks (before) | 79% | 7,225 |
+| Top 1 section | 67% | 7,427 |
+| Top 2 sections | 83% | 16,278 |
+| **Top 3 sections (production)** | **96%** | 21,916 |
+| Top 4 sections | 96% | 26,025 |
+
+Only q20 ("the state" vs "attorney general") still misses; it needs query rewriting.
+
+**3. Determinism fix.** Keyword scores have exact ties, and Postgres returned tied rows in arbitrary order. That order changed after every re-index and flipped two questions. Both searches now break ties by chunk id, and two consecutive runs are identical.
+
+**Answer eval after the fix (graded by Haiku 5.5)**
+
+| Answer model | Key facts | All facts | Cited right section | Declined out-of-scope | No unsupported claims | $/question |
+|---|---|---|---|---|---|---|
+| Opus 5.5, chunks (before) | 82% | 75% | 92% | 100% | 77% | $0.037 |
+| **Opus 5.5, sections** | **96%** | **96%** | 96% | 100% | 57%* | $0.059 |
+| Haiku 5.5, chunks (before) | 77% | 71% | 92% | 100% | 83% | $0.001 |
+| **Haiku 5.5, sections** | **95%** | **92%** | 96% | 100% | 70%* | $0.002 |
+
+\* **The grader is now the weakest part of the evaluation:**
+- **It misreads the statute.** § 7-108(1-a) says its rules apply to all units *except* the listed facility types, and the grader repeatedly reads it the other way around. It then flags correct answers (q04, q06, q09, q13, q15, q19).
+- **It flags scope statements as legal claims.** Statements like "the passages don't cover X" get counted as unsupported legal claims.
+- **It's noisy.** Re-grading the *same cached* Haiku answers gave 93%/88% the first time and 95%/92% the second, one or two questions apart.
+
+So "no unsupported claims" is understated, and differences of one or two questions aren't meaningful yet.
+
+**Next**
+1. Fix the grader: tell it how 1-a's exception list works, exclude statements about passage scope, and spot-check 10 grades by hand. Possibly use Sonnet as the grader.
+2. Add query rewriting for q20-style vocabulary gaps.
+3. Choose the answer model. Haiku is within one question of Opus at about 1/30 of the cost.

@@ -28,7 +28,7 @@ class Passage:
 
 def vector_search(conn: psycopg.Connection, query: str, k: int = CANDIDATES_PER_SEARCH) -> list[str]:
     rows = conn.execute(
-        "SELECT id FROM chunks ORDER BY embedding <=> %s LIMIT %s",
+        "SELECT id FROM chunks ORDER BY embedding <=> %s, id LIMIT %s",
         (embed_query(query), k),
     ).fetchall()
     return [r[0] for r in rows]
@@ -44,7 +44,7 @@ def keyword_search(conn: psycopg.Connection, query: str, k: int = CANDIDATES_PER
         )
         SELECT id FROM chunks, q
         WHERE tsv @@ q.q
-        ORDER BY ts_rank_cd(tsv, q.q) DESC
+        ORDER BY ts_rank_cd(tsv, q.q) DESC, id  -- id breaks exact ties so results are repeatable
         LIMIT %s
         """,
         (query, k),
@@ -68,6 +68,38 @@ def fetch_passages(conn: psycopg.Connection, ids: list[str]) -> list[Passage]:
     ).fetchall()
     by_id = {r[0]: Passage(*r) for r in rows}
     return [by_id[i] for i in ids if i in by_id]
+
+
+def hybrid_ranking(conn: psycopg.Connection, query: str) -> list[str]:
+    """Chunk IDs, best first: vector + keyword search merged with RRF."""
+    fused = reciprocal_rank_fusion([vector_search(conn, query), keyword_search(conn, query)])
+    return [doc_id for doc_id, _ in fused]
+
+
+MAX_SECTIONS = 3  # chosen with eval/run_retrieval.py: see PLAN.md > Results log
+
+
+def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = MAX_SECTIONS) -> list[Passage]:
+    """Parent-document retrieval: rank chunks, then return the whole sections the top
+    chunks belong to (best section first, no duplicates).
+
+    Chunks are small, so they match a question precisely. But the paragraph that
+    answers it is often a neighbor of the best-matching chunk in the same section,
+    so Claude gets the whole section.
+    """
+    section_ids: list[str] = []
+    for chunk_id in hybrid_ranking(conn, query):
+        section_id = chunk_id.rsplit(":", 1)[0]
+        if section_id not in section_ids:
+            section_ids.append(section_id)
+        if len(section_ids) == max_sections:
+            break
+    rows = conn.execute(
+        "SELECT id, law_id, location_id, section_title, url, text FROM sections WHERE id = ANY(%s)",
+        (section_ids,),
+    ).fetchall()
+    by_id = {r[0]: Passage(*r) for r in rows}
+    return [by_id[i] for i in section_ids if i in by_id]
 
 
 # Off by default: on the eval set, every cross-encoder we tried (MiniLM-L6, bge-reranker-base,

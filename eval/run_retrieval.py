@@ -2,18 +2,20 @@
 
     python -m eval.run_retrieval
 
-For each answerable question, we check where the first chunk from an expected
-section lands in the ranking, under four setups:
+The main metric is **answer@k: did the exact statute text that answers the question
+reach Claude?** Each question lists evidence phrases (verified against the statute), and a
+question counts only if a passage sent to Claude contains one of them.
+An older, looser metric counted any chunk of the right section, even the wrong
+paragraph, and overstated quality.
 
-    vector          embeddings only
-    keyword         Postgres full-text only
-    hybrid          both, merged with Reciprocal Rank Fusion
-    hybrid+rerank   hybrid, then a cross-encoder re-scores the top 20
+Setups compared:
+    chunks: vector / keyword / hybrid / hybrid+rerank    top 5 chunks sent to Claude
+    sections (k=1..4)                                    hybrid chunk ranking, expanded to
+                                                         the top k whole sections (parent-document retrieval)
 
-Metrics:
-    hit@1   the top result is from a correct section
-    hit@5   a correct section is in the top 5 (what Claude actually sees)
-    MRR     mean of 1/rank of the first correct result (1.0 = always first)
+Also reported:
+    section@1   the top passage is from a correct section
+    chars       average characters sent to Claude (a proxy for cost)
 """
 
 import json
@@ -23,34 +25,27 @@ from pathlib import Path
 from tenant_ai.db import connect
 from tenant_ai.retrieve import (
     CANDIDATES_PER_SEARCH,
+    hybrid_ranking,
     keyword_search,
-    reciprocal_rank_fusion,
     retrieve,
+    retrieve_sections,
     vector_search,
 )
 
 EVAL_DIR = Path(__file__).resolve().parent
 QUESTIONS = EVAL_DIR / "questions.jsonl"
 RESULTS_DIR = EVAL_DIR / "results"
+TOP_CHUNKS = 5
 
 
-def section_of(chunk_id: str) -> str:
-    return chunk_id.rsplit(":", 1)[0]  # "GOB:7-108:3" -> "GOB:7-108"
+def section_of(passage_id: str) -> str:
+    return passage_id if passage_id.count(":") == 1 else passage_id.rsplit(":", 1)[0]
 
 
-def first_hit_rank(ranked_ids: list[str], expected: set[str]) -> int | None:
-    for rank, chunk_id in enumerate(ranked_ids, start=1):
-        if section_of(chunk_id) in expected:
-            return rank
-    return None
-
-
-def run_setups(conn, question: str) -> dict[str, list[str]]:
-    vec = vector_search(conn, question, CANDIDATES_PER_SEARCH)
-    kw = keyword_search(conn, question, CANDIDATES_PER_SEARCH)
-    hybrid = [doc_id for doc_id, _ in reciprocal_rank_fusion([vec, kw])]
-    reranked = [p.id for p in retrieve(conn, question, top_k=CANDIDATES_PER_SEARCH, rerank=True)]
-    return {"vector": vec, "keyword": kw, "hybrid": hybrid, "hybrid+rerank": reranked}
+def has_evidence(passages: list[tuple[str, str]], evidence: list[list[str]]) -> bool:
+    """passages: (id, text). True if any passage from section S contains a phrase labeled for S."""
+    return any(section_of(pid) == sec and phrase in text
+               for pid, text in passages for sec, phrase in evidence)
 
 
 def main() -> None:
@@ -59,31 +54,52 @@ def main() -> None:
 
     per_question = []
     with connect() as conn:
+        chunk_text = dict(conn.execute("SELECT id, text FROM chunks").fetchall())
         for q in answerable:
-            ranks = {name: first_hit_rank(ids, set(q["expected_sections"]))
-                     for name, ids in run_setups(conn, q["question"]).items()}
-            per_question.append({"id": q["id"], "question": q["question"], "ranks": ranks})
+            vec = vector_search(conn, q["question"], CANDIDATES_PER_SEARCH)
+            kw = keyword_search(conn, q["question"], CANDIDATES_PER_SEARCH)
+            runs = {
+                "vector": vec[:TOP_CHUNKS],
+                "keyword": kw[:TOP_CHUNKS],
+                "hybrid": hybrid_ranking(conn, q["question"])[:TOP_CHUNKS],
+                "hybrid+rerank": [p.id for p in retrieve(conn, q["question"], top_k=TOP_CHUNKS, rerank=True)],
+            }
+            sent = {name: [(i, chunk_text[i]) for i in ids] for name, ids in runs.items()}
+            for k in (1, 2, 3, 4):
+                sent[f"sections k={k}"] = [(p.id, p.text) for p in retrieve_sections(conn, q["question"], k)]
 
-    setups = list(per_question[0]["ranks"])
+            row = {"id": q["id"], "question": q["question"], "setups": {}}
+            for name, passages in sent.items():
+                row["setups"][name] = {
+                    "answer": has_evidence(passages, q["evidence"]),
+                    "section@1": bool(passages) and section_of(passages[0][0]) in q["expected_sections"],
+                    "chars": sum(len(t) for _, t in passages),
+                    "sent": [pid for pid, _ in passages],
+                }
+            per_question.append(row)
+
+    setups = list(per_question[0]["setups"])
     summary = {}
     for name in setups:
-        ranks = [row["ranks"][name] for row in per_question]
+        cells = [row["setups"][name] for row in per_question]
         summary[name] = {
-            "hit@1": sum(r == 1 for r in ranks) / len(ranks),
-            "hit@5": sum(r is not None and r <= 5 for r in ranks) / len(ranks),
-            "MRR": sum(1 / r for r in ranks if r) / len(ranks),
+            "answer": sum(c["answer"] for c in cells) / len(cells),
+            "section@1": sum(c["section@1"] for c in cells) / len(cells),
+            "chars": sum(c["chars"] for c in cells) / len(cells),
         }
 
-    print(f"\nRetrieval on {len(answerable)} answerable questions\n")
-    print(f"{'setup':<15}{'hit@1':>8}{'hit@5':>8}{'MRR':>8}")
+    print(f"\nRetrieval on {len(answerable)} answerable questions "
+          f"(answer = the exact answering text reached Claude)\n")
+    print(f"{'setup':<17}{'answer':>8}{'section@1':>11}{'chars':>8}")
     for name, m in summary.items():
-        print(f"{name:<15}{m['hit@1']:>8.0%}{m['hit@5']:>8.0%}{m['MRR']:>8.2f}")
+        print(f"{name:<17}{m['answer']:>8.0%}{m['section@1']:>11.0%}{m['chars']:>8,.0f}")
 
-    misses = [row for row in per_question if not (row["ranks"]["hybrid"] or 99) <= 5]
+    production = f"sections k={__import__('tenant_ai.retrieve', fromlist=['MAX_SECTIONS']).MAX_SECTIONS}"
+    misses = [row for row in per_question if not row["setups"][production]["answer"]]
     if misses:
-        print("\nNot in top 5 with hybrid (the production setup):")
+        print(f"\nAnswer text not sent to Claude with {production} (production):")
         for row in misses:
-            print(f"  {row['id']}  rank={row['ranks']['hybrid']}  {row['question']}")
+            print(f"  {row['id']}  sent {row['setups'][production]['sent']}  {row['question']}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / f"retrieval-{date.today().isoformat()}.json"

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CHUNKS_FILE = DATA_DIR / "chunks.jsonl"
+SECTIONS_FILE = DATA_DIR / "sections.jsonl"  # whole sections, sent to Claude after chunk search
 MODELS_DIR = ROOT / ".models"  # local model cache (kept out of Temp so Windows cleanup doesn't wipe it)
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")

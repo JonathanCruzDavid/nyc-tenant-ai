@@ -1,265 +1,2253 @@
 {
   "summary": {
     "vector": {
-      "hit@1": 0.5833333333333334,
-      "hit@5": 0.7916666666666666,
-      "MRR": 0.6720129985754987
+      "answer": 0.6666666666666666,
+      "section@1": 0.5833333333333334,
+      "chars": 5936.583333333333
     },
     "keyword": {
-      "hit@1": 0.5,
-      "hit@5": 0.9166666666666666,
-      "MRR": 0.6726190476190476
+      "answer": 0.625,
+      "section@1": 0.4166666666666667,
+      "chars": 7568.916666666667
     },
     "hybrid": {
-      "hit@1": 0.7083333333333334,
-      "hit@5": 0.9166666666666666,
-      "MRR": 0.7899305555555555
+      "answer": 0.7916666666666666,
+      "section@1": 0.6666666666666666,
+      "chars": 7225.375
     },
     "hybrid+rerank": {
-      "hit@1": 0.7083333333333334,
-      "hit@5": 0.875,
-      "MRR": 0.7751984126984127
+      "answer": 0.7083333333333334,
+      "section@1": 0.7083333333333334,
+      "chars": 6673.375
+    },
+    "sections k=1": {
+      "answer": 0.6666666666666666,
+      "section@1": 0.6666666666666666,
+      "chars": 7427.125
+    },
+    "sections k=2": {
+      "answer": 0.8333333333333334,
+      "section@1": 0.6666666666666666,
+      "chars": 16278.125
+    },
+    "sections k=3": {
+      "answer": 0.9583333333333334,
+      "section@1": 0.6666666666666666,
+      "chars": 21916.5
+    },
+    "sections k=4": {
+      "answer": 0.9583333333333334,
+      "section@1": 0.6666666666666666,
+      "chars": 26025.0
     }
   },
   "questions": [
     {
       "id": "q01",
       "question": "My landlord wants two months' rent as a security deposit. Is that allowed?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 2,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": true,
+          "chars": 5660,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-108:8",
+            "GOB:7-105:0",
+            "GOB:7-108:7"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7926,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:1",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7145,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-107:2",
+            "GOB:7-108:3",
+            "GOB:7-108:2",
+            "GOB:7-107:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": true,
+          "chars": 6161,
+          "sent": [
+            "GOB:7-108:2",
+            "GOB:7-107:2",
+            "GOB:7-107:6",
+            "GOB:7-108:6",
+            "GOB:7-107:4"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q02",
       "question": "I'm moving into a rent-stabilized apartment in Brooklyn. What's the most they can ask me for as a deposit?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6580,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-107:2",
+            "GOB:7-107:1",
+            "GOB:7-108:2",
+            "GOB:7-107:3"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7485,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-103:1",
+            "GOB:7-108:0",
+            "GOB:7-101:0",
+            "GOB:7-107:3"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7665,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-107:3",
+            "GOB:7-108:0",
+            "GOB:7-108:3",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6962,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-108:0",
+            "GOB:7-107:4",
+            "GOB:7-108:1",
+            "GOB:7-107:5"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 23882,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-101"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 27177,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-101",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q03",
       "question": "I'm renting a beach house for the summer, about 3 months. Can the deposit be bigger than one month's rent?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 4,
-        "hybrid": 2,
-        "hybrid+rerank": 2
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6567,
+          "sent": [
+            "GOB:7-108:7",
+            "GOB:7-107:0",
+            "GOB:7-108:8",
+            "GOB:7-107:6",
+            "GOB:7-108:6"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7352,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:0",
+            "GOB:7-107:0",
+            "GOB:7-108:0",
+            "GOB:7-101:1"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7242,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-108:6",
+            "GOB:7-107:6",
+            "GOB:7-108:3",
+            "GOB:7-107:3"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6773,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-108:6",
+            "GOB:7-107:6",
+            "GOB:7-108:0",
+            "GOB:7-107:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": false,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 24763,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "RPP:238-A"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 28058,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "RPP:238-A",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q04",
       "question": "Can my landlord keep part of my deposit for normal wear and tear?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:2",
+            "GOB:7-107:3",
+            "GOB:7-107:1",
+            "GOB:7-108:2"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7699,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:0"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7258,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:1",
+            "GOB:7-107:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7258,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:0",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 11023,
+          "sent": [
+            "GOB:7-108"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q05",
       "question": "The tenant before me left holes in the walls. Now my landlord wants to take the repair cost out of my deposit. Can they?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:2",
+            "GOB:7-107:1",
+            "GOB:7-108:2",
+            "GOB:7-107:3"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7498,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:0",
+            "GOB:7-107:2"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7550,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:2",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:2"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-108:2",
+            "GOB:7-107:1",
+            "GOB:7-107:2",
+            "GOB:7-107:3"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 11023,
+          "sent": [
+            "GOB:7-108"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 27826,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105",
+            "RPP:238-A"
+          ]
+        }
       }
     },
     {
       "id": "q06",
       "question": "What is my landlord actually allowed to take out of my security deposit?",
-      "ranks": {
-        "vector": 3,
-        "keyword": 2,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": false,
+          "chars": 5062,
+          "sent": [
+            "GOB:7-105:0",
+            "GOB:7-105:3",
+            "GOB:7-107:1",
+            "GOB:7-107:2",
+            "GOB:7-108:1"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:1",
+            "GOB:7-101:0"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7369,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:1",
+            "GOB:7-108:3",
+            "GOB:7-107:1",
+            "GOB:7-105:4"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": true,
+          "chars": 6898,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-105:4",
+            "GOB:7-108:3",
+            "GOB:7-105:2",
+            "GOB:7-105:0"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q07",
       "question": "I moved out three weeks ago and haven't gotten my deposit back or any letter. What are my rights?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 3,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7250,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-107:3",
+            "GOB:7-107:0",
+            "GOB:7-107:5"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:0",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:1"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7145,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-108:3",
+            "GOB:7-107:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7624,
+          "sent": [
+            "GOB:7-108:2",
+            "GOB:7-107:2",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:5"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q08",
       "question": "If I take my landlord to small claims court over my deposit, who has to prove the deductions were fair?",
-      "ranks": {
-        "vector": 4,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 5
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6086,
+          "sent": [
+            "GOB:7-105:3",
+            "GOB:7-105:0",
+            "GOB:7-105:2",
+            "GOB:7-107:3",
+            "GOB:7-108:3"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": false,
+          "chars": 8048,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:0",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7609,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-107:2",
+            "GOB:7-105:4"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": false,
+          "chars": 5837,
+          "sent": [
+            "GOB:7-105:2",
+            "GOB:7-105:3",
+            "GOB:7-105:4",
+            "GOB:7-105:0",
+            "GOB:7-108:3"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 26945,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-101"
+          ]
+        }
       }
     },
     {
       "id": "q09",
       "question": "What happens to a landlord who deliberately refuses to return a security deposit?",
-      "ranks": {
-        "vector": 2,
-        "keyword": 2,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": false,
+          "chars": 5675,
+          "sent": [
+            "GOB:7-105:4",
+            "GOB:7-108:1",
+            "GOB:7-105:3",
+            "GOB:7-105:0",
+            "GOB:7-107:3"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:1",
+            "GOB:7-101:0"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7369,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-105:4",
+            "GOB:7-108:1",
+            "GOB:7-108:3",
+            "GOB:7-107:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6750,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-105:4",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-105:0"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 10685,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-105",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-105",
+            "GOB:7-108",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q10",
       "question": "Can I do a walkthrough before moving in so I don't get blamed later for damage that was already there?",
-      "ranks": {
-        "vector": 2,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6768,
+          "sent": [
+            "RPP:235-B:1",
+            "GOB:7-107:1",
+            "GOB:7-108:1",
+            "GOB:7-107:2",
+            "GOB:7-108:2"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7258,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:0",
+            "GOB:7-107:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7076,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:1",
+            "RPP:235-B:1",
+            "GOB:7-107:2",
+            "GOB:7-107:3"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6768,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-107:1",
+            "RPP:235-B:1",
+            "GOB:7-108:2",
+            "GOB:7-107:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 11023,
+          "sent": [
+            "GOB:7-108"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 20946,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:235-B"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 22180,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:235-B",
+            "GOB:7-109"
+          ]
+        }
       }
     },
     {
       "id": "q11",
       "question": "I'm moving out next month. Is there a way to find out what the landlord plans to charge me for before I leave, so I can fix it myself?",
-      "ranks": {
-        "vector": 4,
-        "keyword": 3,
-        "hybrid": 4,
-        "hybrid+rerank": 4
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": false,
+          "chars": 5441,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:0",
+            "RPP:238-A:3",
+            "GOB:7-107:2",
+            "GOB:7-108:2"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "GOB:7-108:1",
+            "RPP:238-A:1",
+            "RPP:238-A:3"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:6",
+            "RPP:238-A:3",
+            "GOB:7-108:1",
+            "RPP:238-A:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:1",
+            "RPP:238-A:3",
+            "GOB:7-108:1",
+            "RPP:238-A:6"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6118,
+          "sent": [
+            "RPP:238-A"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": false,
+          "chars": 17141,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 24763,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 27064,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107",
+            "RPP:235-B"
+          ]
+        }
       }
     },
     {
       "id": "q12",
       "question": "If I only give my landlord one week's notice that I'm leaving, do they still have to tell me about a move-out inspection?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-107:1",
+            "GOB:7-108:1",
+            "GOB:7-107:3"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6736,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-108:1",
+            "GOB:7-107:1",
+            "GOB:7-105:4"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-107:1",
+            "GOB:7-108:1",
+            "GOB:7-107:3"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6985,
+          "sent": [
+            "GOB:7-108:2",
+            "GOB:7-107:2",
+            "GOB:7-107:1",
+            "GOB:7-108:1",
+            "GOB:7-107:3"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 24009,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "RPP:235-B"
+          ]
+        }
       }
     },
     {
       "id": "q13",
       "question": "Is my landlord allowed to just put my deposit in their personal bank account and spend it?",
-      "ranks": {
-        "vector": 10,
-        "keyword": 1,
-        "hybrid": 3,
-        "hybrid+rerank": 12
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 3736,
+          "sent": [
+            "GOB:7-105:0",
+            "GOB:7-101:2",
+            "GOB:7-105:3",
+            "GOB:7-107:0",
+            "GOB:7-101:3"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": true,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:1",
+            "GOB:7-101:0",
+            "GOB:7-107:3",
+            "GOB:7-108:3"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6920,
+          "sent": [
+            "GOB:7-101:1",
+            "GOB:7-101:2",
+            "GOB:7-103:1",
+            "GOB:7-108:1",
+            "GOB:7-107:3"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5342,
+          "sent": [
+            "GOB:7-105:0",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-105:3",
+            "GOB:7-107:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5237,
+          "sent": [
+            "GOB:7-101"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": false,
+          "chars": 8532,
+          "sent": [
+            "GOB:7-101",
+            "GOB:7-103"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 19555,
+          "sent": [
+            "GOB:7-101",
+            "GOB:7-103",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 27177,
+          "sent": [
+            "GOB:7-101",
+            "GOB:7-103",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        }
       }
     },
     {
       "id": "q14",
       "question": "Do I earn interest on my security deposit?",
-      "ranks": {
-        "vector": 13,
-        "keyword": 1,
-        "hybrid": 2,
-        "hybrid+rerank": 2
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 4887,
+          "sent": [
+            "GOB:7-107:1",
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-105:3",
+            "GOB:7-101:2"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7525,
+          "sent": [
+            "GOB:7-101:1",
+            "GOB:7-103:1",
+            "GOB:7-101:0",
+            "GOB:7-103:2",
+            "GOB:7-107:3"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7550,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-103:1",
+            "GOB:7-103:2",
+            "GOB:7-101:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6544,
+          "sent": [
+            "GOB:7-101:1",
+            "GOB:7-103:2",
+            "GOB:7-101:2",
+            "GOB:7-103:1",
+            "GOB:7-107:3"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 21940,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 27177,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103",
+            "GOB:7-101"
+          ]
+        }
       }
     },
     {
       "id": "q15",
       "question": "My building only has 4 apartments. Does my landlord have to put my deposit in an interest-bearing account?",
-      "ranks": {
-        "vector": 18,
-        "keyword": 2,
-        "hybrid": 8,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 6055,
+          "sent": [
+            "GOB:7-107:0",
+            "GOB:7-107:6",
+            "GOB:7-107:1",
+            "GOB:7-108:9",
+            "GOB:7-108:6"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": false,
+          "chars": 7550,
+          "sent": [
+            "GOB:7-101:1",
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-103:2"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7258,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-107:1",
+            "GOB:7-108:3",
+            "GOB:7-107:0",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7109,
+          "sent": [
+            "GOB:7-103:2",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:1",
+            "GOB:7-101:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 21940,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103",
+            "GOB:7-105"
+          ]
+        }
       }
     },
     {
       "id": "q16",
       "question": "Is my landlord supposed to tell me which bank my security deposit is in?",
-      "ranks": {
-        "vector": 16,
-        "keyword": 1,
-        "hybrid": 4,
-        "hybrid+rerank": 14
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 4709,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-107:1",
+            "GOB:7-108:2",
+            "GOB:7-105:0",
+            "GOB:7-105:3"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:0"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": false,
+          "chars": 6889,
+          "sent": [
+            "GOB:7-107:1",
+            "GOB:7-107:3",
+            "GOB:7-107:2",
+            "GOB:7-103:1",
+            "GOB:7-105:4"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5272,
+          "sent": [
+            "GOB:7-105:4",
+            "GOB:7-105:2",
+            "GOB:7-105:0",
+            "GOB:7-105:3",
+            "GOB:7-107:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": false,
+          "chars": 10917,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-103"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 13980,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-103",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-103",
+            "GOB:7-105",
+            "GOB:7-108"
+          ]
+        }
       }
     },
     {
       "id": "q17",
       "question": "My building just got sold to a new owner. Who is responsible for giving back my deposit now?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 3,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": true,
+          "chars": 6736,
+          "sent": [
+            "GOB:7-108:1",
+            "GOB:7-108:2",
+            "GOB:7-107:2",
+            "GOB:7-105:4",
+            "GOB:7-107:1"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:0",
+            "GOB:7-101:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": false,
+          "chars": 8113,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-105:4",
+            "GOB:7-108:1",
+            "GOB:7-105:2"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7446,
+          "sent": [
+            "GOB:7-105:4",
+            "GOB:7-105:2",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:9"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": false,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": false,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q18",
       "question": "The new owner of my building sent me a letter saying they have no record of my security deposit. What should I do?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 4,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7177,
+          "sent": [
+            "GOB:7-108:2",
+            "GOB:7-108:5",
+            "GOB:7-107:2",
+            "GOB:7-107:5",
+            "GOB:7-107:1"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": false,
+          "chars": 8093,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:1",
+            "GOB:7-101:0",
+            "GOB:7-107:5",
+            "GOB:7-108:5"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 8554,
+          "sent": [
+            "GOB:7-108:5",
+            "GOB:7-107:5",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-105:2"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 8018,
+          "sent": [
+            "GOB:7-108:5",
+            "GOB:7-107:5",
+            "GOB:7-105:2",
+            "GOB:7-107:6",
+            "GOB:7-108:6"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 11023,
+          "sent": [
+            "GOB:7-108"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q19",
       "question": "My lease says I give up my right to get my deposit back within 14 days. Is that enforceable?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 2,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": true,
+          "chars": 7550,
+          "sent": [
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 8251,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:5",
+            "GOB:7-108:5"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": true,
+          "chars": 7698,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-107:2",
+            "GOB:7-108:2",
+            "GOB:7-105:2"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": true,
+          "chars": 8053,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:5",
+            "GOB:7-107:5",
+            "GOB:7-108:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7622,
+          "sent": [
+            "GOB:7-107"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 18645,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-105",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q20",
       "question": "Can the state go after a landlord who keeps breaking the security deposit rules?",
-      "ranks": {
-        "vector": null,
-        "keyword": null,
-        "hybrid": null,
-        "hybrid+rerank": null
+      "setups": {
+        "vector": {
+          "answer": false,
+          "section@1": false,
+          "chars": 5512,
+          "sent": [
+            "GOB:7-105:4",
+            "GOB:7-105:0",
+            "GOB:7-105:3",
+            "GOB:7-107:2",
+            "GOB:7-105:2"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7870,
+          "sent": [
+            "GOB:7-103:1",
+            "GOB:7-101:1",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-101:0"
+          ]
+        },
+        "hybrid": {
+          "answer": false,
+          "section@1": false,
+          "chars": 8113,
+          "sent": [
+            "GOB:7-105:4",
+            "GOB:7-107:3",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-105:2"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": false,
+          "section@1": false,
+          "chars": 8113,
+          "sent": [
+            "GOB:7-107:3",
+            "GOB:7-105:2",
+            "GOB:7-108:3",
+            "GOB:7-108:1",
+            "GOB:7-105:4"
+          ]
+        },
+        "sections k=1": {
+          "answer": false,
+          "section@1": false,
+          "chars": 3063,
+          "sent": [
+            "GOB:7-105"
+          ]
+        },
+        "sections k=2": {
+          "answer": false,
+          "section@1": false,
+          "chars": 10685,
+          "sent": [
+            "GOB:7-105",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": false,
+          "section@1": false,
+          "chars": 21708,
+          "sent": [
+            "GOB:7-105",
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=4": {
+          "answer": false,
+          "section@1": false,
+          "chars": 25003,
+          "sent": [
+            "GOB:7-105",
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-103"
+          ]
+        }
       }
     },
     {
       "id": "q21",
       "question": "How much can a landlord charge me for an application fee in New York?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5463,
+          "sent": [
+            "RPP:238-A:0",
+            "RPP:238-A:5",
+            "RPP:238-A:3",
+            "RPP:238-A:1",
+            "RPP:238-A:6"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "RPP:238-A:1",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5463,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:5",
+            "RPP:238-A:6",
+            "RPP:238-A:1",
+            "RPP:238-A:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5979,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:5",
+            "RPP:238-A:1",
+            "RPP:238-A:6",
+            "RPP:238-A:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6118,
+          "sent": [
+            "RPP:238-A"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 13740,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 24763,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 30000,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-107",
+            "GOB:7-108",
+            "GOB:7-101"
+          ]
+        }
       }
     },
     {
       "id": "q22",
       "question": "My rent was due on the 1st, I paid on the 4th, and my landlord charged me a $75 late fee. Is that legal?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 4562,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:0",
+            "RPP:238-A:6",
+            "RPP:238-A:7",
+            "RPP:238-A:3"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "GOB:7-108:1",
+            "RPP:238-A:1"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5463,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:6",
+            "RPP:238-A:3",
+            "RPP:238-A:1",
+            "RPP:238-A:0"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:5",
+            "RPP:238-A:6",
+            "RPP:238-A:3",
+            "RPP:238-A:1",
+            "GOB:7-108:1"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6118,
+          "sent": [
+            "RPP:238-A"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 13740,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 24763,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-107",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 27064,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-107",
+            "GOB:7-108",
+            "RPP:235-B"
+          ]
+        }
       }
     },
     {
       "id": "q23",
       "question": "My rent check bounced. Can my landlord charge me a fee for that?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 1,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6009,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "RPP:238-A:0",
+            "GOB:7-108:1"
+          ]
+        },
+        "keyword": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "RPP:238-A:1",
+            "GOB:7-108:1"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6968,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "GOB:7-108:1",
+            "RPP:238-A:1"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 5979,
+          "sent": [
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "RPP:238-A:5",
+            "RPP:238-A:1",
+            "RPP:238-A:2"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 6118,
+          "sent": [
+            "RPP:238-A"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 17141,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 24763,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 27826,
+          "sent": [
+            "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107",
+            "GOB:7-105"
+          ]
+        }
       }
     },
     {
       "id": "q24",
       "question": "There's a serious mold problem in my apartment and it's making me sick. Does my landlord have a legal duty to fix it?",
-      "ranks": {
-        "vector": 1,
-        "keyword": 7,
-        "hybrid": 1,
-        "hybrid+rerank": 1
+      "setups": {
+        "vector": {
+          "answer": true,
+          "section@1": true,
+          "chars": 4038,
+          "sent": [
+            "RPP:235-B:0",
+            "RPP:235-B:1",
+            "RPP:238-A:0",
+            "RPP:238-A:7",
+            "RPP:238-A:1"
+          ]
+        },
+        "keyword": {
+          "answer": false,
+          "section@1": false,
+          "chars": 7271,
+          "sent": [
+            "GOB:7-108:1",
+            "RPP:238-A:3",
+            "RPP:238-A:6",
+            "GOB:7-107:1",
+            "GOB:7-107:3"
+          ]
+        },
+        "hybrid": {
+          "answer": true,
+          "section@1": true,
+          "chars": 7039,
+          "sent": [
+            "RPP:235-B:1",
+            "RPP:238-A:6",
+            "RPP:235-B:0",
+            "GOB:7-108:1",
+            "GOB:7-107:2"
+          ]
+        },
+        "hybrid+rerank": {
+          "answer": true,
+          "section@1": true,
+          "chars": 3369,
+          "sent": [
+            "RPP:235-B:0",
+            "RPP:238-A:0",
+            "RPP:235-B:1",
+            "RPP:238-A:7",
+            "GOB:7-105:0"
+          ]
+        },
+        "sections k=1": {
+          "answer": true,
+          "section@1": true,
+          "chars": 2301,
+          "sent": [
+            "RPP:235-B"
+          ]
+        },
+        "sections k=2": {
+          "answer": true,
+          "section@1": true,
+          "chars": 8419,
+          "sent": [
+            "RPP:235-B",
+            "RPP:238-A"
+          ]
+        },
+        "sections k=3": {
+          "answer": true,
+          "section@1": true,
+          "chars": 19442,
+          "sent": [
+            "RPP:235-B",
+            "RPP:238-A",
+            "GOB:7-108"
+          ]
+        },
+        "sections k=4": {
+          "answer": true,
+          "section@1": true,
+          "chars": 27064,
+          "sent": [
+            "RPP:235-B",
+            "RPP:238-A",
+            "GOB:7-108",
+            "GOB:7-107"
+          ]
+        }
       }
     }
   ]

@@ -33,7 +33,7 @@ from pydantic import BaseModel
 from tenant_ai.answer import PRICES, SYSTEM_PROMPT, answer
 from tenant_ai.config import get_settings
 from tenant_ai.db import connect
-from tenant_ai.retrieve import Passage, retrieve
+from tenant_ai.retrieve import Passage, retrieve, retrieve_sections
 
 EVAL_DIR = Path(__file__).resolve().parent
 QUESTIONS = EVAL_DIR / "questions.jsonl"
@@ -169,16 +169,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", default=[get_settings().claude_model])
     parser.add_argument("--regrade", action="store_true", help="only re-grade cached answers")
+    parser.add_argument("--retrieval", choices=["sections", "chunks"], default="sections",
+                        help="sections = top whole sections (production); chunks = top 5 chunks (old)")
     args = parser.parse_args()
 
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     with connect() as conn:  # retrieval once, shared by every model, so only the model differs
-        retrieved = {q["id"]: retrieve(conn, q["question"]) for q in questions}
+        search = retrieve_sections if args.retrieval == "sections" else retrieve
+        retrieved = {q["id"]: search(conn, q["question"]) for q in questions}
 
     client = anthropic.Anthropic()
     results = [evaluate_model(m, questions, retrieved, client, args.regrade) for m in args.models]
 
-    print(f"\nAnswer quality on {len(questions)} questions "
+    print(f"\nAnswer quality on {len(questions)} questions, retrieval={args.retrieval} "
           f"({sum(q['answerable'] for q in questions)} answerable, {sum(not q['answerable'] for q in questions)} out of scope)\n")
     print(f"{'model':<20}{'facts':>7}{'complete':>10}{'cited':>7}{'declined':>10}{'clean':>7}{'$/q':>9}{'s/q':>6}")
     for r in results:
@@ -197,7 +200,7 @@ def main() -> None:
                     print(f"        unsupported: {claim}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    out = RESULTS_DIR / f"answers-{date.today().isoformat()}.json"
+    out = RESULTS_DIR / f"answers-{date.today().isoformat()}-{args.retrieval}.json"
     out.write_text(json.dumps(results, indent=2), encoding="utf-8")
     total = sum(r["summary"]["grading_cost"] for r in results)
     print(f"\nGrading cost ${total:.3f} · saved {out.relative_to(EVAL_DIR.parent)}")

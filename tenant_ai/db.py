@@ -23,6 +23,16 @@ CREATE TABLE IF NOT EXISTS chunks (
     tsv           tsvector GENERATED ALWAYS AS (to_tsvector('english', text)) STORED
 );
 
+-- Whole sections, looked up by id after chunk search (parent-document retrieval).
+CREATE TABLE IF NOT EXISTS sections (
+    id            text PRIMARY KEY,   -- "GOB:7-108"
+    law_id        text NOT NULL,
+    location_id   text NOT NULL,
+    section_title text NOT NULL,
+    url           text NOT NULL,
+    text          text NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (tsv);
 """

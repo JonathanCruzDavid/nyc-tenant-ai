@@ -8,8 +8,8 @@
 import argparse
 import json
 
-from .chunking import chunk_section
-from .config import CHUNKS_FILE, RAW_DIR, get_settings, require
+from .chunking import chunk_section, full_section
+from .config import CHUNKS_FILE, RAW_DIR, SECTIONS_FILE, get_settings, require
 from .nysenate import OpenLegClient, iter_sections
 from .sources import V1_SOURCES
 
@@ -41,7 +41,7 @@ def main() -> None:
             print(f"{law['lawId']:6} {law['name']}")
         return
 
-    chunks = []
+    chunks, sections = [], []
     for source in V1_SOURCES:
         tree = load_tree(client, source.law_id, args.refresh)
         law_name = tree["info"]["name"]
@@ -51,7 +51,10 @@ def main() -> None:
         for section, ancestors in kept:
             if section.get("repealed"):
                 continue
-            chunks.extend(chunk_section(source.law_id, law_name, section, ancestors))
+            section_chunks = chunk_section(source.law_id, law_name, section, ancestors)
+            chunks.extend(section_chunks)
+            if section_chunks:
+                sections.append(full_section(source.law_id, law_name, section, ancestors))
         print(f"{source.law_id} ({law_name}): {len(kept)} sections -> "
               f"{', '.join(s['locationId'] for s, _ in kept)}")
 
@@ -59,7 +62,10 @@ def main() -> None:
     with CHUNKS_FILE.open("w", encoding="utf-8") as f:
         for chunk in chunks:
             f.write(json.dumps(chunk.to_dict()) + "\n")
-    print(f"Wrote {len(chunks)} chunks to {CHUNKS_FILE.relative_to(CHUNKS_FILE.parent.parent)}")
+    with SECTIONS_FILE.open("w", encoding="utf-8") as f:
+        for section in sections:
+            f.write(json.dumps(section) + "\n")
+    print(f"Wrote {len(chunks)} chunks and {len(sections)} sections to {CHUNKS_FILE.parent.name}/")
 
 
 if __name__ == "__main__":

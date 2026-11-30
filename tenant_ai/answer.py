@@ -58,7 +58,9 @@ def _search_result(p: Passage) -> dict:
         "type": "search_result",
         "source": p.url,
         "title": f"{p.law_id} § {p.location_id}: {p.section_title}",
-        "content": [{"type": "text", "text": p.text}],
+        # One text block per paragraph/subdivision, so citations point at the exact
+        # subdivision rather than the whole section.
+        "content": [{"type": "text", "text": line} for line in p.text.split("\n") if line.strip()],
         "citations": {"enabled": True},
     }
 

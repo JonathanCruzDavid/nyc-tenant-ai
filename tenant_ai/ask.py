@@ -10,27 +10,27 @@ import textwrap
 import time
 
 from .db import connect
-from .retrieve import retrieve
+from .retrieve import retrieve, retrieve_sections
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("question")
-    parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--chunks", action="store_true", help="send top 5 chunks instead of whole sections (old mode)")
     parser.add_argument("--show-passages", action="store_true")
     parser.add_argument("--retrieve-only", action="store_true")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
     with connect() as conn:
-        passages = retrieve(conn, args.question, top_k=args.top_k)
+        passages = retrieve(conn, args.question) if args.chunks else retrieve_sections(conn, args.question)
     t_retrieve = time.perf_counter() - t0
 
     if args.show_passages or args.retrieve_only:
         print("\n── Retrieved passages ──")
         for i, p in enumerate(passages, 1):
             snippet = textwrap.shorten(p.text.split("\n\n", 1)[-1], 160)
-            print(f"{i}. [{p.score:+.2f}] {p.law_id} § {p.location_id}  {snippet}")
+            print(f"{i}. {p.law_id} § {p.location_id} ({len(p.text):,} chars)  {snippet}")
         if args.retrieve_only:
             print(f"\nretrieval {t_retrieve:.2f}s")
             return

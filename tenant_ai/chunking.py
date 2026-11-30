@@ -83,6 +83,21 @@ def citation_header(law_name: str, location_id: str, title: str, ancestors: list
     return " > ".join(trail) + "\n" + f"§ {location_id}. {title}".rstrip(".") + "."
 
 
+def full_section(law_id: str, law_name: str, section: dict, ancestors: list[dict] = ()) -> dict:
+    """The whole section as one record. Search finds chunks; Claude gets the whole section
+    the chunk came from, so a rule split across chunks (or just below the cutoff) isn't lost."""
+    loc = section["locationId"]
+    title = (section.get("title") or "").strip()
+    return {
+        "id": f"{law_id}:{loc}",
+        "law_id": law_id,
+        "location_id": loc,
+        "section_title": title,
+        "url": public_url(law_id, loc),
+        "text": citation_header(law_name, loc, title, ancestors) + "\n\n" + clean_text(section.get("text") or ""),
+    }
+
+
 def chunk_section(law_id: str, law_name: str, section: dict, ancestors: list[dict] = ()) -> list[Chunk]:
     body = clean_text(section.get("text") or "")
     if not body:
