@@ -49,6 +49,14 @@ def has_evidence(passages: list[tuple[str, str]], evidence: list[list[str]]) -> 
                for pid, text in passages for sec, phrase in evidence)
 
 
+def has_all_evidence(passages: list[tuple[str, str]], q: dict) -> bool:
+    """Strict: the main evidence AND every extra group (facts from other sections or other
+    parts of a long section) reached Claude. Added after the lenient metric scored
+    two-section questions as hits when only one section arrived."""
+    return has_evidence(passages, q["evidence"]) and all(
+        has_evidence(passages, group) for group in q.get("evidence_groups", []))
+
+
 def main() -> None:
     questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     answerable = [q for q in questions if q["answerable"]]
@@ -82,6 +90,7 @@ def main() -> None:
             for name, passages in sent.items():
                 row["setups"][name] = {
                     "answer": has_evidence(passages, q["evidence"]),
+                    "complete": has_all_evidence(passages, q),
                     "section@1": bool(passages) and section_of(passages[0][0]) in q["expected_sections"],
                     "chars": sum(len(t) for _, t in passages),
                     "sent": [pid for pid, _ in passages],
@@ -94,20 +103,21 @@ def main() -> None:
         cells = [row["setups"][name] for row in per_question]
         summary[name] = {
             "answer": sum(c["answer"] for c in cells) / len(cells),
+            "complete": sum(c["complete"] for c in cells) / len(cells),
             "section@1": sum(c["section@1"] for c in cells) / len(cells),
             "chars": sum(c["chars"] for c in cells) / len(cells),
         }
 
     print(f"\nRetrieval on {len(answerable)} answerable questions "
           f"(answer = the exact answering text reached Claude)\n")
-    print(f"{'setup':<17}{'answer':>8}{'section@1':>11}{'chars':>8}")
+    print(f"{'setup':<17}{'answer':>8}{'complete':>10}{'section@1':>11}{'chars':>8}")
     for name, m in summary.items():
-        print(f"{name:<17}{m['answer']:>8.0%}{m['section@1']:>11.0%}{m['chars']:>8,.0f}")
+        print(f"{name:<17}{m['answer']:>8.0%}{m['complete']:>10.0%}{m['section@1']:>11.0%}{m['chars']:>8,.0f}")
 
     production = "production"
-    misses = [row for row in per_question if not row["setups"][production]["answer"]]
+    misses = [row for row in per_question if not row["setups"][production]["complete"]]
     if misses:
-        print(f"\nAnswer text not sent to Claude with {production} (production):")
+        print(f"\nNot all needed text sent to Claude with {production}:")
         for row in misses:
             print(f"  {row['id']}  sent {row['setups'][production]['sent']}  {row['question']}")
 

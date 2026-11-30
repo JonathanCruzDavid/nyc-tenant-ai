@@ -325,3 +325,26 @@ Comparable to the previous run: the 40 questions from before went from 33/40 to 
 1. Make the retrieval metric require evidence for *each* needed section. That catches q29 and q35 types.
 2. Smarter trimming: keep chunks that are definitions or numbered conditions, or raise the trim threshold for sections like § 7-108, so q03 and q44 recover without giving back the packing gain.
 3. Then one batched Opus run, only for the questions whose passages change.
+
+### 2026-11-30: strict retrieval metric + section-local trimming
+
+**Strict metric.** `evidence_groups` (37 verified phrases on 26 questions) lists text that must *also* reach Claude when a question's facts sit in different sections, or in different parts of a long, trimmable section. `complete` = the main evidence **and** every group arrived. On the previous production setup it scored **87%, the same as the Opus answer eval, with the same 7 misses**. So the free retrieval metric now predicts answer completeness, and retrieval changes can be judged before paying for answers.
+
+**Trimming experiment** (`python -m eval.experiment_trimming`, free):
+
+| Variant (rewriting + packing) | Complete | Avg characters |
+|---|---|---|
+| Current: 4 ranked parts, budget 20K | 87% | 18,810 |
+| 6 ranked parts | 85% | 19,092 |
+| 4 ranked + 2 local | 88% | 19,006 |
+| 4 ranked + 3 local | 88% | 18,943 |
+| 3 ranked + 3 local | 87% | 18,874 |
+| Trim >8K, 4 ranked + 2 local | 87% | 18,873 |
+| **Budget 24K, 4 ranked + 2 local (adopted)** | **90%** | 21,801 |
+| Trim >12K (keep § 7-108 whole), budget 24K | 83% | 22,453 |
+
+"Local" = a vector search restricted to the section being trimmed, for the question and each rewrite. The global ranking keeps only each search's top 20 chunks, so a long section's relevant paragraph can be missing from it entirely. Adopted: fixes q03 (the trimming regression), q35, q37 and q43, for about 16% more input (~0.3¢ per live question on Opus).
+
+**Caveat:** the best of 8 variants was chosen on the same 52 questions, and the gaps between variants are 1–3 questions. Some of the gain may be fit to this set. Re-check once the test set grows.
+
+Still incomplete: q28, q29 (§ 211 not retrieved), q33, q37 (lenient hit, strict miss) and q44 (§ 27-2030's 78°F definition and opt-in date). The answer run that measures this setup is pending.

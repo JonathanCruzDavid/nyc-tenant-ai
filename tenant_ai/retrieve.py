@@ -83,12 +83,13 @@ def hybrid_ranking(conn: psycopg.Connection, query: str, rewrites: list[str] = (
 # order up to ~20K characters, trimming any section over 6K to its matching chunks. That fits
 # ~5-6 sections instead of 3 long ones for the same cost (answer coverage 85% -> 92%).
 MAX_SECTIONS = 6
-CHAR_BUDGET = 20_000
+CHAR_BUDGET = 24_000  # raised from 20K with local parts: eval/experiment_trimming.py
 
 
 def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = MAX_SECTIONS,
                       rewrites: list[str] = (), char_budget: int | None = CHAR_BUDGET,
-                      long_chars: int | None = None) -> list[Passage]:
+                      long_chars: int | None = None, max_parts: int | None = None,
+                      local_parts: int | None = None) -> list[Passage]:
     """Parent-document retrieval: rank chunks, then return the whole sections the top
     chunks belong to (best section first, no duplicates).
 
@@ -101,6 +102,8 @@ def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = 
     (up to `max_sections`), so several short sections can replace one long one.
     """
     long_chars = long_chars or MAX_SECTION_CHARS
+    max_parts = MAX_PARTS if max_parts is None else max_parts
+    local_parts = LOCAL_PARTS if local_parts is None else local_parts
     ranking = hybrid_ranking(conn, query, rewrites)
     section_ids: list[str] = []
     for chunk_id in ranking:
@@ -119,7 +122,7 @@ def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = 
         if p is None:
             continue
         if len(p.text) > long_chars:
-            p.text = _matching_parts(conn, p, ranking)
+            p.text = _matching_parts(conn, p, ranking, [query, *rewrites], max_parts, local_parts)
         if char_budget and passages and used + len(p.text) > char_budget:
             continue  # doesn't fit; a shorter, lower-ranked section still might
         passages.append(p)
@@ -132,12 +135,30 @@ def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = 
 # Long sections (rent stabilization § 26-511 is ~40K characters, about 10K tokens) are cut to the
 # section header plus only the chunks that matched, in document order.
 MAX_SECTION_CHARS = 6_000
-MAX_PARTS = 4
+MAX_PARTS = 4    # chunks taken from the global ranking
+LOCAL_PARTS = 2  # extra chunks found by searching inside the section (see _matching_parts)
 
 
-def _matching_parts(conn: psycopg.Connection, section: Passage, ranking: list[str]) -> str:
+def _matching_parts(conn: psycopg.Connection, section: Passage, ranking: list[str],
+                    queries: list[str], max_parts: int, local_parts: int) -> str:
+    """Header + the section's best chunks, in document order, with gaps marked.
+
+    The global ranking only keeps each search's top 20 chunks, so a long section's
+    relevant paragraph can be missing from it entirely. With local_parts > 0, each
+    query (question and rewrites) also runs a vector search restricted to this
+    section, and its best chunks are added.
+    """
     prefix = section.id + ":"
-    matched = [cid for cid in ranking if cid.startswith(prefix)][:MAX_PARTS]
+    matched = [cid for cid in ranking if cid.startswith(prefix)][:max_parts]
+    if local_parts:
+        local: list[str] = []
+        for q in queries:
+            rows = conn.execute(
+                "SELECT id FROM chunks WHERE id LIKE %s ORDER BY embedding <=> %s, id LIMIT %s",
+                (prefix + "%", embed_query(q), 2),
+            ).fetchall()
+            local += [r[0] for r in rows if r[0] not in matched and r[0] not in local]
+        matched += local[:local_parts]
     rows = conn.execute(
         "SELECT chunk_index, text FROM chunks WHERE id = ANY(%s) ORDER BY chunk_index", (matched,)
     ).fetchall()
