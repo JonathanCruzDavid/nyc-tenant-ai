@@ -67,6 +67,31 @@ def test_header_includes_article_and_title_breadcrumb():
     )
 
 
+def test_city_text_unwraps_page_width_lines_but_keeps_indented_subdivisions():
+    from tenant_ai.nyc_code import clean_city_text
+    raw = ("   a.   During the period from October first, heat shall be furnished in every portion used for living\n"
+           "purposes:\n"
+           "      (1)   between six a.m. and ten p.m., at least sixty-eight degrees; and\n"
+           "(Am. L.L. 2017/086, 5/30/2017, eff. 10/1/2017)\n")
+    assert clean_city_text(raw) == (
+        "a. During the period from October first, heat shall be furnished in every portion used for living purposes:\n"
+        "(1) between six a.m. and ten p.m., at least sixty-eight degrees; and\n"
+        "(Am. L.L. 2017/086, 5/30/2017, eff. 10/1/2017)"
+    )
+
+
+def test_city_header_and_url():
+    from tenant_ai.sources import NYC_SECTIONS, public_url
+    chunk = chunk_section("NYC", "New York City Administrative Code",
+                          section("27-2029", "a. Heat.", title="Minimum temperature to be maintained."),
+                          [{"docType": "Title", "docLevelId": "27", "title": "Construction and Maintenance"}],
+                          precleaned=True)[0]
+    assert chunk.text.startswith("New York City Administrative Code > Title 27: Construction and Maintenance\n"
+                                 "§ 27-2029. Minimum temperature to be maintained.")
+    assert public_url("NYC", "27-2029").endswith("#27-2029")
+    assert NYC_SECTIONS.match("27-2029") and NYC_SECTIONS.match("20-699.21") and not NYC_SECTIONS.match("27-2004")
+
+
 def test_source_patterns():
     gob, rpp, rpa = SOURCES
     assert gob.sections.match("7-108") and not gob.sections.match("7-201")

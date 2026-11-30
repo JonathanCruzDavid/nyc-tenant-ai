@@ -101,9 +101,9 @@ def cache_key(model: str, question: str, passages: list[Passage]) -> str:
     return hashlib.sha256(material.encode()).hexdigest()[:16]
 
 
-def section_from_url(url: str) -> str:
-    law_id, location_id = url.rstrip("/").split("/")[-2:]  # .../laws/GOB/7-108
-    return f"{law_id}:{location_id}"
+def section_from_url(url: str, passages: list[Passage]) -> str:
+    """Citations carry the passage's url; map it back to the section id ("GOB:7-108", "NYC:27-2029")."""
+    return next((p.id for p in passages if p.url == url), url)
 
 
 def grade(client: anthropic.Anthropic, q: dict, passages: list[Passage], answer_text: str,
@@ -183,7 +183,7 @@ def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[
             g, grade_cost = grade(client, q, passages, cached["answer"]["text"], grader)
             if not fresh_grades:
                 grade_cache[gkey] = g.model_dump()
-        cited = {section_from_url(c["url"]) for c in cached["answer"]["citations"]}
+        cited = {section_from_url(c["url"], passages) for c in cached["answer"]["citations"]}
         return {
             "id": q["id"], "question": q["question"], "answerable": q["answerable"],
             "answer": cached["answer"]["text"], "cited_sections": sorted(cited),

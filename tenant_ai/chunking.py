@@ -77,13 +77,16 @@ def citation_header(law_name: str, location_id: str, title: str, ancestors: list
     The article/title breadcrumb matters: some sections (like 7-109) never say
     "deposit" themselves and are only findable through what they sit under.
     """
-    trail = [f"New York {law_name} Law"] + [
+    # State laws are named like "General Obligations"; the city code is passed in full.
+    label = law_name if law_name.endswith("Code") else f"New York {law_name} Law"
+    trail = [label] + [
         f"{a['docType'].title()} {a['docLevelId']}: {a['title'].strip()}" for a in ancestors
     ]
     return " > ".join(trail) + "\n" + f"§ {location_id}. {title}".rstrip(".") + "."
 
 
-def full_section(law_id: str, law_name: str, section: dict, ancestors: list[dict] = ()) -> dict:
+def full_section(law_id: str, law_name: str, section: dict, ancestors: list[dict] = (),
+                 precleaned: bool = False) -> dict:
     """The whole section as one record. Search finds chunks; Claude gets the whole section
     the chunk came from, so a rule split across chunks (or just below the cutoff) isn't lost."""
     loc = section["locationId"]
@@ -94,12 +97,15 @@ def full_section(law_id: str, law_name: str, section: dict, ancestors: list[dict
         "location_id": loc,
         "section_title": title,
         "url": public_url(law_id, loc),
-        "text": citation_header(law_name, loc, title, ancestors) + "\n\n" + clean_text(section.get("text") or ""),
+        "text": citation_header(law_name, loc, title, ancestors) + "\n\n"
+                + ((section.get("text") or "").strip() if precleaned else clean_text(section.get("text") or "")),
     }
 
 
-def chunk_section(law_id: str, law_name: str, section: dict, ancestors: list[dict] = ()) -> list[Chunk]:
-    body = clean_text(section.get("text") or "")
+def chunk_section(law_id: str, law_name: str, section: dict, ancestors: list[dict] = (),
+                  precleaned: bool = False) -> list[Chunk]:
+    """precleaned=True for text already normalized by its own parser (the NYC code)."""
+    body = (section.get("text") or "").strip() if precleaned else clean_text(section.get("text") or "")
     if not body:
         return []
     loc = section["locationId"]

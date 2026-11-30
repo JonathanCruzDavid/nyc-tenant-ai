@@ -248,3 +248,35 @@ Bigger models put the right section on top more often, but they don't get more a
 1. Retrieval for the five misses. They're all "right section ranks 4th or lower" cases, and the hits from the big sections (227-C, 216, 7-108) crowd them out. Try ranking sections by how many top chunks they have rather than by their single best chunk, or allow a 4th section only when it scores close to the 3rd.
 2. Make the evidence metric require every needed section.
 3. Grader spot-check (human), still pending.
+
+### 2026-11-30: NYC Administrative Code added (v3 corpus: 88 sections, 322 chunks)
+
+**Source:** PDF export of the full NYC Administrative Code from amlegal, downloaded by hand: 3,655 pages, current through Local Law 2026/171 (Nov 21, 2026). The first download was the City *Charter* (bulk XML), which has no tenant law. Checked and rejected; nothing ingested. `tenant_ai/nyc_code.py` extracts the text once into `data/raw/` and splits it at `§` headings, tracking Title > Chapter > Subchapter.
+
+**Parser checks:** read § 27-2029 (heat) and § 20-699.21 (FARE Act) in full against the PDF. Two fixes:
+- **Line wrapping.** Indented lines start subdivisions; unindented lines are page-width wraps and get joined.
+- **Missing sections.** Some headings sat mid-line after an editor's note, or carried a trailing period (`§ 27-2017.3.`). That merged 33 sections into their neighbors, including § 27-2017.3 (visible mold). Ingest also refuses duplicate section numbers among the kept sections.
+
+**Indexed (45 sections):**
+- Housing Maintenance Code: owner and tenant duties, access, pets, painting, mold and pests, bedbug history, water, heat, hot water, cooling (2030), locks, window guards, smoke and CO detectors
+- Rent Stabilization Law §§ 26-501 to 26-517
+- NYC unlawful eviction §§ 26-521 to 26-523
+- FARE Act broker fees §§ 20-699.20 to 20-699.24
+
+City citations link to the amlegal code with the section as a fragment, because the PDF has no per-section URLs.
+
+**Long sections:** sections over 12K characters (§ 26-511 at 41K, § 27-2030, § 227-C) now send Claude the header plus the up-to-4 matching chunks, in document order and marked "[...]", instead of the whole section. This stops one section from costing ~10K tokens.
+
+**Test set: 45 → 56 questions** (52 answerable, 4 out of scope). u01, u02, u05 and u08 became answerable as q41–q44 (broker fees, rent-stabilized increases, heat, air conditioning). Added q45–q52 (hot water, painting, pets, window guards, repairs, rent-stabilized service cuts, bedbug history, rent history). New out-of-scope questions: u09 washing machine, u10 parking, u11 rent-*controlled* increases. q24, q27 and q33 now also accept the matching city sections. All 15 new or changed evidence phrases were verified.
+
+**Retrieval (production: top 3 sections + rewriting), free:**
+
+| Questions | Answer text reached Claude |
+|---|---|
+| 40 previous answerable, state law only | 88% |
+| Same 40, with city law competing | 82% before the new keys; q27 now fixed by city § 26-521 |
+| **All 52** | **85%** (10 of 12 new city questions hit) |
+
+Misses: q20, q24, q28, q29, q33, q37, q43 (pulls § 26-511 instead of § 26-510), and q52 (pulls registration § 26-516/517 instead of § 27-2005).
+
+**Paid answer run deferred on purpose.** The dry run shows 37 new answers for about $2.29. The next step, fixing these retrieval misses, will change the passages for many of the same questions, so running now would mean paying twice.

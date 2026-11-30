@@ -11,7 +11,8 @@ import json
 from .chunking import chunk_section, full_section
 from .config import CHUNKS_FILE, RAW_DIR, SECTIONS_FILE, get_settings, require
 from .nysenate import OpenLegClient, iter_sections
-from .sources import SOURCES
+from .nyc_code import TEXT_FILE as CITY_TEXT_FILE, clean_city_text, iter_city_sections
+from .sources import NYC_LAW_ID, NYC_LAW_NAME, NYC_SECTIONS, SOURCES
 
 
 def load_tree(client: OpenLegClient | None, law_id: str, refresh: bool) -> dict:
@@ -25,6 +26,30 @@ def load_tree(client: OpenLegClient | None, law_id: str, refresh: bool) -> dict:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(tree), encoding="utf-8")
     return tree
+
+
+def ingest_city() -> tuple[list, list]:
+    """NYC Administrative Code sections listed in sources.NYC_SECTIONS (from the PDF text)."""
+    if not CITY_TEXT_FILE.exists():
+        print("NYC code: skipped (no extracted text; see tenant_ai/nyc_code.py)")
+        return [], []
+    found = [s for s in iter_city_sections()
+             if NYC_SECTIONS.match(s.number) and "[Repealed]" not in s.title and s.text.strip()]
+    numbers = [s.number for s in found]
+    dupes = {n for n in numbers if numbers.count(n) > 1}
+    if dupes:
+        raise SystemExit(f"NYC code: section numbers appear twice, check the parser: {sorted(dupes)}")
+    chunks, sections = [], []
+    for s in found:
+        # "Title 27: Construction and Maintenance" -> breadcrumb entry like the state laws'
+        ancestors = [dict(zip(("docType", "docLevelId", "title"),
+                              (a.split(" ", 1)[0], a.split(" ", 1)[1].split(":", 1)[0], a.split(": ", 1)[1])))
+                     for a in s.ancestors]
+        record = {"locationId": s.number, "title": s.title, "text": clean_city_text(s.text), "activeDate": None}
+        chunks += chunk_section(NYC_LAW_ID, NYC_LAW_NAME, record, ancestors, precleaned=True)
+        sections.append(full_section(NYC_LAW_ID, NYC_LAW_NAME, record, ancestors, precleaned=True))
+    print(f"NYC ({NYC_LAW_NAME}): {len(found)} sections -> {', '.join(numbers)}")
+    return chunks, sections
 
 
 def main() -> None:
@@ -57,6 +82,10 @@ def main() -> None:
                 sections.append(full_section(source.law_id, law_name, section, ancestors))
         print(f"{source.law_id} ({law_name}): {len(kept)} sections -> "
               f"{', '.join(s['locationId'] for s, _ in kept)}")
+
+    city_chunks, city_sections = ingest_city()
+    chunks += city_chunks
+    sections += city_sections
 
     CHUNKS_FILE.parent.mkdir(parents=True, exist_ok=True)
     with CHUNKS_FILE.open("w", encoding="utf-8") as f:

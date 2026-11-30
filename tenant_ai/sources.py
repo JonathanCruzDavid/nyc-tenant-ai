@@ -42,11 +42,25 @@ SOURCES = [
     ),
 ]
 
-# NOT YET INDEXED: NYC local law (Housing Maintenance Code: heat, repairs; FARE Act: broker fees;
-# NYC Rent Stabilization Law). It isn't in the state API, and codelibrary.amlegal.com refuses
-# automated downloads (HTTP 403). Its bulk XML can be downloaded in a browser and ingested from file.
+# NYC local law: the Administrative Code isn't in the state API, and codelibrary.amlegal.com
+# refuses automated downloads, so it comes from a PDF export downloaded by hand
+# (see tenant_ai/nyc_code.py). Sections kept, by number:
+NYC_LAW_ID = "NYC"
+NYC_LAW_NAME = "New York City Administrative Code"
+NYC_SECTIONS = re.compile(
+    r"^(27-200[5-8]|27-2009\.1|27-2013"            # HMC: owner/tenant duties, access, pets, painting
+    r"|27-2017(\.1|\.2|\.3|\.5)?|27-2018\.[12]"      # HMC: mold and pests (indoor allergens, visible mold), bedbugs
+    r"|27-202[4-9]|27-203[01]"                       # HMC: water, heat (required, minimum temperatures), cooling, hot water
+    r"|27-2041|27-2043(\.1)?|27-2045"                # HMC: peepholes, locks, window guards, smoke and CO detectors
+    r"|26-50[1-4]|26-51[0-7]|26-511\.1"              # Rent Stabilization Law
+    r"|26-52[1-3]"                                   # NYC unlawful eviction (lockouts)
+    r"|20-699\.2[0-4])$"                             # FARE Act: broker fees
+)
 
 
 def public_url(law_id: str, location_id: str) -> str:
-    """Human-readable page for a section, used as the citation link."""
+    """Human-readable page for a section, used as the citation link (and as a unique source id)."""
+    if law_id == NYC_LAW_ID:
+        # The PDF export has no per-section links; point to the code with the section as a fragment.
+        return f"https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/#{location_id}"
     return f"https://www.nysenate.gov/legislation/laws/{law_id}/{location_id}"

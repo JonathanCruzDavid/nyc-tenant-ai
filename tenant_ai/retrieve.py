@@ -91,8 +91,9 @@ def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = 
     answers it is often a neighbor of the best-matching chunk in the same section,
     so Claude gets the whole section.
     """
+    ranking = hybrid_ranking(conn, query, rewrites)
     section_ids: list[str] = []
-    for chunk_id in hybrid_ranking(conn, query, rewrites):
+    for chunk_id in ranking:
         section_id = chunk_id.rsplit(":", 1)[0]
         if section_id not in section_ids:
             section_ids.append(section_id)
@@ -103,7 +104,33 @@ def retrieve_sections(conn: psycopg.Connection, query: str, max_sections: int = 
         (section_ids,),
     ).fetchall()
     by_id = {r[0]: Passage(*r) for r in rows}
-    return [by_id[i] for i in section_ids if i in by_id]
+    passages = [by_id[i] for i in section_ids if i in by_id]
+    for p in passages:
+        if len(p.text) > MAX_SECTION_CHARS:
+            p.text = _matching_parts(conn, p, ranking)
+    return passages
+
+
+# A few sections are very long (rent stabilization § 26-511 is ~40K characters, about 10K tokens).
+# For those, Claude gets the section header plus only the chunks that matched, in document order.
+MAX_SECTION_CHARS = 12_000
+MAX_PARTS = 4
+
+
+def _matching_parts(conn: psycopg.Connection, section: Passage, ranking: list[str]) -> str:
+    prefix = section.id + ":"
+    matched = [cid for cid in ranking if cid.startswith(prefix)][:MAX_PARTS]
+    rows = conn.execute(
+        "SELECT chunk_index, text FROM chunks WHERE id = ANY(%s) ORDER BY chunk_index", (matched,)
+    ).fetchall()
+    header = section.text.split("\n\n", 1)[0]
+    parts, last = [], None
+    for index, text in rows:
+        if last is not None and index != last + 1:
+            parts.append("[...]")  # mark skipped text so Claude doesn't assume it saw everything
+        parts.append(text.split("\n\n", 1)[1])
+        last = index
+    return header + "\n\n" + "\n".join(parts) + "\n[... rest of section omitted ...]"
 
 
 # Off by default: on the eval set, every cross-encoder we tried (MiniLM-L6, bge-reranker-base,
