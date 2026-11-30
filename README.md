@@ -1,0 +1,29 @@
+# NYC Tenant AI
+
+Ask questions about your rights as a New York City renter and get answers from the actual text of New York law, with a citation for every claim.
+
+> Legal information, not legal advice.
+
+**Status:** v1, covering security deposits from the command line. See [PLAN.md](PLAN.md) for the architecture, the reasons behind each choice, and the roadmap.
+
+## How it works
+1. **Ingest:** pulls statute sections from the NY Senate Open Legislation API and splits them into chunks that each carry their own citation.
+2. **Index:** embeds the chunks with a local model (`bge-small-en-v1.5`) and stores them in Postgres with pgvector plus a full-text index.
+3. **Retrieve:** runs keyword and vector search, merges the results with Reciprocal Rank Fusion, and reranks the top candidates with a cross-encoder.
+4. **Answer:** Claude answers using only the retrieved passages and returns citations through the API.
+
+## Setup (Windows PowerShell)
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env   # then fill in the three keys
+```
+
+## Run
+```powershell
+python -m tenant_ai.ingest     # download statutes -> data/chunks.jsonl
+python -m tenant_ai.index      # embed + load into Postgres
+python -m tenant_ai.ask "Can my landlord keep my deposit for normal wear and tear?" --show-passages
+pytest                         # offline tests
+```
