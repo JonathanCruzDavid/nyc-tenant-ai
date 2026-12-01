@@ -31,6 +31,7 @@ import anthropic
 from pydantic import BaseModel
 
 from eval.questions import load_questions
+from eval.stats import fmt
 from eval.batch import batch_answers
 from eval.rewrites import cached_rewrites
 from tenant_ai.answer import PRICES, SYSTEM_PROMPT, answer
@@ -220,6 +221,9 @@ def evaluate_model(model: str, questions: list[dict], retrieved: dict[str, list[
         "summary": {
             "facts": sum(fact_share) / len(ans),
             "complete": sum(s == 1 for s in fact_share) / len(ans),
+            "counts": {"complete": sum(s == 1 for s in fact_share), "answerable": len(ans),
+                       "declined": sum(r["grade"]["declined"] for r in oos), "out_of_scope": len(oos),
+                       "clean": sum(not r["grade"]["unsupported_claims"] for r in rows), "all": len(rows)},
             "cited": sum(r["cited_expected"] for r in ans) / len(ans),
             "declined": sum(r["grade"]["declined"] for r in oos) / len(oos),
             "clean": sum(not r["grade"]["unsupported_claims"] for r in rows) / len(rows),
@@ -281,6 +285,13 @@ def main() -> None:
         s = r["summary"]
         print(f"{r['model']:<20}{s['facts']:>7.0%}{s['complete']:>10.0%}{s['cited']:>7.0%}"
               f"{s['declined']:>10.0%}{s['clean']:>7.0%}{s['cost_per_q']:>9.4f}{s['secs_per_q']:>6.1f}")
+
+    print("\nWith counts and 95% Wilson intervals (one question is several points at this size):")
+    for r in results:
+        c = r["summary"]["counts"]
+        print(f"  {r['model']}: all facts {fmt(c['complete'], c['answerable'])}; "
+              f"declined {fmt(c['declined'], c['out_of_scope'])}; "
+              f"no unsupported claims {fmt(c['clean'], c['all'])} (all questions)")
 
     for r in results:
         problems = [row for row in r["questions"] if row["grade"]["notes"].strip().lower() != "ok"

@@ -410,3 +410,23 @@ Statute text itself isn't copyrightable (*Georgia v. Public.Resource.Org*, 2020)
 | Errors after a model call were settled at $0 | Errors settle at the reserved worst case | Test |
 
 **Still for the owner (before launch):** set a monthly spend limit on the Anthropic account; create a production-only API key; rotate the Neon password and Anthropic key that were shared in chat; create Cloudflare Turnstile keys. The terms page now describes the cache and Turnstile.
+
+### 2026-11-30: independent reviews, fixes, and the measured public version
+
+Four independent reviews ran in parallel: hiring manager, senior engineer, RAG evaluation, and security. Code and security fixes are in commit "Fix review findings". The most important was a **spend-cap bypass**: a client disconnecting mid-answer refunded the whole reservation. After the fix, a live test of a dropped request recorded $0.12, not $0.
+
+**Evaluation reviewer's main points, and what changed:**
+- The headline mixed city-law questions into a state-only product, and "75% → 90%" compared different test sets, corpora and grader versions. → The README now reports the **measured public version** with Wilson intervals, plus one like-for-like series.
+- "Retrieval matched answers 52/52" was partly by construction, because the evidence groups were added after the misses were seen. → Re-tested with labels fixed *before* the run (below).
+- Everything was tuned on the same questions. → Held-out protocol added (`eval/holdout/README.md`); it needs outside questions.
+
+**Public version, measured** (state law only, current system prompt; Opus 5.5 via Batch API, $1.42 answers + $0.09 grading):
+
+| | Count | 95% Wilson |
+|---|---|---|
+| All key facts (answerable) | 36/40 = 90% | 77–96% |
+| Original 24 questions | 24/24 | 86–100% |
+| Declined out-of-scope | 4/4 | 51–100% |
+| No unsupported claims (all 44) | 39/44 = 89% | 76–95% |
+
+The strict retrieval metric agreed with answer completeness on **40/40**, with labels fixed before this run. Misses: q28, q29, q33, q37, all retrieval. The remaining unsupported-claim flags are mostly inferences: "a mold complaint to the city fits this", or "two separate written notices are required" for q35, which is arguably correct.

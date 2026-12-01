@@ -6,23 +6,29 @@ Ask questions about your rights as a New York City renter and get answers from t
 
 ## Results
 
-Measured on 56 test questions (52 answerable, 4 out of scope) with state and city law indexed. The public version uses **state law only** (see Coverage). On the 40 state-law questions, the retrieval check, which matched answer completeness on 52/52 questions, scores 90% (36/40). Each question's expected facts and evidence phrases were checked against the statute text. Answers are graded by an LLM grader (Claude Haiku 5.5). On fact checks it agrees with itself 99% of the time across repeated runs. In an audit of 88 of its verdicts, each checked against the statute text, it got all 16 fact verdicts right and 85/88 overall ([review](eval/review/grader-check.md)). That audit was model-assisted (Claude Opus 5.5); a human review is pending.
+Measured on the **public version** (42 sections of New York State law): 40 answerable questions plus 4 that the covered laws don't answer.
 
-| | |
+| Measure | Result (95% Wilson interval) |
 |---|---|
-| Answers with every key fact correct | **90%** (47/52). The first version scored 75% on the original 24 questions |
-| Out-of-scope questions correctly declined | **4/4**, no invented rules |
-| Answers with no unsupported legal claims | **93%** |
-| Needed statute text reached the model | **90%** (a free retrieval metric that matched answer completeness on 52/52 questions) |
-| Cost per question | ~6.5¢ (Claude Opus 5.5); evaluation runs use the Batch API at half price |
+| Answers containing every expected key fact | **36/40 = 90%** (77–96%) |
+| Out-of-scope questions correctly declined | **4/4** (51–100%), with no invented rules |
+| Answers with no unsupported legal claims | **39/44 = 89%** (76–95%) |
+| Cost per question | ~6.5¢ live (Claude Opus 5.5); evals run on the Batch API at half price |
 
-Every experiment, including the ones that didn't work, is logged with numbers in [PLAN.md](PLAN.md#results-log). Highlights:
-- **Hybrid search beat vector-only** by 13 points on getting the top result right.
-- **Cross-encoder rerankers hurt** on statute text, so reranking is off.
-- **Larger embedding models didn't help** (3 compared), so the 67 MB model stays, which matters for cheap hosting.
-- **Sending whole statute sections instead of chunks** raised answer completeness from 75% to 96% on the first test set.
-- **Query rewriting** into statutory vocabulary is worth +18 points of retrieval coverage.
-- **Packing sections by a character budget,** with a search inside long sections, adds a further +5 points at about the same cost.
+**How to read these numbers:**
+- **This is a development set.** The same questions were used to tune retrieval and the grader, so the numbers are likely optimistic. A held-out set of outside questions, run once against a frozen version, is in progress ([protocol](eval/holdout/README.md)).
+- **How questions were checked:** each question's expected facts and evidence phrases were checked against the statute text by the author.
+- **Who grades the answers:** an LLM grader (Claude Haiku 5.5). On fact checks it agrees with itself 99% of the time across repeated runs. A model-assisted audit of 88 of its verdicts found 85 correct, including all 16 fact verdicts ([review](eval/review/grader-check.md)). A human audit is pending.
+- **All four misses are retrieval misses.** In each one, the relevant section never reached the model. A free retrieval check ("did every needed piece of statute text arrive?") agreed with the paid answer grades on all 40 questions, and its labels were fixed before that run. So retrieval changes can be screened at no cost before paying for answers.
+
+**Like-for-like progress** on the original 24 questions: **18/24 → 24/24** fully correct, from the first version (top-5 chunks) to the current pipeline. The grader prompt was also revised in between, so treat this as indicative.
+
+Every experiment, including the ones that didn't help, is logged with counts in [PLAN.md](PLAN.md#results-log). Sample sizes are small (one question = 2.5–4 points), so these are directional:
+- **Hybrid search vs vector-only:** top result from the right section 17/24 vs 14/24 (9-section corpus).
+- **Cross-encoder rerankers:** all three tested scored at or below plain hybrid on statute text, so reranking is off.
+- **Larger embedding models:** none of the 3 compared delivered more answer text than the 67 MB model, which matters for cheap hosting.
+- **Whole sections instead of chunks:** answer text reached the model for 23/24 vs 19/24 questions.
+- **Query rewriting into statutory vocabulary:** retrieval coverage on 40 questions went from 28/40 to 35/40.
 
 ## Coverage
 

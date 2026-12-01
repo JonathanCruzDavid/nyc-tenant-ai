@@ -1,0 +1,3 @@
+# One question per line, in the asker's own words (typos and slang are fine).
+# Collect these from people other than the project author before looking at any system output.
+# Lines starting with # are ignored.
