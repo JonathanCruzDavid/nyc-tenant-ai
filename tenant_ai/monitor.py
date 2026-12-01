@@ -8,7 +8,9 @@ visitor gets the same code all day, so "one visitor sent 40 requests" is visible
 code can't be turned back into the IP (a plain hash could: there are only ~4 billion IPv4
 addresses to try), and codes don't link a visitor across days.
 
-Alerts (optional): a push notification through ntfy.sh to the owner's phone. They carry the
+Alerts (optional): a push notification through ntfy.sh to the owner's phone. Send them with an
+ntfy access token (NTFY_TOKEN): without one, ntfy counts messages per IP address, and on a host with
+shared outgoing IPs (Render's free plan) other people's apps use up that quota first. They carry the
 outcome, cost and the day's spend, never the question. Capped per day so a bot attack can't
 flood the phone; the "daily budget used up" alert is sent once a day regardless of the cap.
 """
@@ -106,8 +108,9 @@ class DbRequestLog:
 class Notifier:
     """Push alerts through ntfy.sh. Off when no topic is set. Sending never blocks or breaks a request."""
 
-    def __init__(self, topic: str = "", daily_cap: int = 20, server: str = "https://ntfy.sh"):
+    def __init__(self, topic: str = "", daily_cap: int = 20, server: str = "https://ntfy.sh", token: str = ""):
         self.topic, self.daily_cap, self.server = topic, daily_cap, server.rstrip("/")
+        self._auth = {"Authorization": f"Bearer {token}"} if token else {}
         self._day, self._sent, self._budget_alerted = _today(), 0, False
         self._lock = threading.Lock()
         self._pool = ThreadPoolExecutor(1) if topic else None  # one sender: alerts can't pile up threads
@@ -152,7 +155,7 @@ class Notifier:
         def post() -> None:
             try:
                 r = requests.post(f"{self.server}/{self.topic}", data=message().encode(), timeout=5,
-                                  headers={"Title": title, "Priority": priority, "Tags": "house"})
+                                  headers={"Title": title, "Priority": priority, "Tags": "house", **self._auth})
                 if r.status_code >= 300:
                     log.warning("alert not sent: ntfy answered HTTP %s %s", r.status_code, r.text[:200])
             except Exception:

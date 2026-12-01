@@ -25,6 +25,8 @@ services:
         generateValue: true # Render makes a random secret: visitor codes in ask_log can't be reversed
       - key: NTFY_TOPIC
         sync: false         # optional: secret-ish ntfy.sh topic for phone alerts (unset = no alerts)
+      - key: NTFY_TOKEN
+        sync: false         # ntfy.sh access token, so alerts use your account's quota, not Render's shared IP
       - key: ALLOWED_ORIGINS
         sync: false         # the Vercel URL, e.g. https://nyc-tenant-ai.vercel.app
       - key: TURNSTILE_HOSTNAMES

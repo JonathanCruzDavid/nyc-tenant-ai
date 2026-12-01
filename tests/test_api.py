@@ -343,3 +343,14 @@ def test_rejected_alert_is_logged(monkeypatch, caplog):
     n.budget_used_up(0.5)
     n._pool.shutdown(wait=True)
     assert "HTTP 429" in caplog.text
+
+
+def test_alerts_send_the_ntfy_token_when_set(monkeypatch):
+    seen = []
+    monkeypatch.setattr(monitor.requests, "post", lambda url, data, timeout, headers:
+                        seen.append(headers.get("Authorization")) or SimpleNamespace(status_code=200, text=""))
+    for token in ("tk_example", ""):
+        n = monitor.Notifier("my-topic", token=token)
+        n.budget_used_up(0.5)
+        n._pool.shutdown(wait=True)
+    assert seen == ["Bearer tk_example", None]
