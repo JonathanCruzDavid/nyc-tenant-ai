@@ -151,8 +151,10 @@ class Notifier:
     def _send(self, title: str, message, priority: str) -> None:
         def post() -> None:
             try:
-                requests.post(f"{self.server}/{self.topic}", data=message().encode(), timeout=5,
-                              headers={"Title": title, "Priority": priority, "Tags": "house"})
+                r = requests.post(f"{self.server}/{self.topic}", data=message().encode(), timeout=5,
+                                  headers={"Title": title, "Priority": priority, "Tags": "house"})
+                if r.status_code >= 300:
+                    log.warning("alert not sent: ntfy answered HTTP %s %s", r.status_code, r.text[:200])
             except Exception:
                 log.warning("alert not sent", exc_info=True)
         self._pool.submit(post)

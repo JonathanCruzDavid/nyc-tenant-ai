@@ -48,12 +48,17 @@ def connect() -> psycopg.Connection:
 
 def make_pool(min_size: int = 1, max_size: int = 5):
     """Connection pool for the web API: reuses TLS connections to Neon instead of opening
-    several per question."""
+    several per question.
+
+    `check` tests each connection before handing it out (a quick round trip). Neon closes idle
+    connections and suspends its compute when idle, so without it the first visitor after a quiet
+    spell could get a dead connection and a 503."""
     from psycopg_pool import ConnectionPool
 
     url = require(get_settings().database_url, "DATABASE_URL")
     return ConnectionPool(url, min_size=min_size, max_size=max_size, open=True,
-                          kwargs={"autocommit": True}, configure=register_vector)
+                          kwargs={"autocommit": True}, configure=register_vector,
+                          check=ConnectionPool.check_connection)
 
 
 def create_schema(conn: psycopg.Connection) -> None:

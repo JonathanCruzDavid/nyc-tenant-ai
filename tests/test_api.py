@@ -323,7 +323,8 @@ def test_visitor_code_is_stable_per_day_and_not_the_ip():
 def test_alerts_are_capped_per_day_and_budget_alert_sent_once(monkeypatch):
     sent = []
     monkeypatch.setattr(monitor.requests, "post",
-                        lambda url, data, timeout, headers: sent.append((url, headers["Title"], data.decode())))
+                        lambda url, data, timeout, headers: sent.append((url, headers["Title"], data.decode()))
+                        or SimpleNamespace(status_code=200, text=""))
     n = monitor.Notifier("my-topic", daily_cap=2)
     results = [n.question("answered", 0.065, lambda: 0.3, 0.5, "abcdef123") for _ in range(3)]
     assert results == [True, True, False]
@@ -333,3 +334,12 @@ def test_alerts_are_capped_per_day_and_budget_alert_sent_once(monkeypatch):
     assert "6.5¢" in sent[0][2] and "$0.30 of $0.50" in sent[0][2] and "abcdef" in sent[0][2]
     assert "limit reached" in sent[1][2]
     assert monitor.Notifier("").question("answered", 0.1, lambda: 0, 0.5, "x") is False  # off without a topic
+
+
+def test_rejected_alert_is_logged(monkeypatch, caplog):
+    monkeypatch.setattr(monitor.requests, "post",
+                        lambda url, data, timeout, headers: SimpleNamespace(status_code=429, text="limit"))
+    n = monitor.Notifier("my-topic")
+    n.budget_used_up(0.5)
+    n._pool.shutdown(wait=True)
+    assert "HTTP 429" in caplog.text

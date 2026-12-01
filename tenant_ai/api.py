@@ -111,6 +111,7 @@ async def lifespan(_: FastAPI):
         db_pool = make_pool()
         spend_guard = DbSpendGuard(DAILY_BUDGET_USD, db_pool.connection)  # survives restarts
         request_log = DbRequestLog(db_pool.connection)
+    log.info("phone alerts: %s", f"on, up to {ALERTS_PER_DAY}/day" if NTFY_TOPIC else "off (NTFY_TOPIC not set)")
     if not monitor.IP_HASH_SECRET_SET:
         log.warning("IP_HASH_SECRET is not set: visitor codes in ask_log change whenever the server restarts")
     embed_query("warm up")  # load the embedding model at startup, not on the first visitor's question
