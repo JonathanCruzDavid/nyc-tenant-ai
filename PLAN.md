@@ -390,3 +390,23 @@ Checked the reuse terms of every source:
 Statute text itself isn't copyrightable (*Georgia v. Public.Resource.Org*, 2020), but the publishers' terms of use are contracts covering use of their sites. **Decision:** the public version indexes state law only (`INCLUDE_CITY_LAW=false`, default). City law isn't ingested or stored in the production database. Next step: ask the NYC Law Department or ICC for permission.
 
 **State-only retrieval** (40 questions; the 12 city-only questions are skipped by `eval/questions.py`): strict `complete` **90% (36/40)**, `answer` 92%. Misses: q28, q29, q33, q37 (known deep misses). No paid answer run: answers on these 40 questions were measured at 36/40 complete in the previous run, and the strict retrieval metric (which matched answers 52/52) predicts the same here.
+
+### 2026-11-30: security review and abuse protections
+
+**Threats researched:** OWASP LLM10 *Unbounded Consumption* ("denial of wallet"), "inference theft" (using a public chatbot as a free model), X-Forwarded-For spoofing to bypass per-IP rate limits (e.g. CVE-2025-59152), IP-rotating bots, output-length amplification, and leaked keys (LLMjacking).
+
+**Audit findings → fixes:**
+
+| Finding | Fix | Verified |
+|---|---|---|
+| Rate limit keyed on the *leftmost* X-Forwarded-For entry, which the client controls, so a forged header gave unlimited requests | `client_ip()` trusts only the entry added by the configured number of proxies (`TRUSTED_PROXY_HOPS`) | Unit test: forged leftmost IPs still hit the limit. **After deploying, confirm Render's header behavior with a forged-header request.** |
+| Daily budget kept in memory, so it reset on every restart (Render free tier sleeps when idle) | `DbSpendGuard`: `spend_daily` table, atomic `INSERT … ON CONFLICT … WHERE spent + x <= budget` | Live on Neon: 10 concurrent reserves of $0.09 against $0.30 → exactly 3 allowed; a new guard instance still sees the spend |
+| `max_tokens` 16,000 (~$0.37 worst case per question) | 3,000 (the longest of 228 real answers was 2,103 output tokens, including thinking); truncated answers are flagged and not cached | — |
+| Off-topic requests cost ~5¢ each (Opus did refuse a coding request) | Haiku topic check in parallel with rewriting; declines before Opus. The rewrite prompt is unchanged, so eval caches stay valid. | 61/61 tenant questions allowed (56 eval + 5 vague or misspelled), 7/7 off-topic or jailbreak prompts declined |
+| No bot protection | Cloudflare Turnstile: widget on the page, token verified server-side, single-use, reset after each question; fails closed | Browser test with Cloudflare test keys; always-fail secret → 403; missing token → 403 |
+| No global cap, no size or concurrency limits | 60/hour global, 4 KB body (413), 4 concurrent answers (503) | Tests and live 413 |
+| Repeated questions paid again | In-memory answer cache, keyed by a SHA-256 of the normalized question (the text isn't stored), 24h, 500 entries | Live: repeat → $0.00, 385 ms |
+| `/health` exposed spend; FastAPI docs public | Removed | Test |
+| Errors after a model call were settled at $0 | Errors settle at the reserved worst case | Test |
+
+**Still for the owner (before launch):** set a monthly spend limit on the Anthropic account; create a production-only API key; rotate the Neon password and Anthropic key that were shared in chat; create Cloudflare Turnstile keys. The terms page now describes the cache and Turnstile.

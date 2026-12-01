@@ -14,13 +14,18 @@ export type AskHandlers = {
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
-export async function askQuestion(question: string, handlers: AskHandlers, signal?: AbortSignal) {
+export async function askQuestion(
+  question: string,
+  handlers: AskHandlers,
+  signal?: AbortSignal,
+  turnstileToken?: string | null,
+) {
   let response: Response;
   try {
     response = await fetch(`${API_URL}/ask`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, turnstile_token: turnstileToken ?? null }),
       signal,
     });
   } catch {
@@ -29,7 +34,7 @@ export async function askQuestion(question: string, handlers: AskHandlers, signa
   }
 
   if (!response.ok || !response.body) {
-    // 429 (rate limit) and 503 (daily budget) carry a readable message in `detail`.
+    // 429 (rate limits), 403 (bot check), 503 (busy / daily budget) carry a readable message in `detail`.
     const detail = await response.json().then((b) => b?.detail).catch(() => null);
     handlers.onError(
       typeof detail === "string" ? detail

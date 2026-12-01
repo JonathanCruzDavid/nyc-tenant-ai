@@ -43,13 +43,17 @@ export default function Terms() {
       <Section title="Privacy">
         Don&apos;t include names, addresses, or other personal details in your questions. Your question is sent to
         Anthropic (the provider of the Claude AI models) to generate the answer, and is handled under Anthropic&apos;s
-        terms. This site does not store your questions or answers. Like most websites, its hosting providers may keep
-        standard technical logs (such as IP addresses) for security and rate limiting.
+        terms. This site does not save your questions to a database or log them. So repeated questions can be answered
+        quickly, an answer may be kept in the server&apos;s temporary memory for up to 24 hours, filed under a one-way
+        code made from the question rather than the question itself. The site uses Cloudflare Turnstile to block
+        automated traffic, which is subject to Cloudflare&apos;s privacy policy. Like most websites, its hosting
+        providers may keep standard technical logs (such as IP addresses) for security and rate limiting.
       </Section>
 
       <Section title="Fair use of the service">
-        To keep the demo available, questions are limited per visitor per hour and the site has a daily usage cap.
-        Don&apos;t attempt to overload, scrape, or misuse the service.
+        To keep the demo available, questions are limited per visitor per hour, the site has an overall hourly and
+        daily usage cap, and questions unrelated to renting are declined. Don&apos;t attempt to overload, scrape,
+        automate, or misuse the service, or use it for purposes other than asking about renters&apos; rights.
       </Section>
 
       <Section title="Changes">

@@ -57,6 +57,7 @@ class Answer:
     output_tokens: int = 0
     cost_usd: float = 0.0
     refused: bool = False
+    truncated: bool = False  # hit MAX_OUTPUT_TOKENS
 
 
 def _search_result(p: Passage) -> dict:
@@ -74,12 +75,16 @@ def _search_result(p: Passage) -> dict:
 # Models that support server-side refusal fallbacks (Haiku 5.5 doesn't).
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}
 
+MAX_OUTPUT_TOKENS = 3000
+
 
 def build_params(question: str, passages: list[Passage], model: str) -> dict:
     """The request body, shared by live answers and the evaluation's Batch API runs."""
     return {
         "model": model,
-        "max_tokens": 16000,
+        # Caps the cost of any one answer (including thinking). Real answers: median 1,268 output
+        # tokens, max 2,103 across 228 eval answers. 16K allowed ~$0.32 of output per request.
+        "max_tokens": MAX_OUTPUT_TOKENS,
         "output_config": {"effort": "medium"},
         "system": SYSTEM_PROMPT,
         "messages": [{
@@ -133,4 +138,8 @@ def parse_response(response, model: str, price_factor: float = 1.0) -> Answer:
         if markers:
             parts.append("".join(markers))
     result.text = "".join(parts).strip()
+    if response.stop_reason == "max_tokens":
+        result.truncated = True
+        result.text += ("\n\n*(This answer was cut off because it reached the length limit. Try asking a "
+                        "narrower question.)*")
     return result

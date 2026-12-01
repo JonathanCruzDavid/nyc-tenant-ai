@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { askQuestion, type Citation, type Final, type Source } from "@/lib/ask-stream";
 import { publisherFor } from "@/lib/sources";
+import Turnstile, { resetTurnstile, TURNSTILE_SITE_KEY } from "./turnstile";
 
 const ACK_KEY = "nyc-tenant-ai:ack-v1"; // bump the version if the disclaimer text changes materially
 
@@ -33,6 +34,10 @@ export default function Ask() {
   const [error, setError] = useState("");
   const abortRef = useRef<AbortController | null>(null);
   const [acknowledged, setAcknowledged] = useState(false);
+  const [botToken, setBotToken] = useState<string | null>(null);
+  const widgetRef = useRef<string | null>(null);
+  const needsBotCheck = Boolean(TURNSTILE_SITE_KEY);
+  const botReady = !needsBotCheck || Boolean(botToken);
 
   // Remember the acknowledgment on this device. Read after mount: the page is prerendered.
   useEffect(() => {
@@ -49,7 +54,7 @@ export default function Ask() {
 
   async function submit(q: string) {
     const text = q.trim();
-    if (text.length < 5 || busy || !acknowledged) return;
+    if (text.length < 5 || busy || !acknowledged || !botReady) return;
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -68,7 +73,11 @@ export default function Ask() {
         onError: (m) => { setError(m); setPhase("error"); },
       },
       controller.signal,
+      botToken,
     );
+    // Turnstile tokens are single-use: get a fresh one for the next question.
+    setBotToken(null);
+    resetTurnstile(widgetRef);
   }
 
   const answerText = final ? linkCitations(final.text) : draft;
@@ -121,16 +130,18 @@ export default function Ask() {
           <span className="text-xs text-muted tabular-nums">
             {question.length}/500
             {!acknowledged && <span className="ml-3">Check the box above to ask a question.</span>}
+            {acknowledged && !botReady && <span className="ml-3">Running a quick automated-traffic check…</span>}
           </span>
           <button
             type="submit"
-            disabled={busy || question.trim().length < 5 || !acknowledged}
+            disabled={busy || question.trim().length < 5 || !acknowledged || !botReady}
             className="rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-on-accent transition
                        hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? "Answering…" : "Ask"}
           </button>
         </div>
+        <Turnstile onToken={setBotToken} widgetRef={widgetRef} />
         {phase === "idle" && (
           <div className="flex flex-col gap-2 pt-2">
             <span className="text-xs font-medium uppercase tracking-wide text-muted">Try one</span>
@@ -140,7 +151,7 @@ export default function Ask() {
                   key={ex}
                   type="button"
                   onClick={() => submit(ex)}
-                  disabled={!acknowledged}
+                  disabled={!acknowledged || !botReady}
                   className="rounded-full border border-line bg-surface px-3 py-1.5 text-left text-sm
                              transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
                 >

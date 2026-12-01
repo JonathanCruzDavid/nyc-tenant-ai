@@ -33,6 +33,21 @@ Every experiment, including the ones that didn't work, is logged with numbers in
 
 **Built but off: NYC Administrative Code** (Housing Maintenance Code, Rent Stabilization Law, unlawful eviction, FARE Act; 45 more sections). The only current copies are published under terms that restrict republishing without permission, and the openly licensed copy found is years out of date. It stays off (`INCLUDE_CITY_LAW=false`) until reuse is cleared. The parser and evaluation support it, and turning it on is one re-index.
 
+## Abuse protection
+
+A public AI endpoint is a target for "denial of wallet" (OWASP LLM10: Unbounded Consumption) and for being used as a free general-purpose AI. Protections, each covered by tests (`tests/test_api.py`) and checked live:
+
+| Threat | Protection |
+|---|---|
+| Flooding from one visitor | 10 questions/hour per visitor, keyed on the IP added by the trusted proxy. A forged `X-Forwarded-For` is ignored. |
+| Bots rotating many IPs | Cloudflare Turnstile token verified server-side; 60 questions/hour across all visitors |
+| Running up the bill | Daily spend cap stored in Postgres: atomic, survives restarts (verified: 10 concurrent reserves against a 3-request budget → exactly 3). Plus a hard spend limit on the Anthropic account. |
+| Very long, expensive answers | Output capped at 3,000 tokens (the longest real answer was 2,103). Worst case per question went from ~$0.37 to ~$0.12. |
+| Using it as a free AI ("ignore your instructions…") | A Haiku topic check, run in parallel with query rewriting, declines off-topic requests before the expensive model. It passed 61/61 tenant questions, including misspelled ones, and blocked 7/7 off-topic or jailbreak prompts. |
+| Repeated questions | Cached in memory for 24h under a one-way hash. A repeat costs $0 and takes ~0.4s instead of ~15s. |
+| Oversized requests, bursts | 4 KB body limit, at most 4 answers in progress, 500-character questions |
+| Leaking internals | Generic error messages, no API docs endpoint, `/health` shows no spend figures, keys only on the server |
+
 ## How it works
 1. **Ingest:** pulls state statutes from the NY Senate Open Legislation API. Optional city law comes from a PDF export of the NYC Administrative Code (`tenant_ai/nyc_code.py`, off by default). Text is split into chunks that each carry their own citation breadcrumb.
 2. **Index:** embeds chunks with a local model (`bge-small-en-v1.5`) into Postgres with pgvector, plus a full-text index.
