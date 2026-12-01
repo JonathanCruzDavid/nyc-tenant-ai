@@ -19,7 +19,7 @@ The last line of defense is a spend limit set on the Anthropic account itself.
 
 Every request that passes the bot check gets a row in `ask_log` (outcome, tokens, cost and a
 daily visitor code that can't be turned back into the IP; never the question), and optionally a
-phone alert through ntfy.sh. See tenant_ai/monitor.py.
+phone alert through a Discord webhook. See tenant_ai/monitor.py.
 
 Run with ONE worker process (render.yaml): rate limits, concurrency and the cache are in memory.
 """
@@ -63,8 +63,7 @@ MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", "4096"))
 TURNSTILE_SECRET = os.getenv("TURNSTILE_SECRET_KEY", "")            # unset = bot check off (local dev only)
 TURNSTILE_HOSTNAMES = frozenset(h.strip() for h in os.getenv("TURNSTILE_HOSTNAMES", "").split(",") if h.strip())
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
-NTFY_TOPIC = os.getenv("NTFY_TOPIC", "")                            # unset = no phone alerts
-NTFY_TOKEN = os.getenv("NTFY_TOKEN", "")                            # ntfy account token: own quota, not the shared IP's
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "")          # unset = no phone alerts
 ALERTS_PER_DAY = int(os.getenv("ALERTS_PER_DAY", "20"))
 
 # Reserved before answering and kept as the cost unless the answer completes normally, so a
@@ -79,7 +78,7 @@ concurrency = ConcurrencyLimit(MAX_CONCURRENT)
 cache = AnswerCache()
 spend_guard: DbSpendGuard | MemorySpendGuard = MemorySpendGuard(DAILY_BUDGET_USD)
 request_log: DbRequestLog | MemoryRequestLog = MemoryRequestLog()
-notifier = Notifier(NTFY_TOPIC, ALERTS_PER_DAY, token=NTFY_TOKEN)
+notifier = Notifier(DISCORD_WEBHOOK_URL, ALERTS_PER_DAY)
 db_pool = None
 client = anthropic.Anthropic(timeout=120.0, max_retries=2)
 
@@ -112,8 +111,8 @@ async def lifespan(_: FastAPI):
         db_pool = make_pool()
         spend_guard = DbSpendGuard(DAILY_BUDGET_USD, db_pool.connection)  # survives restarts
         request_log = DbRequestLog(db_pool.connection)
-    log.info("phone alerts: %s", (f"on, up to {ALERTS_PER_DAY}/day, " + ("with" if NTFY_TOKEN else "WITHOUT")
-                                  + " an ntfy token") if NTFY_TOPIC else "off (NTFY_TOPIC not set)")
+    log.info("phone alerts: %s", f"on (Discord), up to {ALERTS_PER_DAY}/day" if DISCORD_WEBHOOK_URL
+             else "off (DISCORD_WEBHOOK_URL not set)")
     if not monitor.IP_HASH_SECRET_SET:
         log.warning("IP_HASH_SECRET is not set: visitor codes in ask_log change whenever the server restarts")
     embed_query("warm up")  # load the embedding model at startup, not on the first visitor's question

@@ -23,10 +23,8 @@ services:
         value: "0.50"       # ~7 questions/day; kept under the $6/month Anthropic workspace cap
       - key: IP_HASH_SECRET
         generateValue: true # Render makes a random secret: visitor codes in ask_log can't be reversed
-      - key: NTFY_TOPIC
-        sync: false         # optional: secret-ish ntfy.sh topic for phone alerts (unset = no alerts)
-      - key: NTFY_TOKEN
-        sync: false         # ntfy.sh access token, so alerts use your account's quota, not Render's shared IP
+      - key: DISCORD_WEBHOOK_URL
+        sync: false         # optional: Discord channel webhook for phone alerts (unset = no alerts)
       - key: ALLOWED_ORIGINS
         sync: false         # the Vercel URL, e.g. https://nyc-tenant-ai.vercel.app
       - key: TURNSTILE_HOSTNAMES

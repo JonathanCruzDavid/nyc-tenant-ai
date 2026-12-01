@@ -322,35 +322,25 @@ def test_visitor_code_is_stable_per_day_and_not_the_ip():
 
 def test_alerts_are_capped_per_day_and_budget_alert_sent_once(monkeypatch):
     sent = []
-    monkeypatch.setattr(monitor.requests, "post",
-                        lambda url, data, timeout, headers: sent.append((url, headers["Title"], data.decode()))
-                        or SimpleNamespace(status_code=200, text=""))
-    n = monitor.Notifier("my-topic", daily_cap=2)
+    monkeypatch.setattr(monitor.requests, "post", lambda url, timeout, json:
+                        sent.append((url, json)) or SimpleNamespace(status_code=204, text=""))
+    n = monitor.Notifier("https://discord.example/webhook", daily_cap=2)
     results = [n.question("answered", 0.065, lambda: 0.3, 0.5, "abcdef123") for _ in range(3)]
     assert results == [True, True, False]
     assert n.budget_used_up(0.5) and not n.budget_used_up(0.5)
     n._pool.shutdown(wait=True)
-    assert len(sent) == 3 and all(url == "https://ntfy.sh/my-topic" for url, _, _ in sent)
-    assert "6.5¢" in sent[0][2] and "$0.30 of $0.50" in sent[0][2] and "abcdef" in sent[0][2]
-    assert "limit reached" in sent[1][2]
-    assert monitor.Notifier("").question("answered", 0.1, lambda: 0, 0.5, "x") is False  # off without a topic
+    assert len(sent) == 3 and all(url == "https://discord.example/webhook" for url, _ in sent)
+    first = sent[0][1]["content"]
+    assert "6.5¢" in first and "$0.30 of $0.50" in first and "abcdef" in first
+    assert "limit reached" in sent[1][1]["content"] and "budget used up" in sent[2][1]["content"]
+    assert all(body["allowed_mentions"] == {"parse": []} for _, body in sent)  # can't ping @everyone
+    assert monitor.Notifier("").question("answered", 0.1, lambda: 0, 0.5, "x") is False  # off without a URL
 
 
 def test_rejected_alert_is_logged(monkeypatch, caplog):
     monkeypatch.setattr(monitor.requests, "post",
-                        lambda url, data, timeout, headers: SimpleNamespace(status_code=429, text="limit"))
-    n = monitor.Notifier("my-topic")
+                        lambda url, timeout, json: SimpleNamespace(status_code=429, text="rate limited"))
+    n = monitor.Notifier("https://discord.example/webhook")
     n.budget_used_up(0.5)
     n._pool.shutdown(wait=True)
     assert "HTTP 429" in caplog.text
-
-
-def test_alerts_send_the_ntfy_token_when_set(monkeypatch):
-    seen = []
-    monkeypatch.setattr(monitor.requests, "post", lambda url, data, timeout, headers:
-                        seen.append(headers.get("Authorization")) or SimpleNamespace(status_code=200, text=""))
-    for token in ("tk_example", ""):
-        n = monitor.Notifier("my-topic", token=token)
-        n.budget_used_up(0.5)
-        n._pool.shutdown(wait=True)
-    assert seen == ["Bearer tk_example", None]

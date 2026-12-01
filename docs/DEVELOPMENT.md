@@ -95,7 +95,7 @@ and the first download of the embedding model.
 | `answer.py` | The system prompt, the Claude Opus call, and turning citations into `[n]` markers. |
 | `topic.py` | Cheap Haiku check that declines off-topic questions before the expensive model. |
 | `guards.py` | Abuse protections: client IP, rate limits, Postgres spend cap, concurrency, Turnstile, cache. |
-| `monitor.py` | Per-request `ask_log` rows (outcome, tokens, cost, daily visitor code; never the question) and ntfy.sh phone alerts. |
+| `monitor.py` | Per-request `ask_log` rows (outcome, tokens, cost, daily visitor code; never the question) and Discord webhook phone alerts. |
 | `api.py` | FastAPI server: `POST /ask` streams the answer (Server-Sent Events). |
 | `ask.py` | Command-line version of the whole pipeline. |
 | `config.py` | Settings from `.env`. |
@@ -194,4 +194,4 @@ invalidates saved answers, so the next answer eval regenerates them. Run `--dry-
   (monthly cap $6). Create a new key there before then, paste it into Render → Environment, then delete the old one.
 - **Tracing a spend alert:** in Neon's SQL editor,
   `SELECT visitor, outcome, count(*), sum(cost_usd) FROM ask_log WHERE at > now() - interval '1 day' GROUP BY 1, 2 ORDER BY 4 DESC;`
-  Rows are kept 30 days. Phone alerts need `NTFY_TOPIC` in Render and the ntfy app subscribed to the same topic.
+  Rows are kept 30 days. Phone alerts need `DISCORD_WEBHOOK_URL` in Render (a webhook on a private Discord channel set to notify on all messages).

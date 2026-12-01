@@ -8,9 +8,9 @@ visitor gets the same code all day, so "one visitor sent 40 requests" is visible
 code can't be turned back into the IP (a plain hash could: there are only ~4 billion IPv4
 addresses to try), and codes don't link a visitor across days.
 
-Alerts (optional): a push notification through ntfy.sh to the owner's phone. Send them with an
-ntfy access token (NTFY_TOKEN): without one, ntfy counts messages per IP address, and on a host with
-shared outgoing IPs (Render's free plan) other people's apps use up that quota first. They carry the
+Alerts (optional): a message to a private Discord channel through a webhook, which the Discord
+app pushes to the owner's phone. (ntfy.sh was tried first: its free limits are per IP address,
+and Render's free plan shares outgoing IPs, so other apps had used the quota.) They carry the
 outcome, cost and the day's spend, never the question. Capped per day so a bot attack can't
 flood the phone; the "daily budget used up" alert is sent once a day regardless of the cap.
 """
@@ -106,14 +106,13 @@ class DbRequestLog:
 # ---------------------------------------------------------------- phone alerts
 
 class Notifier:
-    """Push alerts through ntfy.sh. Off when no topic is set. Sending never blocks or breaks a request."""
+    """Alerts to a Discord webhook. Off when no URL is set. Sending never blocks or breaks a request."""
 
-    def __init__(self, topic: str = "", daily_cap: int = 20, server: str = "https://ntfy.sh", token: str = ""):
-        self.topic, self.daily_cap, self.server = topic, daily_cap, server.rstrip("/")
-        self._auth = {"Authorization": f"Bearer {token}"} if token else {}
+    def __init__(self, webhook_url: str = "", daily_cap: int = 20):
+        self.url, self.daily_cap = webhook_url, daily_cap
         self._day, self._sent, self._budget_alerted = _today(), 0, False
         self._lock = threading.Lock()
-        self._pool = ThreadPoolExecutor(1) if topic else None  # one sender: alerts can't pile up threads
+        self._pool = ThreadPoolExecutor(1) if webhook_url else None  # one sender: alerts can't pile up threads
 
     def _roll(self) -> None:
         if _today() != self._day:
@@ -121,7 +120,7 @@ class Notifier:
 
     def question(self, outcome: str, cost_usd: float, spent_today, budget: float, visitor: str) -> bool:
         """Alert for one finished question. `spent_today` is a callable, run off the request path."""
-        if not self.topic:
+        if not self.url:
             return False
         with self._lock:
             self._roll()
@@ -131,33 +130,34 @@ class Notifier:
             last = self._sent == self.daily_cap
 
         def message() -> str:
-            text = (f"{outcome.replace('_', ' ')} · {cost_usd * 100:.1f}¢ · "
-                    f"today ${spent_today():.2f} of ${budget:.2f} · visitor {visitor[:6]}")
-            return text + ("\n(Daily alert limit reached: no more question alerts today.)" if last else "")
-        self._send("NYC Tenant AI: question", message, priority="default")
+            text = (f"Question {outcome.replace('_', ' ')} · {cost_usd * 100:.1f}¢ · "
+                    f"today ${spent_today():.2f} of ${budget:.2f} · visitor `{visitor[:6]}`")
+            return text + ("\n_(Daily alert limit reached: no more question alerts today.)_" if last else "")
+        self._send(message)
         return True
 
     def budget_used_up(self, budget: float) -> bool:
-        if not self.topic:
+        if not self.url:
             return False
         with self._lock:
             self._roll()
             if self._budget_alerted:
                 return False
             self._budget_alerted = True
-        self._send("NYC Tenant AI: daily budget used up",
-                   lambda: f"The ${budget:.2f} daily budget is used up; the site declines questions until "
-                           "midnight UTC. Check Render logs and the ask_log table for the visitor codes.",
-                   priority="high")
+        self._send(lambda: f"🚨 **Daily budget used up** (${budget:.2f}). The site declines questions until "
+                           "midnight UTC. Check Render logs and the ask_log table for the visitor codes.")
         return True
 
-    def _send(self, title: str, message, priority: str) -> None:
+    def _send(self, message) -> None:
         def post() -> None:
             try:
-                r = requests.post(f"{self.server}/{self.topic}", data=message().encode(), timeout=5,
-                                  headers={"Title": title, "Priority": priority, "Tags": "house", **self._auth})
+                r = requests.post(self.url, timeout=5, json={
+                    "username": "NYC Tenant AI",
+                    "content": message(),
+                    "allowed_mentions": {"parse": []},  # never ping @everyone, whatever the text says
+                })
                 if r.status_code >= 300:
-                    log.warning("alert not sent: ntfy answered HTTP %s %s", r.status_code, r.text[:200])
+                    log.warning("alert not sent: Discord answered HTTP %s %s", r.status_code, r.text[:200])
             except Exception:
                 log.warning("alert not sent", exc_info=True)
         self._pool.submit(post)
