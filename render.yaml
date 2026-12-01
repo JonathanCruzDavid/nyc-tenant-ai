@@ -20,7 +20,11 @@ services:
       - key: TRUSTED_PROXY_HOPS
         value: "1"          # verify after the first deploy: see PLAN.md security review
       - key: DAILY_BUDGET_USD
-        value: "2.00"
+        value: "0.50"       # ~7 questions/day; kept under the $6/month Anthropic workspace cap
+      - key: IP_HASH_SECRET
+        generateValue: true # Render makes a random secret: visitor codes in ask_log can't be reversed
+      - key: NTFY_TOPIC
+        sync: false         # optional: secret-ish ntfy.sh topic for phone alerts (unset = no alerts)
       - key: ALLOWED_ORIGINS
         sync: false         # the Vercel URL, e.g. https://nyc-tenant-ai.vercel.app
       - key: TURNSTILE_HOSTNAMES

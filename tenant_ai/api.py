@@ -17,6 +17,10 @@ Abuse protections (tenant_ai/guards.py; threat model in PLAN.md), applied in thi
 then, while answering: off-topic check before the expensive model, output-token cap.
 The last line of defense is a spend limit set on the Anthropic account itself.
 
+Every request that passes the bot check gets a row in `ask_log` (outcome, tokens, cost and a
+daily visitor code that can't be turned back into the IP; never the question), and optionally a
+phone alert through ntfy.sh. See tenant_ai/monitor.py.
+
 Run with ONE worker process (render.yaml): rate limits, concurrency and the cache are in memory.
 """
 
@@ -28,7 +32,7 @@ import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager, nullcontext
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 
 import anthropic
 from fastapi import FastAPI, HTTPException, Request
@@ -37,12 +41,13 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from starlette.background import BackgroundTask
 
-from . import guards
+from . import guards, monitor
 from .answer import FALLBACK_MODELS, build_params, parse_response, require_price
 from .config import get_settings
 from .db import connect, make_pool
 from .embeddings import embed_query
 from .guards import AnswerCache, ConcurrencyLimit, DbSpendGuard, MemorySpendGuard, RateLimiter, client_ip
+from .monitor import DbRequestLog, MemoryRequestLog, Notifier, Record, visitor_code
 from .retrieve import Passage, retrieve_sections
 from .rewrite import rewrite_query
 from .topic import OFF_TOPIC_REPLY, is_on_topic
@@ -58,6 +63,8 @@ MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", "4096"))
 TURNSTILE_SECRET = os.getenv("TURNSTILE_SECRET_KEY", "")            # unset = bot check off (local dev only)
 TURNSTILE_HOSTNAMES = frozenset(h.strip() for h in os.getenv("TURNSTILE_HOSTNAMES", "").split(",") if h.strip())
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
+NTFY_TOPIC = os.getenv("NTFY_TOPIC", "")                            # unset = no phone alerts
+ALERTS_PER_DAY = int(os.getenv("ALERTS_PER_DAY", "20"))
 
 # Reserved before answering and kept as the cost unless the answer completes normally, so a
 # client that disconnects mid-answer can't get the reservation refunded. Worst case with the
@@ -70,6 +77,8 @@ global_limit = RateLimiter(GLOBAL_LIMIT)
 concurrency = ConcurrencyLimit(MAX_CONCURRENT)
 cache = AnswerCache()
 spend_guard: DbSpendGuard | MemorySpendGuard = MemorySpendGuard(DAILY_BUDGET_USD)
+request_log: DbRequestLog | MemoryRequestLog = MemoryRequestLog()
+notifier = Notifier(NTFY_TOPIC, ALERTS_PER_DAY)
 db_pool = None
 client = anthropic.Anthropic(timeout=120.0, max_retries=2)
 
@@ -93,7 +102,7 @@ def check_production_config() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global spend_guard, db_pool
+    global spend_guard, request_log, db_pool
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     require_price(get_settings().claude_model)
     if PRODUCTION:
@@ -101,6 +110,9 @@ async def lifespan(_: FastAPI):
     if get_settings().database_url:
         db_pool = make_pool()
         spend_guard = DbSpendGuard(DAILY_BUDGET_USD, db_pool.connection)  # survives restarts
+        request_log = DbRequestLog(db_pool.connection)
+    if not monitor.IP_HASH_SECRET_SET:
+        log.warning("IP_HASH_SECRET is not set: visitor codes in ask_log change whenever the server restarts")
     embed_query("warm up")  # load the embedding model at startup, not on the first visitor's question
     yield
     if db_pool is not None:
@@ -140,8 +152,15 @@ def _db():
     return db_pool.connection() if db_pool is not None else connect()
 
 
+@dataclass
+class Usage:
+    cost_usd: float
+    input_tokens: int = 0   # Claude Opus only (the Haiku checks are in HAIKU_OVERHEAD_USD)
+    output_tokens: int = 0
+
+
 def stream_answer(question: str) -> Iterator[tuple[str, dict]]:
-    """Yields (event, data) pairs. Returns the cost of the request when exhausted (via StopIteration)."""
+    """Yields (event, data) pairs. Returns the request's Usage when exhausted (via StopIteration)."""
     model = get_settings().claude_model
     with ThreadPoolExecutor(2) as pool:  # topic check runs alongside rewriting: no added wait
         on_topic_future = pool.submit(is_on_topic, question, client)
@@ -150,7 +169,7 @@ def stream_answer(question: str) -> Iterator[tuple[str, dict]]:
             yield "sources", {"sources": []}
             yield "final", {"text": OFF_TOPIC_REPLY, "citations": [], "cost_usd": HAIKU_OVERHEAD_USD,
                             "refused": False, "off_topic": True}
-            return HAIKU_OVERHEAD_USD
+            return Usage(HAIKU_OVERHEAD_USD)
         rewrites = rewrites_future.result()
     with _db() as conn:
         passages: list[Passage] = retrieve_sections(conn, question, rewrites=rewrites)
@@ -166,7 +185,22 @@ def stream_answer(question: str) -> Iterator[tuple[str, dict]]:
     result = asdict(final)
     yield "final", {"text": result["text"], "citations": result["citations"], "cost_usd": round(cost, 5),
                     "refused": final.refused, "truncated": final.truncated}
-    return cost
+    return Usage(cost, final.input_tokens, final.output_tokens)
+
+
+def record(visitor: str, outcome: str, started: float, usage: Usage | None = None) -> None:
+    """Write one ask_log row. Never raises: a logging failure must not break or block answering."""
+    usage = usage or Usage(0.0)
+    try:
+        request_log.add(Record(visitor, outcome, usage.input_tokens, usage.output_tokens, usage.cost_usd,
+                               time.perf_counter() - started))
+    except Exception:
+        log.exception("ask_log write failed")
+
+
+def alert_question(visitor: str, outcome: str, cost: float) -> None:
+    guard = spend_guard
+    notifier.question(outcome, cost, guard.spent, DAILY_BUDGET_USD, visitor)
 
 
 class Settlement:
@@ -175,9 +209,10 @@ class Settlement:
     background task after the stream ends, including on client disconnect, which also covers a
     generator that never started (closing an unstarted generator skips its `finally`)."""
 
-    def __init__(self, day: str, started: float):
-        self.day, self.started = day, started
+    def __init__(self, day: str, started: float, visitor: str):
+        self.day, self.started, self.visitor = day, started, visitor
         self.cost = EST_COST_PER_QUESTION  # worst case unless the answer completes normally
+        self.usage: Usage | None = None
         self.outcome = "disconnected"
         self._done = False
         self._lock = threading.Lock()
@@ -194,8 +229,11 @@ class Settlement:
                 spend_guard.settle(self.day, EST_COST_PER_QUESTION, self.cost)
             except Exception:
                 log.exception("settle failed; the reservation stays counted (fails safe)")
-            log.info("ask outcome=%s cost_usd=%.4f seconds=%.1f",
-                     self.outcome, self.cost, time.perf_counter() - self.started)
+            log.info("ask outcome=%s cost_usd=%.4f seconds=%.1f visitor=%s",
+                     self.outcome, self.cost, time.perf_counter() - self.started, self.visitor)
+            usage = self.usage or Usage(0.0)
+            record(self.visitor, self.outcome, self.started, Usage(self.cost, usage.input_tokens, usage.output_tokens))
+            alert_question(self.visitor, self.outcome, self.cost)
 
 
 @app.get("/health")
@@ -211,31 +249,41 @@ def ask(body: AskRequest, request: Request) -> StreamingResponse:
     if TURNSTILE_SECRET and not guards.verify_turnstile(TURNSTILE_SECRET, body.turnstile_token, ip,
                                                         TURNSTILE_HOSTNAMES):
         raise HTTPException(403, "The automated-traffic check failed. Please reload the page and try again.")
+    # Recorded only past the bot check, so junk requests can't fill the table.
+    visitor = visitor_code(ip)
     if not per_visitor.allow(ip):
+        record(visitor, "rate_limited", started)
         raise HTTPException(429, f"Limit of {RATE_LIMIT} questions per hour reached. Please try again later.")
 
     question = body.question.strip()
     cached = cache.get(question)
     if cached is not None:  # a repeat question costs nothing (and doesn't count toward the global limit)
-        log.info("ask outcome=cached cost_usd=0")
+        log.info("ask outcome=cached cost_usd=0 visitor=%s", visitor)
+        record(visitor, "cached", started)
+        alert_question(visitor, "cached", 0.0)
         return StreamingResponse((_sse(e, {**d, "cost_usd": 0.0} if e == "final" else d) for e, d in cached),
                                  media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
     if not global_limit.allow("all"):
+        record(visitor, "global_limited", started)
         raise HTTPException(429, "The demo is getting a lot of questions right now. Please try again later.")
     if not concurrency.try_acquire():
+        record(visitor, "busy", started)
         raise HTTPException(503, "Too many questions are being answered right now. Please try again in a minute.")
     try:
         day = spend_guard.reserve(EST_COST_PER_QUESTION)
     except Exception:
         concurrency.release()
         log.exception("spend reservation failed")
+        record(visitor, "unavailable", started)
         raise HTTPException(503, "The service is temporarily unavailable. Please try again in a minute.")
     if day is None:
         concurrency.release()
+        record(visitor, "budget_used_up", started)
+        notifier.budget_used_up(DAILY_BUDGET_USD)
         raise HTTPException(503, "The demo's daily question budget is used up. Please try again tomorrow.")
 
-    settlement = Settlement(day, started)
+    settlement = Settlement(day, started, visitor)
 
     def events() -> Iterator[str]:
         kept: list[tuple[str, dict]] = []
@@ -246,7 +294,8 @@ def ask(body: AskRequest, request: Request) -> StreamingResponse:
                 try:
                     event, data = next(gen)
                 except StopIteration as done:
-                    settlement.cost = done.value if done.value is not None else EST_COST_PER_QUESTION
+                    settlement.usage = done.value
+                    settlement.cost = done.value.cost_usd if done.value is not None else EST_COST_PER_QUESTION
                     settlement.outcome = "answered"
                     break
                 if event != "delta":

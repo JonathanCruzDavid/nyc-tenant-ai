@@ -9,7 +9,7 @@ import anthropic  # noqa: E402
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from tenant_ai import api, guards  # noqa: E402
+from tenant_ai import api, guards, monitor  # noqa: E402
 from tenant_ai.answer import parse_response, require_price  # noqa: E402
 from tenant_ai.rewrite import rewrite_query  # noqa: E402
 
@@ -22,7 +22,7 @@ def fake_stream(question):
     yield "sources", {"sources": [{"title": "GOB § 7-108: Deposits", "url": "https://example.test/7-108"}]}
     yield "delta", {"text": "No. "}
     yield "final", {"text": "No.[1]", "citations": [], "cost_usd": 0.05, "refused": False}
-    return 0.05
+    return api.Usage(0.05, 9000, 400)
 
 
 def make_client(monkeypatch, limit=10, global_limit=100, budget=2.0, concurrent=4, turnstile=""):
@@ -34,6 +34,8 @@ def make_client(monkeypatch, limit=10, global_limit=100, budget=2.0, concurrent=
     monkeypatch.setattr(api, "concurrency", guards.ConcurrencyLimit(concurrent))
     monkeypatch.setattr(api, "cache", guards.AnswerCache())
     monkeypatch.setattr(api, "TURNSTILE_SECRET", turnstile)
+    monkeypatch.setattr(api, "request_log", monitor.MemoryRequestLog())
+    monkeypatch.setattr(api, "notifier", monitor.Notifier(""))  # alerts off
     # Not used as a context manager, so the app's startup (DB pool, model warm-up) doesn't run.
     return TestClient(api.app)
 
@@ -261,3 +263,73 @@ def test_parse_response_refusal():
     response = SimpleNamespace(usage=SimpleNamespace(input_tokens=10, output_tokens=0),
                                stop_reason="refusal", content=[])
     assert parse_response(response, "claude-opus-5-5").refused
+
+
+# ---------------------------------------------------------------- request log and alerts
+
+def outcomes():
+    return [r.outcome for r in api.request_log.records]
+
+
+def test_request_log_records_outcomes_and_tokens_never_the_question(monkeypatch):
+    c = make_client(monkeypatch, limit=2)
+    c.post("/ask", json=Q)
+    c.post("/ask", json=Q)  # repeat: cached
+    c.post("/ask", json=Q)  # over the per-visitor limit
+    assert outcomes() == ["answered", "cached", "rate_limited"]
+    first = api.request_log.records[0]
+    assert (first.input_tokens, first.output_tokens, first.cost_usd) == (9000, 400, 0.05)
+    assert len({r.visitor for r in api.request_log.records}) == 1  # same visitor, same code
+    assert "deposit" not in str(list(api.request_log.records)).lower()
+
+
+def test_failed_bot_check_is_not_recorded(monkeypatch):
+    c = make_client(monkeypatch, turnstile="secret")
+    monkeypatch.setattr(guards, "verify_turnstile", lambda secret, token, ip, hosts: False)
+    assert c.post("/ask", json=Q).status_code == 403
+    assert outcomes() == []
+
+
+def test_budget_used_up_and_disconnect_are_recorded(monkeypatch):
+    make_client(monkeypatch, budget=0.15)
+    req = SimpleNamespace(headers={}, client=SimpleNamespace(host="5.5.5.5"))
+    api.ask(api.AskRequest(question="Can my landlord keep my deposit?"), req).background.func()
+    with pytest.raises(api.HTTPException):
+        api.ask(api.AskRequest(question="A different deposit question?"), req)
+    assert outcomes() == ["disconnected", "budget_used_up"]
+    assert api.request_log.records[0].cost_usd == api.EST_COST_PER_QUESTION
+
+
+def test_request_log_failure_does_not_break_answering(monkeypatch):
+    c = make_client(monkeypatch)
+
+    class Broken(monitor.MemoryRequestLog):
+        def add(self, record):
+            raise ConnectionError("database unavailable")
+    monkeypatch.setattr(api, "request_log", Broken())
+    r = c.post("/ask", json=Q)
+    assert r.status_code == 200 and "event: final" in r.text
+
+
+def test_visitor_code_is_stable_per_day_and_not_the_ip():
+    a = monitor.visitor_code("203.0.113.7", day="2026-12-01", secret=b"k")
+    assert a == monitor.visitor_code("203.0.113.7", day="2026-12-01", secret=b"k")
+    assert a != monitor.visitor_code("203.0.113.8", day="2026-12-01", secret=b"k")
+    assert a != monitor.visitor_code("203.0.113.7", day="2026-12-02", secret=b"k")  # unlinkable across days
+    assert a != monitor.visitor_code("203.0.113.7", day="2026-12-01", secret=b"other")
+    assert "203" not in a and len(a) == 16
+
+
+def test_alerts_are_capped_per_day_and_budget_alert_sent_once(monkeypatch):
+    sent = []
+    monkeypatch.setattr(monitor.requests, "post",
+                        lambda url, data, timeout, headers: sent.append((url, headers["Title"], data.decode())))
+    n = monitor.Notifier("my-topic", daily_cap=2)
+    results = [n.question("answered", 0.065, lambda: 0.3, 0.5, "abcdef123") for _ in range(3)]
+    assert results == [True, True, False]
+    assert n.budget_used_up(0.5) and not n.budget_used_up(0.5)
+    n._pool.shutdown(wait=True)
+    assert len(sent) == 3 and all(url == "https://ntfy.sh/my-topic" for url, _, _ in sent)
+    assert "6.5¢" in sent[0][2] and "$0.30 of $0.50" in sent[0][2] and "abcdef" in sent[0][2]
+    assert "limit reached" in sent[1][2]
+    assert monitor.Notifier("").question("answered", 0.1, lambda: 0, 0.5, "x") is False  # off without a topic

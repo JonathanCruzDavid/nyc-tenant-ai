@@ -47,7 +47,10 @@ export default function Terms() {
         quickly, an answer may be kept in the server&apos;s temporary memory for up to 24 hours, filed under a one-way
         code made from the question rather than the question itself. The site uses Cloudflare Turnstile to block
         automated traffic, which is subject to Cloudflare&apos;s privacy policy. Like most websites, its hosting
-        providers may keep standard technical logs (such as IP addresses) for security and rate limiting.
+        providers may keep standard technical logs (such as IP addresses) for security and rate limiting. To
+        trace abuse, the site records each request&apos;s time, outcome and cost with a scrambled visitor code made
+        from the IP address. The code can&apos;t be turned back into the address, changes every day, and is
+        deleted after 30 days. The question itself is not recorded.
       </Section>
 
       <Section title="Fair use of the service">

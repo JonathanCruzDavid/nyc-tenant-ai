@@ -53,6 +53,7 @@ A public AI endpoint is a target for "denial of wallet" (OWASP LLM10: Unbounded 
 | Very long, expensive answers | Output capped at 3,000 tokens (the longest real answer was 2,103). Worst case per question went from ~$0.37 to ~$0.12. |
 | Using it as a free AI ("ignore your instructions…") | A Haiku topic check, run in parallel with query rewriting, declines off-topic requests before the expensive model. It passed 61/61 tenant questions, including misspelled ones, and blocked 7/7 off-topic or jailbreak prompts. |
 | Repeated questions | Cached in memory for 24h under a one-way hash. A repeat costs $0 and takes ~0.4s instead of ~15s. |
+| Tracing a spike to its source | Each request is logged to Postgres with outcome, tokens, cost and a daily visitor code (an HMAC of the IP, not reversible; never the question), kept 30 days. Optional phone alerts, capped at 20/day, plus one when the daily budget runs out. |
 | Oversized requests, bursts | 4 KB body limit, at most 4 answers in progress, 500-character questions |
 | Leaking internals | Generic error messages, no API docs endpoint, `/health` shows no spend figures, keys only on the server |
 
