@@ -26,17 +26,25 @@ class OpenLegClient:
     def _get(self, path: str, **params: Any) -> dict:
         params["key"] = self.api_key
         for attempt in range(self.max_retries):
-            resp = self.session.get(f"{BASE_URL}{path}", params=params, timeout=60)
-            if resp.status_code == 429:  # rate limited: wait as long as the server asks
-                time.sleep(float(resp.headers.get("Retry-After", 2 ** attempt)))
+            try:
+                resp = self.session.get(f"{BASE_URL}{path}", params=params, timeout=60)
+            except requests.RequestException as exc:
+                # requests' error messages include the full URL, which contains the API key.
+                raise OpenLegError(f"{path}: {type(exc).__name__} (network error)") from None
+            if resp.status_code in (429, 500, 502, 503, 504):  # rate limited or temporary server error
+                retry_after = resp.headers.get("Retry-After", "")
+                time.sleep(float(retry_after) if retry_after.isdigit() else 2 ** attempt)
                 continue
             if resp.status_code == 401:
                 raise OpenLegError("Open Legislation rejected the API key (401).")
-            body = resp.json()
+            try:
+                body = resp.json()
+            except ValueError:
+                raise OpenLegError(f"{path}: non-JSON response (HTTP {resp.status_code})") from None
             if not body.get("success", False):
                 raise OpenLegError(f"{path}: {body.get('message', resp.status_code)}")
             return body["result"]
-        raise OpenLegError(f"{path}: still rate limited after {self.max_retries} tries")
+        raise OpenLegError(f"{path}: still failing after {self.max_retries} tries")
 
     def list_laws(self) -> list[dict]:
         return self._get("/laws", limit=1000)["items"]

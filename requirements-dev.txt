@@ -1,0 +1,5 @@
+# Tests, evaluation and the optional NYC code PDF parser.
+-r requirements.txt
+httpx==0.29.0
+pypdf==7.2.0
+pytest==9.2.0

@@ -64,20 +64,23 @@ export default function Ask() {
     setDraft("");
     setFinal(null);
     setError("");
-    await askQuestion(
-      text,
-      {
-        onSources: (s) => { setSources(s); setPhase("writing"); },
-        onDelta: (t) => setDraft((d) => d + t),
-        onFinal: (f) => { setFinal(f); setPhase("done"); },
-        onError: (m) => { setError(m); setPhase("error"); },
-      },
-      controller.signal,
-      botToken,
-    );
-    // Turnstile tokens are single-use: get a fresh one for the next question.
-    setBotToken(null);
-    resetTurnstile(widgetRef);
+    try {
+      await askQuestion(
+        text,
+        {
+          onSources: (s) => { setSources(s); setPhase("writing"); },
+          onDelta: (t) => setDraft((d) => d + t),
+          onFinal: (f) => { setFinal(f); setPhase("done"); },
+          onError: (m) => { setError(m); setPhase("error"); },
+        },
+        controller.signal,
+        botToken,
+      );
+    } finally {
+      // Turnstile tokens are single-use: always get a fresh one for the next question.
+      setBotToken(null);
+      resetTurnstile(widgetRef);
+    }
   }
 
   const answerText = final ? linkCitations(final.text) : draft;

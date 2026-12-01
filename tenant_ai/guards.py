@@ -44,14 +44,25 @@ def client_ip(forwarded_for: str | None, peer: str | None, hops: int = TRUSTED_P
 class RateLimiter:
     """At most `limit` requests per key in any rolling `window` seconds (in memory)."""
 
+    PRUNE_EVERY = 1000  # calls between sweeps of idle keys
+
     def __init__(self, limit: int, window: float = 3600.0):
         self.limit, self.window = limit, window
         self._hits: dict[str, deque[float]] = defaultdict(deque)
         self._lock = threading.Lock()
+        self._calls = 0
+
+    def _prune(self, now: float) -> None:
+        """Drop keys with no hits inside the window (rotating IPs would otherwise grow memory forever)."""
+        for key in [k for k, hits in self._hits.items() if not hits or now - hits[-1] >= self.window]:
+            del self._hits[key]
 
     def allow(self, key: str, now: float | None = None) -> bool:
         now = time.time() if now is None else now
         with self._lock:
+            self._calls += 1
+            if self._calls % self.PRUNE_EVERY == 0:
+                self._prune(now)
             hits = self._hits[key]
             while hits and now - hits[0] >= self.window:
                 hits.popleft()
@@ -79,18 +90,20 @@ class MemorySpendGuard:
         if _today() != self._day:
             self._day, self._spent = _today(), 0.0
 
-    def reserve(self, amount: float) -> bool:
+    def reserve(self, amount: float) -> str | None:
+        """Returns the day the amount was reserved on (pass it to settle), or None if over budget."""
         with self._lock:
             self._roll()
             if self._spent + amount > self.budget:
-                return False
+                return None
             self._spent += amount
-            return True
+            return self._day
 
-    def settle(self, reserved: float, actual: float) -> None:
+    def settle(self, day: str, reserved: float, actual: float) -> None:
         with self._lock:
             self._roll()
-            self._spent += actual - reserved
+            if day == self._day:  # a settle after midnight must not refund the new day's budget
+                self._spent += actual - reserved
 
     def spent(self) -> float:
         with self._lock:
@@ -112,23 +125,26 @@ class DbSpendGuard:
         with self._connect() as conn:
             conn.execute(self.TABLE)
 
-    def reserve(self, amount: float) -> bool:
+    def reserve(self, amount: float) -> str | None:
+        """Returns the day the amount was reserved on (pass it to settle), or None if over budget."""
         if amount > self.budget:
-            return False
+            return None
+        day = _today()
         with self._connect() as conn:
             row = conn.execute(
                 """INSERT INTO spend_daily (day, spent) VALUES (%s, %s)
                    ON CONFLICT (day) DO UPDATE SET spent = spend_daily.spent + EXCLUDED.spent
                    WHERE spend_daily.spent + EXCLUDED.spent <= %s
                    RETURNING spent""",
-                (_today(), amount, self.budget),
+                (day, amount, self.budget),
             ).fetchone()
-        return row is not None
+        return day if row is not None else None
 
-    def settle(self, reserved: float, actual: float) -> None:
+    def settle(self, day: str, reserved: float, actual: float) -> None:
+        # Adjust the row of the day the money was reserved on, even if it's now past midnight.
         with self._connect() as conn:
             conn.execute("UPDATE spend_daily SET spent = spent + %s WHERE day = %s",
-                         (actual - reserved, _today()))
+                         (actual - reserved, day))
 
     def spent(self) -> float:
         with self._connect() as conn:
@@ -156,16 +172,28 @@ class ConcurrencyLimit:
 TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 
 
-def verify_turnstile(secret: str, token: str | None, ip: str | None) -> bool:
-    """Cloudflare Turnstile server-side check. Tokens are single-use and expire after 5 minutes."""
+TURNSTILE_ACTION = "ask"  # set on the widget in web/app/turnstile.tsx
+
+
+def verify_turnstile(secret: str, token: str | None, ip: str | None,
+                     hostnames: frozenset[str] = frozenset()) -> bool:
+    """Cloudflare Turnstile server-side check. Tokens are single-use and expire after 5 minutes.
+
+    Besides `success`, checks that the token was issued on our site (`hostname`, when an
+    allowlist is configured) and for our widget (`action`, when Cloudflare reports one;
+    its test secrets don't)."""
     if not token or len(token) > 2048:
         return False
     try:
-        resp = requests.post(TURNSTILE_VERIFY_URL, timeout=10,
-                             data={"secret": secret, "response": token, "remoteip": ip or ""})
-        return bool(resp.json().get("success"))
+        result = requests.post(TURNSTILE_VERIFY_URL, timeout=5,
+                               data={"secret": secret, "response": token, "remoteip": ip or ""}).json()
     except (requests.RequestException, ValueError):
         return False  # fail closed: if we can't verify, don't spend money
+    if not result.get("success"):
+        return False
+    if hostnames and result.get("hostname") not in hostnames:
+        return False
+    return result.get("action") in (None, TURNSTILE_ACTION)
 
 
 # ---------------------------------------------------------------- answer cache

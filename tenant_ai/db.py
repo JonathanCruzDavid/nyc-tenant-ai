@@ -39,11 +39,21 @@ CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (tsv);
 
 
 def connect() -> psycopg.Connection:
+    """A single connection (scripts). The pgvector extension is created by create_schema()."""
     url = require(get_settings().database_url, "DATABASE_URL")
     conn = psycopg.connect(url, autocommit=True)
-    conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
     register_vector(conn)
     return conn
+
+
+def make_pool(min_size: int = 1, max_size: int = 5):
+    """Connection pool for the web API: reuses TLS connections to Neon instead of opening
+    several per question."""
+    from psycopg_pool import ConnectionPool
+
+    url = require(get_settings().database_url, "DATABASE_URL")
+    return ConnectionPool(url, min_size=min_size, max_size=max_size, open=True,
+                          kwargs={"autocommit": True}, configure=register_vector)
 
 
 def create_schema(conn: psycopg.Connection) -> None:

@@ -54,6 +54,7 @@ export default function Turnstile({
           if (!window.turnstile || widgetRef.current) return;
           widgetRef.current = window.turnstile.render(`#${CONTAINER_ID}`, {
             sitekey: TURNSTILE_SITE_KEY,
+            action: "ask", // the API rejects tokens issued for any other action
             theme: "auto",
             size: "flexible",
             callback: (token: string) => onTokenRef.current(token),

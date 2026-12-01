@@ -8,6 +8,8 @@ It's deliberately lenient: blocking a real tenant question is worse than letting
 one through (Opus will still refuse it).
 """
 
+import json
+
 import anthropic
 from pydantic import BaseModel
 
@@ -36,7 +38,8 @@ def is_on_topic(question: str, client: anthropic.Anthropic | None = None) -> boo
             model=TOPIC_MODEL,
             max_tokens=1000,
             system=TOPIC_PROMPT,
-            messages=[{"role": "user", "content": f"<message>{question}</message>"}],
+            # JSON-encoded so a "</message>" inside the question can't close the tag and inject text.
+            messages=[{"role": "user", "content": f"<message>{json.dumps(question)}</message>"}],
             output_format=TopicCheck,
         )
     except anthropic.APIError:

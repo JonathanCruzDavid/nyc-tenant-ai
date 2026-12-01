@@ -10,18 +10,24 @@ POST /ask {"question": "...", "turnstile_token": "..."} streams Server-Sent Even
     error    something went wrong ({"message": "..."})
 
 Abuse protections (tenant_ai/guards.py; threat model in PLAN.md), applied in this order:
-    1. request size limit                 4. answer cache (repeats are free)
-    2. per-visitor + global rate limits   5. concurrency limit
-    3. Cloudflare Turnstile bot check     6. daily spend cap (stored in Postgres)
-    then, while answering: off-topic check before the expensive model, output-token cap.
+    1. request size limit                 5. global hourly limit (paid answers only)
+    2. Cloudflare Turnstile bot check     6. concurrency limit
+    3. per-visitor rate limit             7. daily spend cap (stored in Postgres)
+    4. answer cache (repeats are free)
+then, while answering: off-topic check before the expensive model, output-token cap.
 The last line of defense is a spend limit set on the Anthropic account itself.
+
+Run with ONE worker process (render.yaml): rate limits, concurrency and the cache are in memory.
 """
 
 import json
+import logging
 import os
+import threading
+import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 from dataclasses import asdict
 
 import anthropic
@@ -29,35 +35,34 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
+from starlette.background import BackgroundTask
 
-from .answer import FALLBACK_MODELS, build_params, parse_response
+from . import guards
+from .answer import FALLBACK_MODELS, build_params, parse_response, require_price
 from .config import get_settings
-from .db import connect
+from .db import connect, make_pool
 from .embeddings import embed_query
-from .guards import (
-    AnswerCache,
-    ConcurrencyLimit,
-    DbSpendGuard,
-    MemorySpendGuard,
-    RateLimiter,
-    client_ip,
-    verify_turnstile,
-)
+from .guards import AnswerCache, ConcurrencyLimit, DbSpendGuard, MemorySpendGuard, RateLimiter, client_ip
 from .retrieve import Passage, retrieve_sections
 from .rewrite import rewrite_query
 from .topic import OFF_TOPIC_REPLY, is_on_topic
 
+log = logging.getLogger("tenant_ai.api")
+
+PRODUCTION = os.getenv("APP_ENV", "").lower() == "production"
 RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_HOUR", "10"))           # per visitor
-GLOBAL_LIMIT = int(os.getenv("GLOBAL_LIMIT_PER_HOUR", "60"))        # all visitors combined
+GLOBAL_LIMIT = int(os.getenv("GLOBAL_LIMIT_PER_HOUR", "60"))        # paid answers, all visitors combined
 DAILY_BUDGET_USD = float(os.getenv("DAILY_BUDGET_USD", "2.00"))
 MAX_CONCURRENT = int(os.getenv("MAX_CONCURRENT_ANSWERS", "4"))
 MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", "4096"))
-TURNSTILE_SECRET = os.getenv("TURNSTILE_SECRET_KEY", "")            # unset = bot check off (local dev)
+TURNSTILE_SECRET = os.getenv("TURNSTILE_SECRET_KEY", "")            # unset = bot check off (local dev only)
+TURNSTILE_HOSTNAMES = frozenset(h.strip() for h in os.getenv("TURNSTILE_HOSTNAMES", "").split(",") if h.strip())
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 
-# Reserved before answering, settled to the real cost afterwards. Near the worst case with the
-# 3,000-token output cap: ~7K input tokens ($0.03) + 3K output ($0.06) + Haiku checks.
-EST_COST_PER_QUESTION = 0.09
+# Reserved before answering and kept as the cost unless the answer completes normally, so a
+# client that disconnects mid-answer can't get the reservation refunded. Worst case with the
+# 3,000-token cap: ~9K input tokens ($0.036) + 3K output ($0.06) + Haiku checks, with margin.
+EST_COST_PER_QUESTION = 0.12
 HAIKU_OVERHEAD_USD = 0.001  # query rewriting + topic check (Haiku 5.5), approximate
 
 per_visitor = RateLimiter(RATE_LIMIT)
@@ -65,16 +70,41 @@ global_limit = RateLimiter(GLOBAL_LIMIT)
 concurrency = ConcurrencyLimit(MAX_CONCURRENT)
 cache = AnswerCache()
 spend_guard: DbSpendGuard | MemorySpendGuard = MemorySpendGuard(DAILY_BUDGET_USD)
-client = anthropic.Anthropic()
+db_pool = None
+client = anthropic.Anthropic(timeout=120.0, max_retries=2)
+
+
+def check_production_config() -> None:
+    """Refuse to start a public deployment with protections silently off."""
+    problems = []
+    if not TURNSTILE_SECRET:
+        problems.append("TURNSTILE_SECRET_KEY is not set (bot check would be off)")
+    elif TURNSTILE_SECRET[:2] in ("1x", "2x", "3x") and set(TURNSTILE_SECRET[2:-2]) == {"0"}:
+        problems.append("TURNSTILE_SECRET_KEY is one of Cloudflare's test secrets")
+    if not TURNSTILE_HOSTNAMES:
+        problems.append("TURNSTILE_HOSTNAMES is not set (tokens from any site would be accepted)")
+    if guards.TRUSTED_PROXY_HOPS < 1:
+        problems.append("TRUSTED_PROXY_HOPS must be >= 1 behind the host's proxy (else every visitor shares one limit)")
+    if not get_settings().database_url:
+        problems.append("DATABASE_URL is not set (the daily spend cap would reset on restart)")
+    if problems:
+        raise SystemExit("Refusing to start in production:\n- " + "\n- ".join(problems))
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global spend_guard
+    global spend_guard, db_pool
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    require_price(get_settings().claude_model)
+    if PRODUCTION:
+        check_production_config()
     if get_settings().database_url:
-        spend_guard = DbSpendGuard(DAILY_BUDGET_USD, connect)  # survives restarts
+        db_pool = make_pool()
+        spend_guard = DbSpendGuard(DAILY_BUDGET_USD, db_pool.connection)  # survives restarts
     embed_query("warm up")  # load the embedding model at startup, not on the first visitor's question
     yield
+    if db_pool is not None:
+        db_pool.close()
 
 
 app = FastAPI(title="NYC Tenant AI", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -91,7 +121,9 @@ async def limit_body_size(request: Request, call_next):
             return JSONResponse({"detail": "Content-Length required."}, status_code=411)
         if not length.isdigit() or int(length) > MAX_BODY_BYTES:
             return JSONResponse({"detail": "Request too large."}, status_code=413)
-    return await call_next(request)
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 class AskRequest(BaseModel):
@@ -101,6 +133,11 @@ class AskRequest(BaseModel):
 
 def _sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
+def _db():
+    """A pooled connection in the server; a fresh one otherwise (scripts, tests)."""
+    return db_pool.connection() if db_pool is not None else connect()
 
 
 def stream_answer(question: str) -> Iterator[tuple[str, dict]]:
@@ -115,7 +152,7 @@ def stream_answer(question: str) -> Iterator[tuple[str, dict]]:
                             "refused": False, "off_topic": True}
             return HAIKU_OVERHEAD_USD
         rewrites = rewrites_future.result()
-    with connect() as conn:
+    with _db() as conn:
         passages: list[Passage] = retrieve_sections(conn, question, rewrites=rewrites)
     yield "sources", {"sources": [{"title": f"{p.law_id} § {p.location_id}: {p.section_title}", "url": p.url}
                                   for p in passages]}
@@ -132,6 +169,35 @@ def stream_answer(question: str) -> Iterator[tuple[str, dict]]:
     return cost
 
 
+class Settlement:
+    """Releases the concurrency slot and settles the reserved spend exactly once, from whichever runs
+    first: the response generator's `finally` or the response's background task. Starlette runs the
+    background task after the stream ends, including on client disconnect, which also covers a
+    generator that never started (closing an unstarted generator skips its `finally`)."""
+
+    def __init__(self, day: str, started: float):
+        self.day, self.started = day, started
+        self.cost = EST_COST_PER_QUESTION  # worst case unless the answer completes normally
+        self.outcome = "disconnected"
+        self._done = False
+        self._lock = threading.Lock()
+
+    def finish(self) -> None:
+        with self._lock:
+            if self._done:
+                return
+            self._done = True
+        try:
+            concurrency.release()
+        finally:
+            try:
+                spend_guard.settle(self.day, EST_COST_PER_QUESTION, self.cost)
+            except Exception:
+                log.exception("settle failed; the reservation stays counted (fails safe)")
+            log.info("ask outcome=%s cost_usd=%.4f seconds=%.1f",
+                     self.outcome, self.cost, time.perf_counter() - self.started)
+
+
 @app.get("/health")
 def health() -> dict:
     return {"ok": True}  # deliberately no spend figures: they'd tell an attacker how close the cap is
@@ -139,48 +205,66 @@ def health() -> dict:
 
 @app.post("/ask")
 def ask(body: AskRequest, request: Request) -> StreamingResponse:
+    started = time.perf_counter()
     ip = client_ip(request.headers.get("x-forwarded-for"), request.client.host if request.client else None)
+    # Bot check first: requests that fail it must not use up anyone's quota.
+    if TURNSTILE_SECRET and not guards.verify_turnstile(TURNSTILE_SECRET, body.turnstile_token, ip,
+                                                        TURNSTILE_HOSTNAMES):
+        raise HTTPException(403, "The automated-traffic check failed. Please reload the page and try again.")
     if not per_visitor.allow(ip):
         raise HTTPException(429, f"Limit of {RATE_LIMIT} questions per hour reached. Please try again later.")
-    if not global_limit.allow("all"):
-        raise HTTPException(429, "The demo is getting a lot of questions right now. Please try again later.")
-    if TURNSTILE_SECRET and not verify_turnstile(TURNSTILE_SECRET, body.turnstile_token, ip):
-        raise HTTPException(403, "The automated-traffic check failed. Please reload the page and try again.")
 
     question = body.question.strip()
     cached = cache.get(question)
-    if cached is not None:  # a repeat question costs nothing
+    if cached is not None:  # a repeat question costs nothing (and doesn't count toward the global limit)
+        log.info("ask outcome=cached cost_usd=0")
         return StreamingResponse((_sse(e, {**d, "cost_usd": 0.0} if e == "final" else d) for e, d in cached),
                                  media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
+    if not global_limit.allow("all"):
+        raise HTTPException(429, "The demo is getting a lot of questions right now. Please try again later.")
     if not concurrency.try_acquire():
         raise HTTPException(503, "Too many questions are being answered right now. Please try again in a minute.")
-    if not spend_guard.reserve(EST_COST_PER_QUESTION):
+    try:
+        day = spend_guard.reserve(EST_COST_PER_QUESTION)
+    except Exception:
+        concurrency.release()
+        log.exception("spend reservation failed")
+        raise HTTPException(503, "The service is temporarily unavailable. Please try again in a minute.")
+    if day is None:
         concurrency.release()
         raise HTTPException(503, "The demo's daily question budget is used up. Please try again tomorrow.")
 
+    settlement = Settlement(day, started)
+
     def events() -> Iterator[str]:
-        cost, kept = 0.0, []
+        kept: list[tuple[str, dict]] = []
+        gen = stream_answer(question)
         try:
-            gen = stream_answer(question)
+            yield ": stream open\n\n"  # SSE comment: gets bytes to the client (and proxies) right away
             while True:
                 try:
                     event, data = next(gen)
                 except StopIteration as done:
-                    cost = done.value or 0.0
+                    settlement.cost = done.value if done.value is not None else EST_COST_PER_QUESTION
+                    settlement.outcome = "answered"
                     break
                 if event != "delta":
                     kept.append((event, data))
                 yield _sse(event, data)
             final = next((d for e, d in kept if e == "final"), None)
+            if final and final.get("off_topic"):
+                settlement.outcome = "off_topic"
             if final and not (final.get("refused") or final.get("truncated") or final.get("off_topic")):
                 cache.put(question, kept)
         except Exception:  # don't leak internals (or keys in URLs) to the browser
-            cost = EST_COST_PER_QUESTION  # the model may have billed before failing: count the worst case
+            settlement.outcome = "error"
+            log.exception("answer failed")
             yield _sse("error", {"message": "Something went wrong answering that question. Please try again."})
         finally:
-            spend_guard.settle(EST_COST_PER_QUESTION, cost)
-            concurrency.release()
+            gen.close()  # on disconnect: stop the model stream promptly
+            settlement.finish()
 
     return StreamingResponse(events(), media_type="text/event-stream",
-                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+                             background=BackgroundTask(settlement.finish))

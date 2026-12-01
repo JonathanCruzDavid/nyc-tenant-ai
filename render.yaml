@@ -1,0 +1,33 @@
+# Render Blueprint for the API (the Next.js frontend deploys separately, on Vercel).
+# Secrets are NOT stored here: set them in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: nyc-tenant-ai-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python -c "from tenant_ai.embeddings import embed_query; embed_query('warm up')"
+    # ONE worker: rate limits, the concurrency limit and the answer cache live in process memory.
+    # (The daily spend cap is in Postgres and holds regardless.)
+    startCommand: uvicorn tenant_ai.api:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: "3.13.3"
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"          # verify after the first deploy: see PLAN.md security review
+      - key: DAILY_BUDGET_USD
+        value: "2.00"
+      - key: ALLOWED_ORIGINS
+        sync: false         # the Vercel URL, e.g. https://nyc-tenant-ai.vercel.app
+      - key: TURNSTILE_HOSTNAMES
+        sync: false         # the frontend's hostname(s), e.g. nyc-tenant-ai.vercel.app
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

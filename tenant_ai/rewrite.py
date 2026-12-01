@@ -32,13 +32,16 @@ class Rewrites(BaseModel):
 
 def rewrite_query(question: str, client: anthropic.Anthropic | None = None, prompt: str | None = None) -> list[str]:
     client = client or anthropic.Anthropic()
-    response = client.messages.parse(
-        model=REWRITE_MODEL,
-        max_tokens=2000,
-        system=prompt or REWRITE_PROMPT,
-        messages=[{"role": "user", "content": question}],
-        output_format=Rewrites,
-    )
+    try:
+        response = client.messages.parse(
+            model=REWRITE_MODEL,
+            max_tokens=2000,
+            system=prompt or REWRITE_PROMPT,
+            messages=[{"role": "user", "content": question}],
+            output_format=Rewrites,
+        )
+    except anthropic.APIError:
+        return []  # rewriting only helps recall: on failure, search with the question alone
     if response.parsed_output is None:  # refusal or truncation: fall back to the original question only
         return []
     return [q.strip() for q in response.parsed_output.queries if q.strip()][:MAX_REWRITES]

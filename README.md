@@ -60,7 +60,7 @@ A public AI endpoint is a target for "denial of wallet" (OWASP LLM10: Unbounded 
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 copy .env.example .env   # then fill in the NY Senate API key, Postgres URL, and Anthropic key
 ```
 

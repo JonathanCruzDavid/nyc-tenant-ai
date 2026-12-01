@@ -1,12 +1,17 @@
 """API and abuse-guard tests with the model and database stubbed out: no keys, network or money."""
 
 import os
+from types import SimpleNamespace
 
 os.environ.setdefault("ANTHROPIC_API_KEY", "test-key-not-used")
 
+import anthropic  # noqa: E402
+import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from tenant_ai import api, guards  # noqa: E402
+from tenant_ai.answer import parse_response, require_price  # noqa: E402
+from tenant_ai.rewrite import rewrite_query  # noqa: E402
 
 Q = {"question": "Can my landlord keep my deposit?"}
 calls = {"n": 0}
@@ -29,15 +34,29 @@ def make_client(monkeypatch, limit=10, global_limit=100, budget=2.0, concurrent=
     monkeypatch.setattr(api, "concurrency", guards.ConcurrencyLimit(concurrent))
     monkeypatch.setattr(api, "cache", guards.AnswerCache())
     monkeypatch.setattr(api, "TURNSTILE_SECRET", turnstile)
-    # Not used as a context manager, so the app's startup (DB spend guard, model warm-up) doesn't run.
+    # Not used as a context manager, so the app's startup (DB pool, model warm-up) doesn't run.
     return TestClient(api.app)
 
+
+def slots_free(n: int) -> bool:
+    """True if exactly n more answers could start right now (then gives the slots back)."""
+    got = 0
+    while api.concurrency.try_acquire():
+        got += 1
+    for _ in range(got):
+        api.concurrency.release()
+    return got == n
+
+
+# ---------------------------------------------------------------- normal flow
 
 def test_ask_streams_sources_delta_final_and_settles_cost(monkeypatch):
     r = make_client(monkeypatch).post("/ask", json=Q)
     assert r.status_code == 200
     assert r.text.index("event: sources") < r.text.index("event: delta") < r.text.index("event: final")
     assert abs(api.spend_guard.spent() - 0.05) < 1e-9  # reserved estimate settled to the real cost
+    assert slots_free(4)
+    assert r.headers["x-content-type-options"] == "nosniff"
 
 
 def test_validation_and_body_size(monkeypatch):
@@ -48,14 +67,20 @@ def test_validation_and_body_size(monkeypatch):
     assert c.post("/ask", content=big, headers={"Content-Type": "application/json"}).status_code == 413
 
 
+def test_health_hides_spend(monkeypatch):
+    assert make_client(monkeypatch).get("/health").json() == {"ok": True}
+
+
+# ---------------------------------------------------------------- rate limits and bot check
+
 def test_spoofed_forwarded_for_does_not_bypass_rate_limit(monkeypatch):
-    monkeypatch.setattr(guards, "TRUSTED_PROXY_HOPS", 1)
     monkeypatch.setattr(api, "client_ip", lambda xff, peer: guards.client_ip(xff, peer, hops=1))
     c = make_client(monkeypatch, limit=2)
     codes = []
     for fake in ["1.1.1.1", "2.2.2.2", "3.3.3.3"]:  # attacker forges a new leftmost IP each time
         # the trusted proxy appends the real address (203.0.113.7) on the right
-        codes.append(c.post("/ask", json=Q, headers={"x-forwarded-for": f"{fake}, 203.0.113.7"}).status_code)
+        codes.append(c.post("/ask", json={"question": f"Deposit question from {fake}?"},
+                            headers={"x-forwarded-for": f"{fake}, 203.0.113.7"}).status_code)
     assert codes == [200, 200, 429]
 
 
@@ -65,43 +90,88 @@ def test_client_ip_rules():
     assert guards.client_ip(None, "10.0.0.1", hops=1) == "10.0.0.1"
 
 
-def test_global_limit(monkeypatch):
+def test_global_limit_counts_only_paid_answers(monkeypatch):
     c = make_client(monkeypatch, global_limit=2)
-    codes = [c.post("/ask", json={"question": f"Deposit question number {i}?"},
-                    headers={"x-forwarded-for": f"9.9.9.{i}"}).status_code for i in range(3)]
-    assert codes == [200, 200, 429]
+    ask = lambda i: c.post("/ask", json={"question": f"Deposit question number {i}?"},  # noqa: E731
+                           headers={"x-forwarded-for": f"9.9.9.{i}"}).status_code
+    assert [ask(0), ask(1)] == [200, 200]
+    assert c.post("/ask", json={"question": "Deposit question number 0?"}).status_code == 200  # cached: free
+    assert ask(2) == 429
 
+
+def test_turnstile_checked_before_quota(monkeypatch):
+    c = make_client(monkeypatch, limit=1, turnstile="secret")
+    monkeypatch.setattr(guards, "verify_turnstile", lambda secret, token, ip, hosts: token == "good-token")
+    # Junk tokens are rejected without using up the visitor's one question.
+    for _ in range(5):
+        assert c.post("/ask", json={**Q, "turnstile_token": "forged"}).status_code == 403
+    assert c.post("/ask", json=Q).status_code == 403  # no token
+    assert c.post("/ask", json={**Q, "turnstile_token": "good-token"}).status_code == 200
+
+
+def test_turnstile_hostname_and_action(monkeypatch):
+    def fake_post(url, timeout, data):
+        return SimpleNamespace(json=lambda: response)
+    monkeypatch.setattr(guards.requests, "post", fake_post)
+    hosts = frozenset({"tenant.example"})
+    response = {"success": True, "hostname": "tenant.example", "action": "ask"}
+    assert guards.verify_turnstile("s", "tok", "1.2.3.4", hosts)
+    response = {"success": True, "hostname": "evil.example", "action": "ask"}
+    assert not guards.verify_turnstile("s", "tok", "1.2.3.4", hosts)
+    response = {"success": True, "hostname": "tenant.example", "action": "login"}
+    assert not guards.verify_turnstile("s", "tok", "1.2.3.4", hosts)
+    response = {"success": False}
+    assert not guards.verify_turnstile("s", "tok", "1.2.3.4", hosts)
+
+
+def test_rate_limiter_window_expires_and_prunes():
+    rl = guards.RateLimiter(limit=1, window=60)
+    assert rl.allow("a", now=0) and not rl.allow("a", now=30) and rl.allow("a", now=61)
+    rl = guards.RateLimiter(limit=5, window=60)
+    for i in range(guards.RateLimiter.PRUNE_EVERY - 1):
+        rl.allow(f"ip-{i}", now=0)
+    rl.allow("late", now=1000)  # triggers a sweep: every key idle for > 60s is dropped
+    assert set(rl._hits) == {"late"}
+
+
+# ---------------------------------------------------------------- spend cap and cleanup
 
 def test_daily_budget_stops_answering(monkeypatch):
-    c = make_client(monkeypatch, budget=0.12)  # one question reserves 0.09, settles to 0.05
+    c = make_client(monkeypatch, budget=0.15)  # reserves 0.12, settles to 0.05
     assert c.post("/ask", json=Q).status_code == 200
     assert c.post("/ask", json={"question": "A different deposit question?"}).status_code == 503
 
 
-def test_repeat_question_is_served_from_cache_for_free(monkeypatch):
+def test_settle_after_midnight_does_not_refund_new_day(monkeypatch):
+    g = guards.MemorySpendGuard(1.0)
+    day = g.reserve(0.12)
+    monkeypatch.setattr(guards, "_today", lambda: "2999-01-01")  # midnight passes mid-answer
+    g.reserve(0.12)
+    g.settle(day, 0.12, 0.0)  # yesterday's refund must not reduce today's spend
+    assert abs(g.spent() - 0.12) < 1e-9
+
+
+def test_disconnect_before_streaming_keeps_worst_case_cost_and_frees_slot(monkeypatch):
+    make_client(monkeypatch)
+    req = SimpleNamespace(headers={}, client=SimpleNamespace(host="5.5.5.5"))
+    response = api.ask(api.AskRequest(question="Can my landlord keep my deposit?"), req)
+    assert slots_free(3)  # one slot held by the in-flight answer
+    response.background.func()  # what Starlette runs after a disconnect; the stream never started
+    response.background.func()  # idempotent: settling twice must not double-count
+    assert slots_free(4)
+    assert abs(api.spend_guard.spent() - api.EST_COST_PER_QUESTION) < 1e-9  # no refund
+
+
+def test_reserve_failure_does_not_leak_a_slot(monkeypatch):
     c = make_client(monkeypatch)
-    first = c.post("/ask", json=Q)
-    second = c.post("/ask", json={"question": "  can my LANDLORD keep my deposit?  "})  # same, normalized
-    assert first.status_code == second.status_code == 200
-    assert calls["n"] == 1  # the model pipeline ran once
-    assert '"cost_usd": 0.0' in second.text
-    assert "Can my landlord" not in str(api.cache._items)  # only a hash of the question is kept
 
-
-def test_turnstile_required_when_configured(monkeypatch):
-    c = make_client(monkeypatch, turnstile="secret")
-    monkeypatch.setattr(api, "verify_turnstile", lambda secret, token, ip: token == "good-token")
-    assert c.post("/ask", json=Q).status_code == 403
-    assert c.post("/ask", json={**Q, "turnstile_token": "forged"}).status_code == 403
-    assert c.post("/ask", json={**Q, "turnstile_token": "good-token"}).status_code == 200
-
-
-def test_concurrency_limit(monkeypatch):
-    c = make_client(monkeypatch, concurrent=1)
-    assert api.concurrency.try_acquire()  # one answer already in progress
-    assert c.post("/ask", json=Q).status_code == 503
-    api.concurrency.release()
-    assert c.post("/ask", json=Q).status_code == 200
+    class Broken(guards.MemorySpendGuard):
+        def reserve(self, amount):
+            raise ConnectionError("database unavailable")
+    monkeypatch.setattr(api, "spend_guard", Broken(2.0))
+    for i in range(6):  # more failures than there are slots
+        assert c.post("/ask", json={"question": f"Deposit question {i}?"}).status_code == 503
+    assert slots_free(4)
 
 
 def test_errors_are_generic_and_counted(monkeypatch):
@@ -113,15 +183,27 @@ def test_errors_are_generic_and_counted(monkeypatch):
     r = c.post("/ask", json=Q)
     assert "event: error" in r.text and "secret internal detail" not in r.text
     assert abs(api.spend_guard.spent() - api.EST_COST_PER_QUESTION) < 1e-9  # worst case counted
+    assert slots_free(4)
 
 
-def test_health_hides_spend(monkeypatch):
-    assert make_client(monkeypatch).get("/health").json() == {"ok": True}
+def test_concurrency_limit(monkeypatch):
+    c = make_client(monkeypatch, concurrent=1)
+    assert api.concurrency.try_acquire()  # one answer already in progress
+    assert c.post("/ask", json=Q).status_code == 503
+    api.concurrency.release()
+    assert c.post("/ask", json=Q).status_code == 200
 
 
-def test_rate_limiter_window_expires():
-    rl = guards.RateLimiter(limit=1, window=60)
-    assert rl.allow("a", now=0) and not rl.allow("a", now=30) and rl.allow("a", now=61)
+# ---------------------------------------------------------------- cache
+
+def test_repeat_question_is_served_from_cache_for_free(monkeypatch):
+    c = make_client(monkeypatch)
+    first = c.post("/ask", json=Q)
+    second = c.post("/ask", json={"question": "  can my LANDLORD keep my deposit?  "})  # same, normalized
+    assert first.status_code == second.status_code == 200
+    assert calls["n"] == 1  # the model pipeline ran once
+    assert '"cost_usd": 0.0' in second.text
+    assert "Can my landlord" not in str(api.cache._items)  # only a hash of the question is kept
 
 
 def test_answer_cache_bounds():
@@ -129,3 +211,53 @@ def test_answer_cache_bounds():
     for q in ["one", "two", "three"]:
         cache.put(q, [("final", {"text": q})])
     assert cache.get("one") is None and cache.get("three") is not None
+
+
+# ---------------------------------------------------------------- config and model plumbing
+
+def test_production_config_refuses_unsafe_settings(monkeypatch):
+    monkeypatch.setattr(api, "TURNSTILE_SECRET", "1x0000000000000000000000000000000AA")  # test secret
+    monkeypatch.setattr(api, "TURNSTILE_HOSTNAMES", frozenset())
+    monkeypatch.setattr(guards, "TRUSTED_PROXY_HOPS", 0)
+    with pytest.raises(SystemExit) as exc:
+        api.check_production_config()
+    msg = str(exc.value)
+    assert "test secrets" in msg and "TURNSTILE_HOSTNAMES" in msg and "TRUSTED_PROXY_HOPS" in msg
+
+
+def test_unknown_model_price_fails_fast():
+    require_price("claude-opus-5-5")
+    with pytest.raises(SystemExit):
+        require_price("claude-opus-5-5-typo")
+
+
+def test_rewrite_falls_back_to_no_rewrites_on_api_error():
+    class Boom(anthropic.APIError):
+        def __init__(self):
+            pass
+    failing = SimpleNamespace(messages=SimpleNamespace(parse=lambda **kw: (_ for _ in ()).throw(Boom())))
+    assert rewrite_query("Can my landlord keep my deposit?", failing) == []
+
+
+def _block(text, sources=()):
+    cites = [SimpleNamespace(type="search_result_location", source=s, title=f"T {s}", cited_text=f" quote {s} ")
+             for s in sources]
+    return SimpleNamespace(type="text", text=text, citations=cites)
+
+
+def test_parse_response_numbers_citations_and_flags_truncation():
+    response = SimpleNamespace(
+        usage=SimpleNamespace(input_tokens=1000, output_tokens=100), stop_reason="max_tokens",
+        content=[_block("No.", ["u1"]), _block(" Also", ["u2", "u1"]), _block(" done.")],
+    )
+    a = parse_response(response, "claude-opus-5-5")
+    assert a.text.startswith("No.[1] Also[2][1] done.")
+    assert [c.url for c in a.citations] == ["u1", "u2"] and a.citations[0].quote == "quote u1"
+    assert a.truncated and "cut off" in a.text
+    assert abs(a.cost_usd - (1000 * 4 + 100 * 20) / 1e6) < 1e-12
+
+
+def test_parse_response_refusal():
+    response = SimpleNamespace(usage=SimpleNamespace(input_tokens=10, output_tokens=0),
+                               stop_reason="refusal", content=[])
+    assert parse_response(response, "claude-opus-5-5").refused
