@@ -45,7 +45,7 @@ python -c "import tenant_ai.config; from tenant_ai.embeddings import embed_query
 **Check it works:**
 
 ```powershell
-pytest                                   # 32 offline tests, no keys needed
+pytest                                   # 39 offline tests, no keys needed
 python -m tenant_ai.ask "Can my landlord keep my deposit for normal wear and tear?" --retrieve-only   # free: search only
 ```
 
@@ -61,7 +61,7 @@ Almost everything this app *does* needs the internet: Claude, the Neon database,
 
 **Works offline** (after the setup above):
 - Reading and editing all code, `PLAN.md` and the eval files
-- `pytest`: all 32 tests stub out the model, database and network
+- `pytest`: all 39 tests stub out the model, database and network
 - Frontend `npm run lint`. `npm run dev`/`build` load the Geist font from Google, so they may need internet.
 
 **Needs internet:** asking questions (CLI, API or website), running any `eval.*` script, ingest and index,
@@ -188,6 +188,12 @@ invalidates saved answers, so the next answer eval regenerates them. Run `--dry-
   rate limits and cache are in memory. With `APP_ENV=production` it refuses to start if Turnstile, the hostnames,
   `TRUSTED_PROXY_HOPS` or the database are misconfigured.
 - **Frontend:** Vercel, with Root Directory `web`, `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+  `NEXT_PUBLIC_` values are built into the page, so change them and then redeploy.
+- **Pushing to `main` deploys both.** Render rebuilds the API and Vercel rebuilds the site.
+- **Daily budget:** `DAILY_BUDGET_USD` is 0.50, set in `render.yaml` (keep the dashboard value the same, or the
+  next Blueprint sync resets it). The day is UTC, so it resets at 7 pm New York time (8 pm in summer).
+- **Local web server shares the production database.** Running `uvicorn` locally reserves against the same
+  `spend_daily` row. The CLI and evals don't touch it.
 - **After the first deploy:** verify `TRUSTED_PROXY_HOPS` with a forged `X-Forwarded-For` request
   (see the security review in PLAN.md).
 - **Production Anthropic key expires Jan 26, 2027.** It lives in the `nyc-tenant-ai-prod` workspace

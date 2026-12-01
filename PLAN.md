@@ -430,3 +430,21 @@ Four independent reviews ran in parallel: hiring manager, senior engineer, RAG e
 | No unsupported claims (all 44) | 39/44 = 89% | 76–95% |
 
 The strict retrieval metric agreed with answer completeness on **40/40**, with labels fixed before this run. Misses: q28, q29, q33, q37, all retrieval. The remaining unsupported-claim flags are mostly inferences: "a mold complaint to the city fits this", or "two separate written notices are required" for q35, which is arguably correct.
+
+### 2026-12-01: deployment, request log and alerts
+
+**Deployed:** frontend on Vercel (`nyc-tenant-ai.vercel.app`), API on Render (free plan, from `render.yaml`), database on Neon. Checked live: `/health` 200 in production mode; `/ask` with no bot token → 403 at $0; CORS preflight from another origin refused, from the Vercel origin allowed; the real site key and API address are built into the page; one real question answered end to end.
+
+**Spend ceilings, from the outside in:** Anthropic account with auto-reload off (the card is never charged automatically) and a $20/month org limit; the production key in its own workspace capped at $6/month; the app's daily cap lowered from $2.00 to **$0.50** so one bad day can't use a third of the month.
+
+**Added:** `ask_log` (per request: outcome, Opus tokens, cost, seconds, and a daily HMAC visitor code that can't be reversed to the IP; never the question; kept 30 days) and phone alerts. Verified live: 12 budget-refused requests recorded at $0 from 3 visitor codes, the same code across restarts once `IP_HASH_SECRET` was set.
+
+**What broke, and the fixes:**
+
+| Problem | Cause | Fix |
+|---|---|---|
+| A 503 for the first visitor after a quiet spell | Neon closes idle connections and suspends its compute; the pool handed out a dead connection | Pool checks each connection before use (`check=ConnectionPool.check_connection`) |
+| Phone alerts never arrived; silent at first | ntfy.sh answered HTTP 429 "daily message quota reached". Its free limits are per IP, **even with an account token**, and Render's free plan shares outgoing IPs, so other apps had used the quota. The code also ignored non-2xx replies. | Log the status of failed alerts; moved to a Discord webhook (mentions disabled) |
+| Testing locked the site for the day | Testing had spent $0.39 of the new $0.50 cap, and each question reserves $0.12 up front | Expected behavior. It also made a free test of the "budget used up" path and alert. |
+
+**Still to verify live:** the per-visitor limit (11th question → 429) and a forged `X-Forwarded-For` (`TRUSTED_PROXY_HOPS=1`).
