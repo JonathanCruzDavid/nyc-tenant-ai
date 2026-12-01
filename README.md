@@ -4,6 +4,8 @@ Ask questions about your rights as a New York City renter and get answers from t
 
 > Legal information, not legal advice.
 
+**Working on the code?** Setup on a new machine, what works offline, a map of the code, and the concepts behind it are in the [developer guide](docs/DEVELOPMENT.md).
+
 ## Results
 
 Measured on the **public version** (42 sections of New York State law): 40 answerable questions plus 4 that the covered laws don't answer.
